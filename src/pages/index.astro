@@ -93,7 +93,7 @@ const faqs = [
         <div class="sc-cards">
           {boards.map(board => <a class="sc-card" href={`${base}showcase/${board.slug}/`}>
             <div class="sc-card-image"><img src={`${base}showcase/${board.slug}/${board.assets.render}`} alt={board.renderAlt} width="1600" height="1100" loading="lazy" /></div>
-            <div class="sc-card-copy"><h3>{board.title}</h3><p>{board.tagline}</p><p class="sc-card-facts">{board.stats.map(s => `${s.label} ${s.value}`).join(" · ")}<br />{board.status}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
+            <div class="sc-card-copy"><h3>{board.title}</h3><p>{board.tagline}</p><p class="sc-card-facts">{board.stats.map(s => `${s.label} ${s.value}`).join(" · ")}</p><p class="sc-card-badge">{board.status.split(/(?<=\.)\s+/).filter(t => !t.startsWith("Reviewed by")).slice(0, 3).join(" ")}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
           </a>)}
         </div>
       </section>

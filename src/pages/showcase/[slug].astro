@@ -32,7 +32,8 @@ const lineage = [
   { id: "checks", label: "Checks" },
   { id: "files", label: "Files" },
 ];
-const facts = board.stats.map((s) => `${s.label} ${s.value}`).join(" · ");
+// The first sentences of the status: what the board is and is not. The full text sits in Checks.
+const badge = board.status.split(/(?<=\.)\s+/).filter((t) => !t.startsWith("Reviewed by")).slice(0, 3).join(" ");
 ---
 <!doctype html>
 <html lang="en">
@@ -70,8 +71,15 @@ const facts = board.stats.map((s) => `${s.label} ${s.value}`).join(" · ");
         <p class="sc-crumb"><a href={`${base}#showcase`}>Showcase</a> <span aria-hidden="true">/</span> <span>Made with Synth</span></p>
         <h1 id="board-title">{board.title}</h1>
         <p class="sc-tagline">{board.tagline}</p>
-        <p class="sc-facts">{facts}</p>
-        <p class="sc-status-note">{board.status}</p>
+        <ul class="sc-chips" aria-label="Board facts">
+          {board.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+        </ul>
+        <p class="sc-cta">
+          <a class="button button-primary" href={betaAccessUrl}>Build a board like this <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href={asset(zipFile)} download>Download the KiCad files <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#prompt">Read the prompt <span aria-hidden="true">↓</span></a>
+        </p>
+        <p class="sc-badge">{badge} <a href="#checks">What is verified</a></p>
       </section>
 
       <section class="sc-viewer wrap" aria-label="Interactive 3D view" data-board-viewer data-glb={asset(board.assets.glb)} data-label={`3D view of ${board.title}. ${board.renderAlt}`}>
@@ -157,6 +165,7 @@ const facts = board.stats.map((s) => `${s.label} ${s.value}`).join(" · ");
       <section id="checks" class="sc-section wrap" aria-labelledby="checks-title">
         <div class="sc-side"><h2 id="checks-title">Checks</h2><p>What was measured, and what was not.</p></div>
         <div class="sc-body sc-checks">
+          <p class="sc-status-note sc-status-full">{board.status}</p>
           <div>
             <h3>Measured</h3>
             <dl class="sc-dl">

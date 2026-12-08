@@ -309,6 +309,8 @@ export const boards: Board[] = [
     mainRevision: SDRAM_MAIN_REVISION,
     reportBuildRevision: SDRAM_MAIN_REVISION,
     reviewedBy: "Rodney Osodo",
+    whatItDoes:
+      "An FPGA board with a 64 Mbit SDR SDRAM, where the memory lines need controlled length and skew. It has six layers, USB-C power and an SPI boot flash. No controller has run on it yet.",
     summary:
       "A 64 Mbit single-data-rate SDRAM next to a Lattice iCE40HX4K FPGA in a 144-pin TQFP, with an SPI boot flash, a 1x6 programming header and three status LEDs. A USB-C receptacle takes 5 V from VBUS only and powers it through a 1.1 A resettable fuse, a TVS diode and a 1 ohm surge resistor (not surge-tested); an AP7361C-33E makes 3.3 V and a TLV70012 makes the 1.2 V core. A soft controller in the FPGA fabric would drive the SDRAM, which is single data rate: there is no DQS strobe, no differential pair and no DDR. Only DQ8 to DQ15 reach the FPGA and the lower byte is pulled down. The memory nets have declared net classes, length-match groups and skew budgets: the address and command skew is 57.6 mm against a 60 mm limit, and the data bus spread is 6.3 mm against 10 mm, both from the board's README. No controller or bitstream has run on the board, so no interface timing is claimed.",
     renderAlt:

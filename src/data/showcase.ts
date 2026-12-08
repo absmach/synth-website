@@ -248,6 +248,8 @@ export const boards: Board[] = [
     mainRevision: PPE_MAIN_REVISION,
     reportBuildRevision: PPE_REPORT_BUILD_REVISION,
     reviewedBy: "",
+    whatItDoes:
+      "A power-entry board that takes 12 V and protects what is behind it with a fuse, a surge clamp and reverse-polarity protection. It supplies 5 V, a switchable 5 V output and 3.3 V on three connectors, with LEDs for the rails.",
     summary:
       "Intended use: a bench power stage that runs from one 12 V supply of 12 V +/-5% (10.8 to 12.6 V). It has no microcontroller. J1 takes 12 V through a 1.5 A polyfuse, an SMAJ13A TVS and an AO3401A reverse-polarity PFET, whose gate is held by a 5.1 V zener. The board is not surge-tested. An MP2307 buck makes 5.0 V (0.925 V x (1 + 44.2 kΩ / 10 kΩ)), a TPS22918 load switch makes a switched 5 V output that is off until LOAD_EN is above 1.0 V, and an AMS1117-3.3 makes 3.3 V at up to 0.35 A. Three JST XH outputs carry +5 V, switched +5 V and +3.3 V, and an 8-pin header takes LOAD_EN and returns the 12 V, 5 V and 3.3 V sense levels. Six LEDs show the rails and a tripped fuse, and ten test points reach the main nodes.",
     renderAlt:

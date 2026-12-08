@@ -616,3 +616,56 @@ html:has(dialog[open]) {
     transform: none;
   }
 }
+
+/* Marketing hero: facts as chips, clear actions, a short status badge. */
+.sc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-chips li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px;
+  border: 1px solid #d9e0eb;
+  border-radius: 10px;
+  background: #fff;
+}
+.sc-chips strong {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.sc-chips span {
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.sc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 0;
+}
+.sc-badge {
+  margin: 16px 0 0;
+  font: 12px/1.6 var(--mono);
+  color: #8a4b12;
+}
+.sc-badge a {
+  color: var(--blue);
+  margin-left: 6px;
+}
+.sc-status-full {
+  margin: 0 0 18px;
+  font-size: 13px;
+}
+.sc-card-badge {
+  margin: 6px 0 0;
+  font: 11px/1.5 var(--mono);
+  color: #8a4b12;
+}

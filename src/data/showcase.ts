@@ -39,8 +39,8 @@ const BUCK_REVISION = "f1d3947";
 const BUCK_MAIN_REVISION = "a79570c";
 const BUCK_REPORT_BUILD_REVISION = "a79570c";
 
-const ICE40_REVISION = "26b113f";
-const ICE40_MAIN_REVISION = "f411365";
+const SDRAM_REVISION = "26b113f";
+const SDRAM_MAIN_REVISION = "f411365";
 
 export const boards: Board[] = [
   {
@@ -305,9 +305,9 @@ export const boards: Board[] = [
         { label: "SHA-256 of every published file", path: "SHA256SUMS" },
       ],
     },
-    revision: ICE40_REVISION,
-    mainRevision: ICE40_MAIN_REVISION,
-    reportBuildRevision: ICE40_MAIN_REVISION,
+    revision: SDRAM_REVISION,
+    mainRevision: SDRAM_MAIN_REVISION,
+    reportBuildRevision: SDRAM_MAIN_REVISION,
     reviewedBy: "Rodney Osodo",
     summary:
       "A 64 Mbit single-data-rate SDRAM next to a Lattice iCE40HX4K FPGA in a 144-pin TQFP, with an SPI boot flash, a 1x6 programming header and three status LEDs. A USB-C receptacle takes 5 V from VBUS only and powers it through a 1.1 A resettable fuse, a TVS diode and a 1 ohm surge resistor (not surge-tested); an AP7361C-33E makes 3.3 V and a TLV70012 makes the 1.2 V core. A soft controller in the FPGA fabric would drive the SDRAM, which is single data rate: there is no DQS strobe, no differential pair and no DDR. Only DQ8 to DQ15 reach the FPGA and the lower byte is pulled down. The memory nets have declared net classes, length-match groups and skew budgets: the address and command skew is 57.6 mm against a 60 mm limit, and the data bus spread is 6.3 mm against 10 mm, both from the board's README. No controller or bitstream has run on the board, so no interface timing is claimed.",
@@ -358,8 +358,8 @@ export const boards: Board[] = [
       { label: "Memory-line figures", value: "From the board's README, measured on the board file there: address and command skew 57.6 mm (limit 60 mm), longest net SD_RAS 68.6 mm (limit 80 mm), data bus spread 6.3 mm (limit 10 mm). SDCLK impedance 49.8 ohm is a closed-form estimate, not a field solve. These were not rerun for this page." },
       { label: "Release gate", value: "No Synth release-gate record or routing report is published for this board, so none is claimed. The board's README says the skew check E-SYNTH-DRC-019 was not run by Synth's export gate." },
       { label: "Review state", value: `The merged absmach/synth#446 was approved on GitHub by rodneyosodo on 2026-11-26 after earlier change requests. No independent PCB or signal-integrity expert has signed the interface claims, so Class C qualification was not achieved.` },
-      { label: "Published files", value: `Board, schematic, source and layout files are copies of qualification/class-c/ice40-sdram-node/ from absmach/synth#446 as merged, last board commit ${ICE40_REVISION}, read at Synth main ${ICE40_MAIN_REVISION}. The 3D model, copper-layer SVGs, schematic SVG and render were made from that board with KiCad 10.0.8. The Gerber package and pick-and-place file stay in the Synth repository.` },
-      { label: "Synth build", value: `No Synth build report is published for this board. The files are those of Synth main ${ICE40_MAIN_REVISION}; the KiCad reports were run with KiCad 10.0.8.` },
+      { label: "Published files", value: `Board, schematic, source and layout files are copies of qualification/class-c/ice40-sdram-node/ from absmach/synth#446 as merged, last board commit ${SDRAM_REVISION}, read at Synth main ${SDRAM_MAIN_REVISION}. The 3D model, copper-layer SVGs, schematic SVG and render were made from that board with KiCad 10.0.8. The Gerber package and pick-and-place file stay in the Synth repository.` },
+      { label: "Synth build", value: `No Synth build report is published for this board. The files are those of Synth main ${SDRAM_MAIN_REVISION}; the KiCad reports were run with KiCad 10.0.8.` },
     ],
     limits: [
       "Class C qualification was not achieved. The independent PCB review that issue #40 requires is still open, and no expert has signed the interface claims.",

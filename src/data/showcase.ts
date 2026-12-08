@@ -31,8 +31,8 @@ const USB_REPORT_BUILD_REVISION = "e6455e1";
 const BUCK_REVISION = "f1d3947";
 const BUCK_MAIN_REVISION = "a79570c";
 const BUCK_REPORT_BUILD_REVISION = "a79570c";
-const ICE40_REVISION = "33ccd77";
-const ICE40_MAIN_REVISION = "c7a5c0c";
+const BGA_REVISION = "33ccd77";
+const BGA_MAIN_REVISION = "c7a5c0c";
 
 export const boards: Board[] = [
   {
@@ -243,9 +243,9 @@ export const boards: Board[] = [
         { label: "SHA-256 of every published file", path: "SHA256SUMS" },
       ],
     },
-    revision: ICE40_REVISION,
-    mainRevision: ICE40_MAIN_REVISION,
-    reportBuildRevision: ICE40_MAIN_REVISION,
+    revision: BGA_REVISION,
+    mainRevision: BGA_MAIN_REVISION,
+    reportBuildRevision: BGA_MAIN_REVISION,
     reviewedBy: "Rodney Osodo",
     summary:
       "Intended use: a bench node for learning to escape and route a fine-pitch BGA, programmed through an external programmer. It carries no firmware and no USB data path, so it is not a USB device. A Lattice iCE40HX4K in a 121-ball, 0.8 mm pitch BGA is escaped with filled and capped via-in-pad vias under the pads, with a decoupling capacitor on every supply ball. A USB-C receptacle supplies power only: 5.1 kΩ CC pull-downs, TPD1E10B06 TVS diodes on CC1 and CC2, a 0.5 A resettable fuse and a PTVS6V0S1UR TVS on VBUS. An AMS1117-3.3 makes 3.3 V and a TLV70012 makes the 1.2 V core, and a ferrite bead filters the PLL supply. A 25 MHz oscillator drives the global buffer GBIN1, a W25Q128JVSIQ SPI flash holds the bitstream, and a 6-pin header lets an external programmer write the flash. A 12-pin header carries 3.3 V, ground and four FPGA I/O through 100 Ω resistors, with no protection device. The board has four status LEDs, five bottom-side test points and two M2.5 mounting holes.",
@@ -297,8 +297,8 @@ export const boards: Board[] = [
       { label: "Stackup", value: "Six copper layers on the jlc-advanced tier. Measured on the board file: GND zones on F.Cu and B.Cu, and +3V3 zones on all four inner layers. The comment in the source calls In1 and In4 ground; the delivered board does not match that comment. The 1.2 V core and the PLL supply are routed." },
       { label: "Fab package", value: "fab/gerbers.zip, fab/bom.csv and fab/cpl.csv are the committed package. The BOM has 63 lines: 56 parts with manufacturer, MPN and order number, and 7 board features with no part identity. J2 and J3 are hand-fit through-hole parts." },
       { label: "3.3 V budget", value: "226 mA total, from datasheet maxima added together; no operating state reaches all of them at once. U3 dissipates 0.38 W, a 35 °C rise: junction 60 °C at 25 °C ambient and 105 °C at 70 °C ambient, using 90 °C/W. Calculated, not measured." },
-      { label: "Published files", value: `Source, layout, KiCad project, fab package and 3D model files are byte-identical to absmach/synth#442 as merged, commit ${ICE40_REVISION} (qualification/class-c/ice40-bga-node/). The 3D model (GLB), copper-layer SVGs, schematic SVG and render are made from that board by KiCad 10.0.8 with the ground pours refilled. The board STEP model is the committed one.` },
-      { label: "Synth build", value: `The board's README records a plain Synth main build at ${ICE40_MAIN_REVISION}. No routing or release report from that build is published.` },
+      { label: "Published files", value: `Source, layout, KiCad project, fab package and 3D model files are byte-identical to absmach/synth#442 as merged, commit ${BGA_REVISION} (qualification/class-c/ice40-bga-node/). The 3D model (GLB), copper-layer SVGs, schematic SVG and render are made from that board by KiCad 10.0.8 with the ground pours refilled. The board STEP model is the committed one.` },
+      { label: "Synth build", value: `The board's README records a plain Synth main build at ${BGA_MAIN_REVISION}. No routing or release report from that build is published.` },
     ],
     limits: [
       "Class C qualification was not achieved. The board was reviewed by its author and approved by Rodney Osodo; no independent expert signed off on the interface claims, and the independent PCB review required by absmach/synth#40 is still open.",

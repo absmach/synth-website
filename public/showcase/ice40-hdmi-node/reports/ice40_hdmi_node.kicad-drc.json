@@ -1,0 +1,137 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T13:24:11",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "ice40_hdmi_node.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 20.4,
+                        "y": 4.77
+                    },
+                    "uuid": "67c78ab3-dd2c-598d-817c-e0bbe11d6fce"
+                },
+                {
+                    "description": "Reference field of C23",
+                    "pos": {
+                        "x": 20.0967,
+                        "y": 1.71
+                    },
+                    "uuid": "95f583d8-1e9a-5641-a5f8-b833cec64cd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 20.4,
+                        "y": 1.05
+                    },
+                    "uuid": "5e8111bd-4195-5ad0-8c26-160a09c46767"
+                },
+                {
+                    "description": "Reference field of C23",
+                    "pos": {
+                        "x": 20.0967,
+                        "y": 1.71
+                    },
+                    "uuid": "95f583d8-1e9a-5641-a5f8-b833cec64cd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Circle of TP18 on B.Silkscreen",
+                    "pos": {
+                        "x": 32.72,
+                        "y": 37.71
+                    },
+                    "uuid": "01a85fdf-367c-5693-8897-9ad658a9b755"
+                },
+                {
+                    "description": "Reference field of TP12",
+                    "pos": {
+                        "x": 30.55,
+                        "y": 38.6767
+                    },
+                    "uuid": "19c06e4d-a43a-5dd1-940e-40a496b77823"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R_SURGE",
+                    "pos": {
+                        "x": 16.59,
+                        "y": 5.06
+                    },
+                    "uuid": "b2a0fcff-913a-54f4-a6a0-ff15e08ffcd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C2",
+                    "pos": {
+                        "x": 17.4633,
+                        "y": 10.18
+                    },
+                    "uuid": "3b0862bf-ad0a-50ee-bed3-59afe04e0bf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

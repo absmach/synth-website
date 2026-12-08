@@ -308,6 +308,8 @@ export const boards: Board[] = [
     mainRevision: "8123ddb9",
     reportBuildRevision: "26331a6e",
     reviewedBy: "Rodney Osodo",
+    whatItDoes:
+      "A controller for two irrigation zones, powered from 12 V DC. It switches two solenoid valves, takes soil probe and flow-pulse inputs, and has an I2C header for sensors. It is protected against reversed power and cable transients.",
     summary:
       "Intended use: a prototype for a 12 V DC supply (10.8 to 12.6 V) with two solenoid valves of at most 0.5 A each, two resistive soil probes, a flow-meter pulse input and an I2C sensor header. It is not for a higher supply, a surge above 14 A peak (10/1000 us) or an ambient above 40 C: the input protection is sized from datasheets and is not surge-tested. A fuse, a bidirectional TVS and an ideal-diode stage protect the input, an AP63203 buck makes 3.3 V, and an STM32G030 drives two low-side ZXMS6004DG valve switches, AC-excited soil probes, a flow input and an I2C header with a current limiter, a light sensor and an EEPROM. The board has two copper layers and is 58 x 54 mm.",
     renderAlt:

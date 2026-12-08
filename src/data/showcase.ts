@@ -245,6 +245,8 @@ export const boards: Board[] = [
     mainRevision: "26331a6e",
     reportBuildRevision: "26331a6e",
     reviewedBy: "Rodney Osodo",
+    whatItDoes:
+      "A compact 47 x 47 mm compute board with an STM32F103C8 microcontroller, SPI flash and USB-C. It runs from 5 to 12 V DC or from USB, and a 4 A buck converter and three linear rails supply its logic.",
     summary:
       "An STM32F103C8 microcontroller with a 128 Mbit SPI flash and a USB-C receptacle, on a four-layer board of 47.0 x 47.0 mm. It is powered from a 5 to 12 V DC header or from USB VBUS; each input has a resettable fuse and a TVS diode, and Schottky diodes block reverse current. A 4 A buck converter makes 3.6 V, an LP5907 makes 3.3 V, and a load switch sequences a 1.8 V and a 1.2 V rail behind it. An 8-pin expansion header brings out the gated 3.6 V, the three lower rails, two GPIOs and ground. The 1.8 V and 1.2 V rails feed only that header and test points, so the sequencing protects no device on this board. The USB-C receptacle is 5 V only, and USB data goes to the MCU. The 3.3 V rail can drop out at its full 250 mA when the board runs from USB alone, and the 1.8 V and 1.2 V regulators exceed 125 C at their rated current. Nothing was powered or measured.",
     renderAlt:

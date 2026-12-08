@@ -24,7 +24,7 @@ else if (!home.includes('class="menu-toggle"') || !home.includes('aria-controls=
 
 for (const b of boards) {
   const where = `board "${b.slug}"`;
-  for (const k of ["slug", "title", "tagline", "status", "summary", "model", "renderAlt", "schematicAlt"]) {
+  for (const k of ["slug", "title", "tagline", "status", "whatItDoes", "summary", "model", "renderAlt", "schematicAlt"]) {
     if (!text(b[k])) fail(`${where}: "${k}" is empty`);
   }
   // A board whose merged pull request has no approving review leaves reviewedBy empty and says so in the status.
@@ -36,6 +36,7 @@ for (const b of boards) {
   for (const k of ["stats", "tools", "checks", "limits", "files", "parts"]) {
     if (!list(b[k])) fail(`${where}: "${k}" is empty`);
   }
+  if (text(b.whatItDoes) && b.whatItDoes.length > 400) fail(`${where}: "whatItDoes" is ${b.whatItDoes.length} characters; keep it to a few plain sentences (400 at most)`);
   if (!text(b.prompt?.summary) || !text(b.prompt?.note)) fail(`${where}: prompt summary/note missing`);
 
   const dir = join(root, "public/showcase", b.slug);

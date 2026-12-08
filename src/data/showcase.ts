@@ -8,6 +8,8 @@ export interface Board {
   mainRevision: string;
   reportBuildRevision: string;
   reviewedBy: string;
+  /** Two or three plain sentences: what the board does and who it is for. No jargon and no claim the page does not back. */
+  whatItDoes: string;
   summary: string;
   renderAlt: string;
   stats: { label: string; value: string }[];
@@ -52,6 +54,8 @@ export const boards: Board[] = [
     mainRevision: USB_MAIN_REVISION,
     reportBuildRevision: USB_REPORT_BUILD_REVISION,
     reviewedBy,
+    whatItDoes:
+      "A small adapter that gives one USB-C cable two serial ports: a 3.3 V or 5 V port for debugging microcontroller boards, and an RS-485 port for industrial gear such as Modbus sensors and meters. Built for the bench and short cables.",
     summary:
       "Intended use: a bench or lab adapter, with short cables, point-to-point or as the last node on an RS-485 bus. It is not for industrial installs, long cable runs or a node in the middle of a multidrop bus. Port 1 is TTL serial for debugging microcontroller boards: console, flashing, logs. Port 2 is RS-485 for industrial gear such as Modbus sensors, meters and motor drives, and its direction switches by itself from the bridge's DTR0/TNOW0 pin. Power comes from USB, and a jumper picks 3.3 V or 5 V I/O. Protection is on the USB side: a PRTR5V0U2X ESD array on D+ and D-, and PTVS6V0S1UR TVS diodes on VBUS, CC1 and CC2. The RS-485 pair has no external TVS or common-mode choke, and the 120 Ω termination is always in circuit. The two TX LEDs take their current from VIO and sink it into the TX lines, so they are dark while a line idles.",
     renderAlt:
@@ -174,6 +178,8 @@ export const boards: Board[] = [
     mainRevision: BUCK_MAIN_REVISION,
     reportBuildRevision: BUCK_REPORT_BUILD_REVISION,
     reviewedBy,
+    whatItDoes:
+      "A power module that turns 24 V into 3.3 V at up to 1 A, with a power-good signal on its header. Built for a bench or prototype rail with a short input cable.",
     summary:
       "Intended use: a bench or prototype 24 V rail, with a 1 A load and a short input cable. It is not for automotive, industrial or mains-derived 24 V systems, and it is not a general-purpose module: the input has a PTC, a reverse-block Schottky and a TVS, but the board is not surge-tested and no thermal or loop-stability result exists. 24 V nominal (+10%, 26.4 V maximum) comes in on J1, and 3.3 V at 1 A comes out on J2, with power-good on pin 3. The converter is a TI LMR38010 at 800 kHz, with a 6.8 µH inductor and three 22 µF output capacitors. Feedback is taken from the output node, never from the switch node; the published negative twin takes it from SW, and the rule rejects it. Power-good is open drain with a 100 kΩ pull-up, and a green LED lights while PG is low. A second green LED shows the 3.3 V rail. A UVLO divider starts the converter at about 18.4 V and stops it at about 16.2 V.",
     renderAlt:

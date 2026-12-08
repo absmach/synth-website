@@ -39,6 +39,9 @@ const BUCK_REVISION = "f1d3947";
 const BUCK_MAIN_REVISION = "a79570c";
 const BUCK_REPORT_BUILD_REVISION = "a79570c";
 
+const ICE40_REVISION = "26b113f";
+const ICE40_MAIN_REVISION = "f411365";
+
 export const boards: Board[] = [
   {
     slug: "usb-uart",
@@ -286,6 +289,117 @@ export const boards: Board[] = [
       { label: "Qualification write-up", path: "README.md", note: "What was checked, what was not, and what is open, from the Synth repository" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
       { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
+    ],
+  },
+  {
+    slug: "ice40-sdram-node",
+    title: "iCE40 FPGA and SDR SDRAM node",
+    tagline: "An FPGA, 64 Mbit of SDR SDRAM and a USB-C power input on six layers.",
+    status: `Engineering draft. Not fabricated. Not tested on hardware. Class C qualification was not achieved: no independent expert has signed the interface claims. Reviewed by Rodney Osodo (approved the merged board on GitHub); the board's own README lists what is not verified.`,
+    qualification: {
+      text: "This is an engineering draft and a showcase artifact. It is not a completed Class-C qualification result: Class C qualification was not achieved, because no independent expert has signed the memory-interface claims, and no controller or bitstream has run on the board. Case 2 is claimed for the routing of the memory lines only. The status, the KiCad reports and the open items are linked below.",
+      evidence: [
+        { label: "Qualification status and open items", path: "QUALIFICATION.md" },
+        { label: "KiCad design-rule check", path: "reports/ice40_sdram_node.kicad-drc.json" },
+        { label: "KiCad schematic ERC", path: "reports/ice40_sdram_node.kicad-erc.json" },
+        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
+      ],
+    },
+    revision: ICE40_REVISION,
+    mainRevision: ICE40_MAIN_REVISION,
+    reportBuildRevision: ICE40_MAIN_REVISION,
+    reviewedBy: "Rodney Osodo",
+    summary:
+      "A 64 Mbit single-data-rate SDRAM next to a Lattice iCE40HX4K FPGA in a 144-pin TQFP, with an SPI boot flash, a 1x6 programming header and three status LEDs. A USB-C receptacle takes 5 V from VBUS only and powers it through a 1.1 A resettable fuse, a TVS diode and a 1 ohm surge resistor (not surge-tested); an AP7361C-33E makes 3.3 V and a TLV70012 makes the 1.2 V core. A soft controller in the FPGA fabric would drive the SDRAM, which is single data rate: there is no DQS strobe, no differential pair and no DDR. Only DQ8 to DQ15 reach the FPGA and the lower byte is pulled down. The memory nets have declared net classes, length-match groups and skew budgets: the address and command skew is 57.6 mm against a 60 mm limit, and the data bus spread is 6.3 mm against 10 mm, both from the board's README. No controller or bitstream has run on the board, so no interface timing is claimed.",
+    renderAlt:
+      "Ray-traced 3D view of a green six-layer circuit board with a large square 144-pin FPGA in the middle, a long 54-pin memory chip on the left, an 8-pin flash on the right, a 6-pin header on the right edge and a USB-C receptacle at the bottom edge",
+    stats: [
+      { label: "Overall size", value: "70.0 × 61.0 mm" },
+      { label: "Layers", value: "6" },
+      { label: "Track segments · vias", value: "913 · 197" },
+      { label: "KiCad DRC", value: "0 errors, 1 warning" },
+    ],
+    prompt: {
+      summary:
+        "A six-layer iCE40HX4K and IS42S16400J SDR SDRAM node for JLCPCB, powered from a 5 V USB-C receptacle, where every claim must be true and measured and nothing says DDR.",
+      note: "There is no single prompt: the board came from an agent session using the Synth MCP server, then review. The prompt below is a cleaned, self-contained version of the brief for the published board, written from the finished board. It is not the exact text the agent ran, and a different run will not give an identical board.",
+    },
+    model: "An AI agent driving the Synth MCP server (the model is not recorded in the board's README)",
+    keyParts: ["iCE40HX4K", "IS42S16400J"],
+    tools: [
+      { name: "Synth MCP", use: "design, validation and export of the board, as the board's README records" },
+      { name: "Manufacturer datasheets", use: "Lattice DS1040, ISSI IS42S16400J, Diodes AP7361C, Nexperia PTVS6V0S1UR and others, cited in the board's README" },
+      { name: "KiCad 10.0.8", use: "kicad-cli DRC and ERC for this page, then 3D render, GLB and SVG export from the merged board" },
+    ],
+    parts: [
+      { ref: "U3", name: "Lattice iCE40HX4K-TQ144", role: "FPGA, 144-pin TQFP, 107 user I/O" },
+      { ref: "U4", name: "ISSI IS42S16400J-7TLI", role: "64 Mbit SDR SDRAM, 143 MHz, 3.0 to 3.6 V, TSOP-II-54" },
+      { ref: "U5", name: "Winbond W25Q128JVSIQ", role: "SPI boot flash, SOIC-8 208 mil" },
+      { ref: "X1", name: "25 MHz oscillator", role: "Clock on global buffer input GBIN1; the iCE40HX has no internal oscillator" },
+      { ref: "U1", name: "Diodes AP7361C-33E-13", role: "3.3 V low-dropout regulator, 1 A, SOT-223" },
+      { ref: "U2", name: "TI TLV70012DDCR", role: "1.2 V core regulator" },
+      { ref: "L1", name: "Murata BLM18AG601SN1D", role: "Ferrite bead on the PLL supply" },
+      { ref: "J1", name: "Korean Hroparts TYPE-C-31-M-12", role: "USB-C receptacle, 5 V from VBUS only; D+, D- and SBU unconnected" },
+      { ref: "R2 R3", name: "5.1 kΩ", role: "CC1 and CC2 pull-downs" },
+      { ref: "D6 D7", name: "TPD1E10B06", role: "Bidirectional ESD diodes on the two CC lines" },
+      { ref: "F1", name: "Bourns MF-MSMF110/16-2", role: "Resettable fuse, 1.1 A hold, 2.2 A trip, 16 V" },
+      { ref: "D1 R_SURGE", name: "PTVS6V0S1UR and 1 Ω", role: "TVS diode and series resistor that keeps a clamp event off the regulator input" },
+      { ref: "RS1 to RS6", name: "22 Ω", role: "Series resistors at the FPGA end of the command, clock and control lines" },
+      { ref: "RPD1 to RPD8", name: "10 kΩ", role: "DQ0 to DQ7 each pulled to ground, so no two outputs share a net" },
+      { ref: "J2", name: "1x6 header", role: "Programming header: SS_B, SCK, SDI, SDO, CRESET_B, GND" },
+      { ref: "D2 D3 D4", name: "LEDs", role: "Red 3.3 V present, green CDONE (buffered by Q2), green user LED" },
+      { ref: "TP1 to TP7", name: "Test points", role: "On the bottom side; TP1 to TP6 sit in a row 1.3 mm from the bottom edge" },
+      { ref: "H1 H2", name: "M2.5 mounting holes", role: "Opposite corners, 4.0 mm from each edge" },
+    ],
+    checks: [
+      { label: "KiCad design-rule check", value: "0 errors, 1 warning, 0 unconnected items, from `kicad-cli pcb drc --severity-all --refill-zones` (KiCad 10.0.8) on the published board. The warning is a via_dangling on a CRESET_B via. Report: reports/ice40_sdram_node.kicad-drc.json" },
+      { label: "Schematic ERC", value: "0 errors, 18 warnings (17 lib_symbol_issues, 1 lib_symbol_mismatch), from `kicad-cli sch erc` on the published schematic. Report: reports/ice40_sdram_node.kicad-erc.json" },
+      { label: "Routing", value: "913 track segments and 197 vias counted in the published board file; the README says 69 of 69 nets routed with KiCadRoutingTools. Its engine policy verdict is `rejected`, and the README's own counters differ from the delivered board." },
+      { label: "Memory-line figures", value: "From the board's README, measured on the board file there: address and command skew 57.6 mm (limit 60 mm), longest net SD_RAS 68.6 mm (limit 80 mm), data bus spread 6.3 mm (limit 10 mm). SDCLK impedance 49.8 ohm is a closed-form estimate, not a field solve. These were not rerun for this page." },
+      { label: "Release gate", value: "No Synth release-gate record or routing report is published for this board, so none is claimed. The board's README says the skew check E-SYNTH-DRC-019 was not run by Synth's export gate." },
+      { label: "Review state", value: `The merged absmach/synth#446 was approved on GitHub by rodneyosodo on 2026-11-26 after earlier change requests. No independent PCB or signal-integrity expert has signed the interface claims, so Class C qualification was not achieved.` },
+      { label: "Published files", value: `Board, schematic, source and layout files are copies of qualification/class-c/ice40-sdram-node/ from absmach/synth#446 as merged, last board commit ${ICE40_REVISION}, read at Synth main ${ICE40_MAIN_REVISION}. The 3D model, copper-layer SVGs, schematic SVG and render were made from that board with KiCad 10.0.8. The Gerber package and pick-and-place file stay in the Synth repository.` },
+      { label: "Synth build", value: `No Synth build report is published for this board. The files are those of Synth main ${ICE40_MAIN_REVISION}; the KiCad reports were run with KiCad 10.0.8.` },
+    ],
+    limits: [
+      "Class C qualification was not achieved. The independent PCB review that issue #40 requires is still open, and no expert has signed the interface claims.",
+      "The memory is single data rate: no DQS strobe, no differential pair and no DDR. Case 2 is claimed for the routing of the memory lines (length, skew, impedance) only.",
+      "No controller or bitstream has run on the board, so setup, hold and 143 MHz operation are not claimed.",
+      "Return paths: three of the four clock-group vias are farther from a ground via than the 0.8 mm fast-net window. The export lists 115 return-via advisories. The skew check E-SYNTH-DRC-019 was not run by Synth's export gate.",
+      "The 3.3 V budget excludes the FPGA's dynamic current, which depends on the bitstream. The core and I/O figures are startup peaks, and the oscillator figure is for a 20 MHz part, so it is indicative for the 25 MHz one.",
+      "Surge: in a sustained over-voltage the regulator input sees about 6.8 V, 0.3 V over its rating, until the fuse opens. The pulse rating of R_SURGE was not read. Nothing was surge-tested.",
+      "The IS42S16400J figures were read from a mirror copy of the ISSI datasheet because the ISSI-hosted PDF could not be retrieved. Check them against ISSI's own copy.",
+      "The routing engine's policy verdict is rejected, and its counters differ from the counts measured on the board.",
+      "Synth validate reports W-SYNTH-THERMAL-001 on Q2: it applies a generic package rating to an LED switch, not a real load.",
+      "No JLCPCB DFM or BOM-matching run is recorded for the Gerber package. 76 BOM lines are sourced, stock is not firm, and the part pages were read in 2026-11.",
+      "The J1 3D model comes from a repository that states no licence. X1 is a simplified box. The full-board STEP model and the Gerbers are in the Synth repository, not on this page.",
+      "Nothing was fabricated, powered or measured.",
+    ],
+    source: { file: "ice40_sdram_node.synth" },
+    schematicAlt:
+      "Root sheet of the schematic: the power input section with the USB-C receptacle, CC pull-downs, fuse, TVS diode and the SDRAM pull-down resistors, above boxes for the ten sub-sheets: FPGA clock, 3.3 V rail, 1.2 V core rail, FPGA, SDRAM, series termination, configuration, status LEDs, test points and mechanical",
+    layers: [
+      { id: "top", label: "Top", file: "layer-top.svg", alt: "Top copper layer with silkscreen: the FPGA in the middle, the SDRAM on the left joined by parallel tracks, the flash and header on the right and the USB-C receptacle at the bottom edge", note: "Top copper (F.Cu) with silkscreen and the board outline." },
+      { id: "inner1", label: "Inner 1", file: "layer-inner1.svg", alt: "Inner copper layer 1: a ground plane under the top layer with signal tracks and vias", note: "First inner copper layer (In1.Cu)." },
+      { id: "inner2", label: "Inner 2", file: "layer-inner2.svg", alt: "Inner copper layer 2 with signal tracks and ground pour", note: "Second inner copper layer (In2.Cu)." },
+      { id: "inner3", label: "Inner 3", file: "layer-inner3.svg", alt: "Inner copper layer 3 with signal tracks and ground pour", note: "Third inner copper layer (In3.Cu)." },
+      { id: "inner4", label: "Inner 4", file: "layer-inner4.svg", alt: "Inner copper layer 4 with signal tracks and ground pour", note: "Fourth inner copper layer (In4.Cu)." },
+      { id: "bottom", label: "Bottom", file: "layer-bottom.svg", alt: "Bottom copper layer with silkscreen: the row of test points along the bottom edge and a ground pour", note: "Bottom copper (B.Cu) with silkscreen, as exported by KiCad. The test points are on this side." },
+    ],
+    assets: { glb: "ice40_sdram_node.glb", render: "render-3d.png", schematic: "schematic.svg" },
+    files: [
+      { label: "Design source", path: "ice40_sdram_node.synth", note: "The .synth file Synth compiles" },
+      { label: "Placement layout", path: "ice40_sdram_node.placement.layout.toml", note: "Where each part sits on the board, in board millimetres" },
+      { label: "KiCad PCB", path: "kicad/ice40_sdram_node.kicad_pcb", note: "Routed board" },
+      { label: "KiCad schematic (root)", path: "kicad/ice40_sdram_node.kicad_sch", note: "Root sheet; the ten sub-sheets are the other .kicad_sch files in kicad/" },
+      { label: "KiCad project", path: "kicad/ice40_sdram_node.kicad_pro", note: "Project settings" },
+      { label: "Bill of materials", path: "bom.csv", note: "85 lines with manufacturer, part number, LCSC number and sourcing status" },
+      { label: "3D model", path: "ice40_sdram_node.glb", note: "Binary glTF with solder mask, as shown in the viewer" },
+      { label: "Design-rule check", path: "reports/ice40_sdram_node.kicad-drc.json", note: "KiCad 10.0.8 DRC report with zones refilled" },
+      { label: "Schematic ERC", path: "reports/ice40_sdram_node.kicad-erc.json", note: "KiCad 10.0.8 ERC report" },
+      { label: "Qualification status", path: "QUALIFICATION.md", note: "What was run, what the README says, and what is not verified" },
+      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
+      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
     ],
   },
 ];

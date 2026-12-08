@@ -1,0 +1,470 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T13:24:21",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0b6b772c-53f9-53b0-897f-51ccbff10026",
+            "violations": [
+                {
+                    "description": "Symbol 'Si2301CDS' not found in symbol library 'Transistor_FET'",
+                    "items": [
+                        {
+                            "description": "Symbol Q3 [Si2301CDS]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 44.45
+                            },
+                            "uuid": "dda919ce-8c68-5111-83ad-d3d8629268f2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR3827 [+5V_REG]",
+                            "pos": {
+                                "x": 27.94,
+                                "y": 64.77
+                            },
+                            "uuid": "313419a3-1491-5d3d-91b3-89864d25f1db"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR4902 [+5V_REG]",
+                            "pos": {
+                                "x": 38.1,
+                                "y": 55.88
+                            },
+                            "uuid": "4fc50a27-03f6-53fc-8ac9-676c243e3dd6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol 'AP7361C-33E' doesn't match copy in library 'Regulator_Linear'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [AP7361C-33E]",
+                            "pos": {
+                                "x": 48.26,
+                                "y": 55.88
+                            },
+                            "uuid": "843cd502-8d33-5655-8170-04fc17e2e9e6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR3495 [+5V_REG]",
+                            "pos": {
+                                "x": 48.26,
+                                "y": 64.77
+                            },
+                            "uuid": "4b703a04-d910-5957-bb27-22a1faa5d58f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7208 [+5V_REG]",
+                            "pos": {
+                                "x": 91.44,
+                                "y": 49.53
+                            },
+                            "uuid": "1e7045d0-e5e2-5663-9079-15d1f1be1598"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7439 [+5V_HDMI]",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 22.86
+                            },
+                            "uuid": "85c8f6df-c7c8-5e90-87d8-0767c994311f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR8720 [+5V_HDMI]",
+                            "pos": {
+                                "x": 40.64,
+                                "y": 104.14
+                            },
+                            "uuid": "9f8809c0-0bdf-55a2-a373-27861771db48"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7834 [+5V_HDMI]",
+                            "pos": {
+                                "x": 41.91,
+                                "y": 156.21
+                            },
+                            "uuid": "41c944c2-33ec-59cb-b7e3-62e1a7722c9a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR2591 [+5V_HDMI]",
+                            "pos": {
+                                "x": 45.72,
+                                "y": 41.91
+                            },
+                            "uuid": "8053bfef-c1b5-5600-9ccf-7c1213143dd7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR2002 [+5V_HDMI]",
+                            "pos": {
+                                "x": 55.88,
+                                "y": 22.86
+                            },
+                            "uuid": "ef91fe69-29c7-5a94-bbdc-37ffe25703da"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR3278 [+5V_HDMI]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 201.93
+                            },
+                            "uuid": "f2bfba24-1bc8-5686-94d4-b162c46165de"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR2791 [+5V_HDMI]",
+                            "pos": {
+                                "x": 81.28,
+                                "y": 140.97
+                            },
+                            "uuid": "41e8fda6-c772-50c4-a5e2-8222a8b7834f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol 'TPD4E05U06DQA' doesn't match copy in library 'Power_Protection'",
+                    "items": [
+                        {
+                            "description": "Symbol D8 [TPD4E05U06DQA]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 156.21
+                            },
+                            "uuid": "05e640b2-9084-5edb-946f-c60db1d7764f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'TPD4E05U06DQA' doesn't match copy in library 'Power_Protection'",
+                    "items": [
+                        {
+                            "description": "Symbol D9 [TPD4E05U06DQA]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 156.21
+                            },
+                            "uuid": "99971e95-3415-5fef-bc84-26ca499816bf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'IRLML6244' doesn't match copy in library 'Transistor_FET'",
+                    "items": [
+                        {
+                            "description": "Symbol Q1 [IRLML6244]",
+                            "pos": {
+                                "x": 226.06,
+                                "y": 156.21
+                            },
+                            "uuid": "1cffc891-2ca2-5706-a5f0-704a137a78b3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR4030 [+1V2_PLL0]",
+                            "pos": {
+                                "x": 243.84,
+                                "y": 250.19
+                            },
+                            "uuid": "3ec50fbf-4a65-54ee-b339-96d9e1c3a546"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol 'IRLML6244' doesn't match copy in library 'Transistor_FET'",
+                    "items": [
+                        {
+                            "description": "Symbol Q2 [IRLML6244]",
+                            "pos": {
+                                "x": 274.32,
+                                "y": 156.21
+                            },
+                            "uuid": "19128ed3-a2a6-585a-9782-08c7ba1fd552"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR9113 [+1V2_PLL0]",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 547.37
+                            },
+                            "uuid": "26394418-8d6e-5b6a-b06a-ac102201dc21"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR1464 [+1V2_PLL1]",
+                            "pos": {
+                                "x": 57.15,
+                                "y": 547.37
+                            },
+                            "uuid": "a5b253ef-08d4-5913-ab90-8260605c0980"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7169 [+1V2_PLL0]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 238.76
+                            },
+                            "uuid": "cf9ca741-e8d3-52cf-9a18-d256c9d136a9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7766 [+1V2_PLL1]",
+                            "pos": {
+                                "x": 146.05,
+                                "y": 238.76
+                            },
+                            "uuid": "53a1cbc7-19ae-59b9-9bc0-60860dc9a2fe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR9416 [+1V2_PLL0]",
+                            "pos": {
+                                "x": 379.73,
+                                "y": 266.7
+                            },
+                            "uuid": "6b2c8fc3-cae5-5885-84d2-cce72a853cf8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR2999 [+1V2_PLL1]",
+                            "pos": {
+                                "x": 400.05,
+                                "y": 266.7
+                            },
+                            "uuid": "57f54ee4-75c6-5284-b049-0ea3d16d5797"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        },
+        {
+            "path": "/RAILS/",
+            "uuid_path": "/0b6b772c-53f9-53b0-897f-51ccbff10026/92079840-f2b7-5aa3-97b6-73a5abb38a60",
+            "violations": []
+        },
+        {
+            "path": "/FPGA/",
+            "uuid_path": "/0b6b772c-53f9-53b0-897f-51ccbff10026/ad9fbdb7-bb14-58ae-a346-3ae36c62e1b9",
+            "violations": [
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U3 Pin 63 [IOB_103_CBSEL0, Bidirectional, Line]",
+                            "pos": {
+                                "x": 34.29,
+                                "y": 438.15
+                            },
+                            "uuid": "5b3482c4-a0ba-4ced-a7f5-f2ce0d73586f"
+                        },
+                        {
+                            "description": "Symbol #FLG7730 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 48.26,
+                                "y": 66.04
+                            },
+                            "uuid": "3fbe7f7f-9f33-4b54-b0d4-123335129574"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U3 Pin 64 [IOB_104_CBSEL1, Bidirectional, Line]",
+                            "pos": {
+                                "x": 34.29,
+                                "y": 440.69
+                            },
+                            "uuid": "4f4c66e3-0563-42be-b578-fac9cfa1f345"
+                        },
+                        {
+                            "description": "Symbol #FLG7730 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 48.26,
+                                "y": 66.04
+                            },
+                            "uuid": "3fbe7f7f-9f33-4b54-b0d4-123335129574"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/CONFIG FLASH/",
+            "uuid_path": "/0b6b772c-53f9-53b0-897f-51ccbff10026/c3aa9fe9-f4ab-57ae-8ff5-84bc15c69815",
+            "violations": []
+        },
+        {
+            "path": "/HDMI/",
+            "uuid_path": "/0b6b772c-53f9-53b0-897f-51ccbff10026/82b0e768-416f-580c-b153-2fadc3f5c986",
+            "violations": []
+        },
+        {
+            "path": "/STATUS/",
+            "uuid_path": "/0b6b772c-53f9-53b0-897f-51ccbff10026/773a654c-c054-5142-80ca-4e26d1498e51",
+            "violations": []
+        }
+    ],
+    "source": "ice40_hdmi_node.kicad_sch"
+}

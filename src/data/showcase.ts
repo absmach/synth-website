@@ -247,6 +247,8 @@ export const boards: Board[] = [
     mainRevision: BGA_MAIN_REVISION,
     reportBuildRevision: BGA_MAIN_REVISION,
     reviewedBy: "Rodney Osodo",
+    whatItDoes:
+      "An FPGA board built around a 121-ball, 0.8 mm-pitch BGA, a package that is hard to route by hand. It has USB-C power, an SPI boot flash, a 12-pin header and four LEDs, and Synth routed all of its nets.",
     summary:
       "Intended use: a bench node for learning to escape and route a fine-pitch BGA, programmed through an external programmer. It carries no firmware and no USB data path, so it is not a USB device. A Lattice iCE40HX4K in a 121-ball, 0.8 mm pitch BGA is escaped with filled and capped via-in-pad vias under the pads, with a decoupling capacitor on every supply ball. A USB-C receptacle supplies power only: 5.1 kΩ CC pull-downs, TPD1E10B06 TVS diodes on CC1 and CC2, a 0.5 A resettable fuse and a PTVS6V0S1UR TVS on VBUS. An AMS1117-3.3 makes 3.3 V and a TLV70012 makes the 1.2 V core, and a ferrite bead filters the PLL supply. A 25 MHz oscillator drives the global buffer GBIN1, a W25Q128JVSIQ SPI flash holds the bitstream, and a 6-pin header lets an external programmer write the flash. A 12-pin header carries 3.3 V, ground and four FPGA I/O through 100 Ω resistors, with no protection device. The board has four status LEDs, five bottom-side test points and two M2.5 mounting holes.",
     renderAlt:

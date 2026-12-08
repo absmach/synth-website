@@ -27,7 +27,8 @@ for (const b of boards) {
   for (const k of ["slug", "title", "tagline", "status", "summary", "model", "renderAlt", "schematicAlt"]) {
     if (!text(b[k])) fail(`${where}: "${k}" is empty`);
   }
-  if (!text(b.reviewedBy)) fail(`${where}: "reviewedBy" is empty`);
+  // A board whose merged pull request has no approving review leaves reviewedBy empty and says so in the status.
+  if (!text(b.reviewedBy) && !/no approving review/i.test(b.status ?? "")) fail(`${where}: "reviewedBy" is empty and the status does not say there is no approving review`);
   if (!Array.isArray(b.layers) || b.layers.length < 1) fail(`${where}: expected at least one copper layer`);
   for (const l of b.layers ?? []) {
     for (const k of ["id", "label", "file", "alt", "note"]) if (!text(l[k])) fail(`${where}: layer "${l.id}" has an empty "${k}"`);
@@ -95,7 +96,11 @@ for (const b of boards) {
   // unless the page itself explains what the field means.
   const routingFile = (b.files ?? []).map((f) => f.path).find((p) => p.endsWith(".routing.json"));
   const record = routingFile ? read(join(dir, routingFile)) : null;
-  if (record === null) fail(`${where}: no routing report in files`);
+  const release = read(join(dir, "reports/release.json"));
+  // A board routed outside its own folder has no Synth routing or release record: it publishes none and claims no gate result.
+  const hasRecords = record !== null || release !== null;
+  if (routingFile && record === null) fail(`${where}: routing report ${routingFile} is listed but missing`);
+  if (!routingFile && release !== null) fail(`${where}: no routing report in files`);
   if (record !== null && /not fabricated/i.test(b.status) && JSON.parse(record).validation?.fabrication_ready !== false) {
     const gate = (b.checks ?? []).find((c) => c.label === "Release gate")?.value ?? "";
     if (!/fabrication_ready/.test(gate) || !/not a manufacturing sign-off/i.test(gate)) {
@@ -104,19 +109,20 @@ for (const b of boards) {
   }
   // The build the reports came from is the one the board declares, and every report QUALIFICATION.md cites is published.
   const qual = read(join(dir, "QUALIFICATION.md")) ?? "";
-  const release = read(join(dir, "reports/release.json"));
   const reportRevision = record ? JSON.parse(record).provenance?.source_revision : null;
   const releaseRevision = release ? JSON.parse(release).source_revision : null;
-  const publishedBuild = reportRevision ?? releaseRevision;
-  if (!publishedBuild || !publishedBuild.startsWith(b.reportBuildRevision ?? "\0")) {
+  // Some records carry no source_revision; the build is then the one QUALIFICATION.md names.
+  const documentedBuild = hasRecords && reportRevision == null && releaseRevision == null ? qual.match(new RegExp(`\\b${b.reportBuildRevision}[0-9a-f]*\\b`))?.[0] : null;
+  const publishedBuild = reportRevision ?? releaseRevision ?? documentedBuild;
+  if (hasRecords && (!publishedBuild || !publishedBuild.startsWith(b.reportBuildRevision ?? "\0"))) {
     fail(`${where}: reportBuildRevision ${b.reportBuildRevision} is not the source_revision in the routing or release report (${publishedBuild})`);
   }
   for (const cited of new Set(qual.match(/reports\/[\w.-]+\.json/g) ?? [])) {
     if (!existsSync(join(dir, cited))) fail(`${where}: QUALIFICATION.md cites ${cited}, which is not published`);
   }
   // The qualification state is stated, with the evidence a reviewer needs.
-  if (!/engineering draft/i.test(b.qualification?.text ?? "") || !/not a completed class-b qualification/i.test(b.qualification?.text ?? "")) {
-    fail(`${where}: qualification.text must call the board an engineering draft, not a completed Class-B qualification`);
+  if (!/engineering draft/i.test(b.qualification?.text ?? "") || !/not a completed class-[a-d] qualification/i.test(b.qualification?.text ?? "")) {
+    fail(`${where}: qualification.text must call the board an engineering draft, not a completed Class A to D qualification`);
   }
   for (const e of b.qualification?.evidence ?? []) {
     if (!existsSync(join(dir, e.path))) fail(`${where}: qualification evidence missing: ${e.path}`);
@@ -161,7 +167,12 @@ for (const b of boards) {
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the runnable prompt`);
     // The whole source is on the page, not an excerpt: its last statement must be there.
     const source = read(join(dir, b.source.file)) ?? "";
-    const lastStatement = source.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("connect ")).at(-1);
+    // A source wires with `connect` statements, with `net` blocks, or neither; fall back to its last line that is not a comment or a brace.
+    const sourceLines = source.split("\n").map((l) => l.trim());
+    const lastStatement =
+      sourceLines.filter((l) => l.startsWith("connect ")).at(-1) ??
+      sourceLines.filter((l) => l.startsWith("net ")).at(-1) ??
+      sourceLines.filter((l) => l !== "" && l !== "}" && !l.startsWith("//")).at(-1);
     const decoded = page.replace(/&gt;|&#62;/g, ">").replace(/&lt;|&#60;/g, "<").replace(/&quot;|&#34;/g, '"').replace(/&amp;|&#38;/g, "&");
     if (!lastStatement || !decoded.includes(lastStatement)) fail(`${where}: page does not show the whole ${b.source.file} (last statement missing)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);

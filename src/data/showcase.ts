@@ -305,6 +305,8 @@ export const boards: Board[] = [
     mainRevision: "f4113658",
     reportBuildRevision: "0ceb7b80",
     reviewedBy: "Sammy Kerata Oina",
+    whatItDoes:
+      "A small sensor node that reads temperature, humidity, pressure and gas from a Bosch BME680 and keeps data on an EEPROM, run by an STM32G030 microcontroller. It takes 5 V in and has serial, debug and GPIO headers.",
     summary:
       "Intended use: a field sensor node prototype. An STM32G030F6P6 microcontroller reads a Bosch BME680 (temperature, humidity, pressure and gas) and a 24LC256 EEPROM over one I2C bus. It runs from 5 V on a JST XH connector, through a 0.5 A resettable fuse and a Schottky diode, with an AMS1117-3.3 making the 3.3 V rail. The supported load on that rail is 100 mA. It is programmed over an SWD header and has a UART connector and a 12-pin GPIO header with a series resistor and a 3.3 V zener on every line. It has no USB. It is not hardware-proven: it was not fabricated or tested, and the board is not surge-tested.",
     renderAlt:

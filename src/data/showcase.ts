@@ -306,6 +306,8 @@ export const boards: Board[] = [
     mainRevision: "f4113658",
     reportBuildRevision: "a81ec372",
     reviewedBy: "rodneyosodo",
+    whatItDoes:
+      "An FPGA board that drives video pairs to an HDMI connector on six layers. It meets its skew budget; pair spacing and impedance are still open, and no HDMI compliance is claimed.",
     summary:
       "An iCE40HX4K FPGA in a 144-pin TQFP (0.5 mm pitch) drives an HDMI Type-A receptacle through four TMDS-style pairs with 270 ohm source resistors. The board also has level-shifted DDC lines, a hot-plug-detect divider, a fused +5 V HDMI pin, an SPI boot flash and four status LEDs. It is powered from 5.0 to 5.25 V on a 2-pin terminal (PTC fuse, TVS and a P-MOSFET reverse-polarity stage), with a 3.3 V LDO (AP7361C) and a 1.2 V core regulator (TLV70012). The interface is DVI-style: LVCMOS33 outputs through series resistors, because the iCE40 cannot source TMDS levels. The board declares impedance, pair spacing and skew for its TMDS pairs, and the copper was measured against those declarations: only the skew budget is met. The pairs are routed as independent nets, so they are not a coupled differential interface. No HDMI compliance is claimed.",
     renderAlt:

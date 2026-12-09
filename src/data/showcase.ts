@@ -357,7 +357,7 @@ export const boards: Board[] = [
       { label: "Routing", value: "672 track segments and 110 vias (109 at 0.6/0.2 mm, one at 0.46/0.2 mm), 1338.7 mm of copper, counted from the board file. GND pours on both layers and four keepouts at the mounting-hole screw heads." },
       { label: "Bill of materials", value: "94 lines in kicad/bom.csv: 75 sourced parts, one consigned part (F1) and 18 board features (four mounting holes and 14 test points). Six datasheets are marked not opened or not found in the notes' sourcing table." },
       { label: "Review state", value: "Rodney Osodo approved the merged pull request. The registry parts tps2553_sot23_6 and mf_msmf160_24x have no reviewer, so the export is marked UNTRUSTED / NOT FOR FABRICATION until a person reviews them. The independent PCB review required by #39 is open." },
-      { label: "Published files", value: "Board, schematic, source, layout and bill of materials are copied from absmach/synth#270 as merged, revision 7311df9f (qualification/class-a/irrigation-controller/). The checks, 3D model, STEP file, render, copper-layer SVGs and schematic SVGs were regenerated from that board with KiCad 10.0.8. There is no Synth routing or release report for this board." },
+      { label: "Published files", value: "Board, schematic, source, layout and bill of materials are copied from absmach/synth#270 as merged, revision 7311df9f (qualification/class-a/irrigation-controller/). The checks, 3D model, STEP file, render, copper-layer SVGs and schematic SVGs were regenerated from that board with KiCad 10.0.8. There is no Synth routing or release report for this board. A stand-in body was added for the light sensor (U4), so the 3D model, STEP file and render show it; the board file is unchanged. Mounting holes have no body." },
       { label: "Synth build", value: "The board package was built on Synth main 26331a6e, as stated in the notes. The merged pull request is 8123ddb9." },
     ],
     limits: [
@@ -376,7 +376,7 @@ export const boards: Board[] = [
       "J_FLOW is a 3-pin PH connector like the soil connectors, so it can be cross-mated. Its pin order keeps 12 V off every soil signal pin, but it was not tested with a real cable.",
       "The I2C bus is specified for 100 kHz. 400 kHz holds only while the breakout and its cable add no more than 75 pF.",
       "The supply is 12 V DC only. The 31 µF derated buck output capacitance is an assumption, and no loop-stability or load-transient result exists.",
-      "The 3D model, copper SVGs and schematic SVGs show the committed board. The schematic image is the top sheet, which holds ten sheet boxes; the ten sheets are in the schematic folder.",
+      "The 3D model, copper SVGs and schematic SVGs show the committed board. The schematic image tiles the top sheet and the ten sheets on one page without their notes; each sheet with its notes is in the schematic folder.",
     ],
     source: { file: "irrigation_controller.synth" },
     schematicAlt:
@@ -417,6 +417,7 @@ export const boards: Board[] = [
       { label: "Fuse 3D model", path: "models/Fuse_1812_4532Metric.step", note: "Simplified body that KiCad's library lacks; the board file refers to it" },
       { label: "Test point 3D model", path: "models/TestPoint_Pad_D1.5mm.step", note: "Test point model that the board file refers to" },
       { label: "3D model", path: "irrigation_controller.glb", note: "Binary glTF, as shown in the viewer" },
+      { label: "Light sensor 3D model (stand-in)", path: "models/DFN-6-1EP_2x2mm_P0.65mm_EP1x1.6mm.step", note: "KiCad's 2 x 2 mm DFN-6 body, used for U4; the Lite-On LTR-303ALS-01 is 2.0 x 2.0 x 0.7 mm and its pads differ" },
       { label: "3D model (STEP)", path: "irrigation_controller.step", note: "The board and component models as a STEP assembly, for CAD and enclosure work" },
       { label: "Schematic sheet: MCU", path: "schematic/sheet-mcu.svg", note: "STM32G030, reset, debug header and crystal" },
       { label: "Schematic sheet: 3.3 V buck", path: "schematic/sheet-buck-3v3.svg", note: "AP63203 buck, inductor and capacitors" },

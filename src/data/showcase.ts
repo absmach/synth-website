@@ -353,7 +353,7 @@ export const boards: Board[] = [
       { label: "Copper", value: "422 track segments and 142 vias in the published board file, counted from it. The routing record says 423 segments and 82 vias; the board's README says the exporter's repair passes add ground vias. The two counts were not reconciled." },
       { label: "Return paths", value: "12 non-blocking advisories: a layer change with no ground return via within 1.53 mm, all on nets whose class declares edge_rate slow. The board's README measures the nearest ground via at 2.00 to 4.03 mm. Nobody has simulated or measured them." },
       { label: "Router", value: "KiCadRoutingTools (the commit is pinned in the board's README), with the strict-size policy. The record says engine_policy_verdict rejected beside fabrication_ready true: 3 features were below the requested size and Synth then checked the delivered board itself. Time to route: 637 s, from the record." },
-      { label: "Published files", value: "Source, layout, KiCad project and BOM are byte-identical to qualification/class-a/i2c-sensor-node/ in absmach/synth as merged in #268, last changed by df23af47. The routing record has the directory prefixes removed, and the DRC and ERC reports were rerun with KiCad 10.0.8. The 3D model, STEP file, render, copper-layer SVGs and schematic SVG are made from that board by KiCad 10.0.8." },
+      { label: "Published files", value: "Source, layout, KiCad project and BOM are byte-identical to qualification/class-a/i2c-sensor-node/ in absmach/synth as merged in #268, last changed by df23af47. The routing record has the directory prefixes removed, and the DRC and ERC reports were rerun with KiCad 10.0.8. The 3D model, STEP file, render, copper-layer SVGs and schematic SVG are made from that board by KiCad 10.0.8. The fuse (F1) model was added, so the 3D model, STEP file and render show it; the board file is unchanged. Mounting holes have no body." },
       { label: "Synth build", value: "The final exports were made on Synth 0ceb7b80 (from the board's README; the routing record has no source_revision). This page was prepared from absmach/synth main f4113658." },
     ],
     limits: [
@@ -402,6 +402,7 @@ export const boards: Board[] = [
       { label: "Bill of materials", path: "kicad/bom.csv", note: "Reference, value, description, KiCad symbol and footprint, LCSC number and MPN where the registry has them" },
       { label: "Symbol library table", path: "kicad/sym-lib-table", note: "The generated symbol library" },
       { label: "3D model", path: "i2c-sensor-node.glb", note: "Binary glTF, as shown in the viewer" },
+      { label: "Fuse 3D model", path: "models/Fuse_1812_4532Metric.step", note: "Simplified 1812 fuse body that KiCad's library lacks; used for the 3D model, STEP file and render only" },
       { label: "3D model (STEP)", path: "i2c_sensor_node.step", note: "The board and component models as a STEP assembly, for CAD and enclosure work" },
       { label: "Route record", path: "reports/i2c_sensor_node.routing.json", note: "Synth's routing run: router, settings, statistics, validation and advisories" },
       { label: "Design-rule check", path: "reports/i2c_sensor_node.drc.json", note: "KiCad 10.0.8 DRC report for the routed board" },

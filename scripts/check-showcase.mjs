@@ -8,6 +8,7 @@ const root = new URL("..", import.meta.url).pathname;
 const failures = [];
 const fail = (msg) => failures.push(msg);
 
+const { stories } = await import(join(root, "src/data/showcase-stories.ts")).catch(() => ({ stories: {} }));
 const { boards } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
   fail(`src/data/showcase.ts could not be loaded: ${e.code ?? e.message}`);
   return { boards: [] };
@@ -28,6 +29,7 @@ for (const b of boards) {
     if (!text(b[k])) fail(`${where}: "${k}" is empty`);
   }
   // A board whose merged pull request has no approving review leaves reviewedBy empty and says so in the status.
+  if (!text(stories[b.slug]?.starter) || !list(stories[b.slug]?.variations)) fail(`${where}: no story (starting prompt and variations) in src/data/showcase-stories.ts`);
   if (!text(b.reviewedBy) && !/no approving review/i.test(b.status ?? "")) fail(`${where}: "reviewedBy" is empty and the status does not say there is no approving review`);
   if (!Array.isArray(b.layers) || b.layers.length < 1) fail(`${where}: expected at least one copper layer`);
   for (const l of b.layers ?? []) {

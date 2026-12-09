@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1404.2141387939453mm" height="458.2577209472656mm" viewBox="0 0 1404.2141387939453 458.2577209472656">
-<text x="0" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">TOP SHEET</text><svg x="0" y="14" width="258.9880065917969" height="161.92401123046875" viewBox="14.283147811889648 10.986000061035156 258.9880065917969 161.92401123046875" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1487.8433990478516mm" height="335.59691619873047mm" viewBox="-1 -1 1489.8433990478516 337.59691619873047">
+<rect x="0" y="0" width="266.9880065917969" height="185.92401123046875" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="133.49400329589844" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">TOP SHEET</text>
+<svg x="0" y="16" width="266.9880065917969" height="169.92401123046875" viewBox="10.283147811889648 6.986000061035156 266.9880065917969 169.92401123046875" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g><g style="fill:none; 
 stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
@@ -39788,7 +39790,9 @@ stroke-linecap:round; stroke-linejoin:round;">
 L219.7100 143.5100
 "></path>
 </g></svg>
-<text x="274.9880065917969" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">BUCK 3V3</text><svg x="274.9880065917969" y="14" width="219.7545623779297" height="107.64208984375" viewBox="10.336649894714355 14.097494125366211 219.7545623779297 107.64208984375" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="266.9880065917969" y="0" width="227.7545623779297" height="185.92401123046875" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="380.8652877807617" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">BUCK 3V3</text>
+<svg x="266.9880065917969" y="16" width="227.7545623779297" height="115.64208984375" viewBox="6.3366498947143555 10.097494125366211 227.7545623779297 115.64208984375" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.5080; stroke-opacity:1; 
@@ -56779,7 +56783,9 @@ L27.9400 97.7900
 L27.9400 97.7900
 "></path>
 </g></svg>
-<text x="510.74256896972656" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">FLOW</text><svg x="510.74256896972656" y="14" width="193.81430053710938" height="125.61216735839844" viewBox="14.233001708984375 17.177398681640625 193.81430053710938 125.61216735839844" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="494.74256896972656" y="0" width="201.81430053710938" height="185.92401123046875" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="595.6497192382812" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">FLOW</text>
+<svg x="494.74256896972656" y="16" width="201.81430053710938" height="133.61216735839844" viewBox="10.233001708984375 13.177398681640625 201.81430053710938 133.61216735839844" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g><g style="fill:#FFFFC2; fill-opacity:1.0000; stroke:none;">
 <rect x="52.070000" y="40.640000" width="2.540000" height="7.620000" rx="0.000000"></rect>
@@ -78405,7 +78411,9 @@ L95.2500 97.7900
 L102.8700 97.7900
 "></path>
 </g></svg>
-<text x="720.5568695068359" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">I2C SENSORS</text><svg x="720.5568695068359" y="14" width="275.45684814453125" height="149.5520782470703" viewBox="12.116300582885742 14.097482681274414 275.45684814453125 149.5520782470703" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="696.5568695068359" y="0" width="283.45684814453125" height="185.92401123046875" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="838.2852935791016" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">I2C SENSORS</text>
+<svg x="696.5568695068359" y="16" width="283.45684814453125" height="157.5520782470703" viewBox="8.116300582885742 10.097482681274414 283.45684814453125 157.5520782470703" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
@@ -106052,7 +106060,9 @@ L256.5400 26.6700
 </g><g style="fill:#009600; fill-opacity:1.0000; stroke:none;">
 <circle cx="139.7000" cy="57.1500" r="0.4572"></circle> 
 </g></svg>
-<text x="0" y="202.92401123046875" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">LEDS</text><svg x="0" y="205.92401123046875" width="499.8296813964844" height="46.6821403503418" viewBox="28.25314712524414 12.827449798583984 499.8296813964844 46.6821403503418" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="980.0137176513672" y="0" width="507.8296813964844" height="185.92401123046875" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="1233.9285583496094" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">LEDS</text>
+<svg x="980.0137176513672" y="16" width="507.8296813964844" height="54.6821403503418" viewBox="24.25314712524414 8.827449798583984 507.8296813964844 54.6821403503418" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
@@ -114917,7 +114927,9 @@ stroke-linecap:round; stroke-linejoin:round;">
 L34.2900 20.3200
 "></path>
 </g></svg>
-<text x="515.8296813964844" y="202.92401123046875" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">MCU</text><svg x="515.8296813964844" y="205.92401123046875" width="227.57826232910156" height="125.67290496826172" viewBox="11.606649398803711 14.097497940063477 227.57826232910156 125.67290496826172" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="0" y="185.92401123046875" width="235.57826232910156" height="149.67290496826172" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="117.78913116455078" y="198.92401123046875" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">MCU</text>
+<svg x="0" y="201.92401123046875" width="235.57826232910156" height="133.67290496826172" viewBox="7.606649398803711 10.097497940063477 235.57826232910156 133.67290496826172" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
@@ -154288,7 +154300,9 @@ L115.5700 22.8600
 L115.5700 22.8600
 "></path>
 </g></svg>
-<text x="759.4079437255859" y="202.92401123046875" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">SOIL 1</text><svg x="759.4079437255859" y="205.92401123046875" width="230.0030975341797" height="102.33958435058594" viewBox="12.600101470947266 9.970000267028809 230.0030975341797 102.33958435058594" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="235.57826232910156" y="185.92401123046875" width="238.0030975341797" height="149.67290496826172" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="354.5798110961914" y="198.92401123046875" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">SOIL 1</text>
+<svg x="235.57826232910156" y="201.92401123046875" width="238.0030975341797" height="110.33958435058594" viewBox="8.600101470947266 5.970000267028809 238.0030975341797 110.33958435058594" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g><g style="fill:#FFFFC2; fill-opacity:1.0000; stroke:none;">
 <rect x="50.800000" y="27.940000" width="2.540000" height="7.620000" rx="0.000000"></rect>
@@ -170341,7 +170355,9 @@ L44.4500 36.8300
 </g><g style="fill:#009600; fill-opacity:1.0000; stroke:none;">
 <circle cx="43.1800" cy="34.2900" r="0.4572"></circle> 
 </g></svg>
-<text x="1005.4110412597656" y="202.92401123046875" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">SOIL 2</text><svg x="1005.4110412597656" y="205.92401123046875" width="230.0030975341797" height="102.33958435058594" viewBox="12.600101470947266 9.970000267028809 230.0030975341797 102.33958435058594" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="473.58135986328125" y="185.92401123046875" width="238.0030975341797" height="149.67290496826172" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="592.5829086303711" y="198.92401123046875" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">SOIL 2</text>
+<svg x="473.58135986328125" y="201.92401123046875" width="238.0030975341797" height="110.33958435058594" viewBox="8.600101470947266 5.970000267028809 238.0030975341797 110.33958435058594" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g><g style="fill:#FFFFC2; fill-opacity:1.0000; stroke:none;">
 <rect x="50.800000" y="27.940000" width="2.540000" height="7.620000" rx="0.000000"></rect>
@@ -186794,7 +186810,9 @@ L44.4500 36.8300
 </g><g style="fill:#009600; fill-opacity:1.0000; stroke:none;">
 <circle cx="43.1800" cy="34.2900" r="0.4572"></circle> 
 </g></svg>
-<text x="1251.4141387939453" y="202.92401123046875" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">TEST POINTS AND MOUNTING</text><svg x="1251.4141387939453" y="205.92401123046875" width="152.8" height="96.47669219970703" viewBox="12.499200820922852 15.367483139038086 152.8 96.47669219970703" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="711.5844573974609" y="185.92401123046875" width="184" height="149.67290496826172" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="803.5844573974609" y="198.92401123046875" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">TEST POINTS AND MOUNTING</text>
+<svg x="767.6336555480957" y="201.92401123046875" width="71.90160369873047" height="104.47669219970703" viewBox="8.499200820922852 11.367483139038086 71.90160369873047 104.47669219970703" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g><g style="fill:none; 
 stroke:#840000; stroke-width:1.2700; stroke-opacity:1; 
@@ -188860,7 +188878,9 @@ stroke-linecap:round; stroke-linejoin:round;">
 
 
 </g></g></svg>
-<text x="0" y="358.59691619873047" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">VALVE 1</text><svg x="0" y="361.59691619873047" width="171.776611328125" height="96.66080474853516" viewBox="12.876649856567383 13.899599075317383 171.776611328125 96.66080474853516" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="895.5844573974609" y="185.92401123046875" width="179.776611328125" height="149.67290496826172" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="985.4727630615234" y="198.92401123046875" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">VALVE 1</text>
+<svg x="895.5844573974609" y="201.92401123046875" width="179.776611328125" height="104.66080474853516" viewBox="8.876649856567383 9.899599075317383 179.776611328125 104.66080474853516" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
@@ -205504,7 +205524,9 @@ L128.2700 29.2100
 </g><g style="fill:#009600; fill-opacity:1.0000; stroke:none;">
 <circle cx="78.7400" cy="27.9400" r="0.4572"></circle> 
 </g></svg>
-<text x="187.776611328125" y="358.59691619873047" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">VALVE 2</text><svg x="187.776611328125" y="361.59691619873047" width="171.776611328125" height="96.66080474853516" viewBox="12.876649856567383 13.899599075317383 171.776611328125 96.66080474853516" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="1075.361068725586" y="185.92401123046875" width="179.776611328125" height="149.67290496826172" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="1165.2493743896484" y="198.92401123046875" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">VALVE 2</text>
+<svg x="1075.361068725586" y="201.92401123046875" width="179.776611328125" height="104.66080474853516" viewBox="8.876649856567383 9.899599075317383 179.776611328125 104.66080474853516" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 

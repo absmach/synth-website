@@ -379,7 +379,8 @@ export const boards: Board[] = [
     ],
     source: { file: "ice40_hdmi_node.synth" },
     schematicAlt:
-      "The main sheet of the board's schematic, plotted by KiCad; the five function sheets (rails, FPGA, configuration flash, HDMI and status) are published beside it as separate files",
+      "One-page schematic of the HDMI node: the top sheet, then configuration flash, FPGA, HDMI, power rails and status LEDs, each sheet in its own labelled block",
+    schematicNote: "All sheets are tiled on one page; long sheet notes are left out. The full sheets are in the KiCad files.",
     layers: [
       {
         id: "top",

@@ -752,3 +752,82 @@ html:has(dialog[open]) {
     grid-template-columns: 1fr;
   }
 }
+
+/* The brief in one sentence, the start-your-own panel and the three kinds of evidence. */
+.sc-asked {
+  max-width: 44em;
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--blue);
+  background: var(--soft);
+  border-radius: 0 10px 10px 0;
+  color: #27364b;
+  line-height: 1.5;
+}
+.sc-try {
+  background: var(--soft);
+  border-radius: 14px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+.sc-variations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.sc-variations li {
+  padding: 8px 14px;
+  border: 1px solid #d9e0eb;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+}
+.sc-try-note {
+  margin: 14px 0 0;
+  font: 12px/1.6 var(--mono);
+  color: var(--muted);
+}
+.sc-evidence {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+}
+.sc-status-full {
+  grid-column: 1 / -1;
+}
+.sc-evidence > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid #d9e0eb;
+  border-radius: 12px;
+  background: #fff;
+}
+.sc-evidence span {
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-evidence strong {
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.sc-evidence p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3c4b60;
+}
+@media (max-width: 760px) {
+  .sc-evidence {
+    grid-template-columns: 1fr;
+  }
+}

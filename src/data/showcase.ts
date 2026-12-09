@@ -4,6 +4,7 @@ export interface Board {
   tagline: string;
   status: string;
   qualification: { text: string; evidence: { label: string; path: string }[] };
+  qualificationRecord?: string;
   revision: string;
   mainRevision: string;
   reportBuildRevision: string;
@@ -33,6 +34,10 @@ const USB_REPORT_BUILD_REVISION = "e6455e1";
 const BUCK_REVISION = "f1d3947";
 const BUCK_MAIN_REVISION = "a79570c";
 const BUCK_REPORT_BUILD_REVISION = "a79570c";
+// The Class D carrier merged in #417; #576 updates its record and fabrication package.
+const CM4_REVISION = "067ceca";
+const CM4_MAIN_REVISION = "26331a6e";
+const CM4_REPORT_BUILD_REVISION = "26331a6e";
 
 export const boards: Board[] = [
   {
@@ -299,6 +304,173 @@ export const boards: Board[] = [
       { label: "Manufacturing-package gate result", path: "reports/release-fab.json", note: "Synth's record for the Gerber, drill and pick-and-place package" },
       { label: "Qualification matrix", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open. Published as merged; its reproduce section and the Gerber, drill, pick-and-place and pad-gap files live in absmach/synth#110" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip. Regenerated for this folder; the matrix's hash paragraph describes the Synth repository copy" },
+      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+    ],
+  },
+  {
+    slug: "cm4-carrier",
+    title: "Raspberry Pi CM4 industrial carrier",
+    tagline: "A 200-pin module interface on six layers.",
+    status: `Experimental Class D board. Not fabricated, not powered, not hardware-tested. Reviewed by ${reviewedBy} (author), not independently; all human review gates are open.`,
+    qualification: {
+      text: "This is an engineering draft and a showcase artifact, not a completed Class D qualification. It is an experimental carrier: the routing, KiCad checks, Synth diagnostics and one UVLO simulation are published, but there is no release verdict and the SI/PI, EMC, thermal, mechanical-fit and fabrication reviews are open. Synth's routing gate passing is not a qualification.",
+      evidence: [
+        { label: "Qualification record and open items", path: "README.md" },
+        { label: "UVLO and feedback simulation", path: "cm4_carrier.sim.toml" },
+        { label: "Fabrication package (not release evidence)", path: "fab/gerbers.zip" },
+        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
+      ],
+    },
+    qualificationRecord: "README.md",
+    revision: CM4_REVISION,
+    mainRevision: CM4_MAIN_REVISION,
+    reportBuildRevision: CM4_REPORT_BUILD_REVISION,
+    reviewedBy,
+    summary:
+      "Intended use: an experimental carrier for a Raspberry Pi Compute Module 4, for interface and layout work on a 200-pin module. It is not a product and no CM4 was fitted. The module sits on two Hirose DF40C-100DS-0.4V(51) receptacles. The carrier adds Gigabit Ethernet, four USB 2.0 ports on two stacked USB-A receptacles, HDMI0, a microSD socket, CAM0 and DSI0 FFC connectors, a 40-pin GPIO header, an RTC with a CR2032 holder, a fan header and a 12 V input. An LMR33640 makes 5 V at 3 A and an LMR38010 makes 3.3 V at 1 A, with power-good sequencing between them. The board is 100.0 × 80.0 mm on six layers: F.Cu and B.Cu signal, In1.Cu and In4.Cu ground, In2.Cu and In3.Cu signal, on the JLCPCB HDI process.",
+    renderAlt:
+      "Angled 3D view of a green six-layer carrier board with a 40-pin header along the left edge, a CR2032 holder and two FFC connectors at the front-left, two long CM4 DF40 receptacles in the middle, a microSD socket, an RJ45 magjack, an HDMI port and two stacked USB-A receptacles on the right edge",
+    stats: [
+      { label: "Overall size", value: "100.0 × 80.0 mm" },
+      { label: "Layers", value: "6" },
+      { label: "Nets routed", value: "156 of 156" },
+      { label: "KiCad DRC", value: "0 errors, 0 warnings" },
+    ],
+    prompt: {
+      summary:
+        "A six-layer Raspberry Pi CM4 carrier with a 200-pin module interface, GbE, a four-port USB 2.0 hub, HDMI0, microSD, two FFC connectors, a 40-pin GPIO header, an RTC and a 12 V to 5 V and 3.3 V power chain, where every claim must be true and measured.",
+      note: "There is no single prompt: the board was built in agent sessions and then changed by review rounds, including a placement rework, removal of the 1.8 V stage and moving the test points to the back. The prompt below is a cleaned, self-contained version of that brief, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and a different run will not give an identical board.",
+    },
+    model: "Synth MCP agent sessions (model not recorded in the board folder), with hand review",
+    keyParts: ["CM4", "USB2514B", "TPS2553", "LMR33640", "LMR38010"],
+    tools: [
+      { name: "Synth MCP", use: "the brief asked for the design through the MCP server; the published record is the source, placement, validate and dump-ir output" },
+      { name: "Manufacturer datasheets", use: "Raspberry Pi, TI, Microchip, Hirose, UDE, Molex, Same Sky, NXP, ECS, Keystone and LCSC datasheets, cited in the README's part reviews" },
+      { name: "KiCad and KiCadRoutingTools", use: "kicad-cli DRC, ERC, Gerber, PDF, STEP and render export; KiCadRoutingTools routed the board on the HDI profile. FreeRouting was not used." },
+    ],
+    parts: [
+      { ref: "J_CM4A J_CM4B", name: "Hirose DF40C-100DS-0.4V(51)", role: "200-pin CM4 interface, 143 pins used and 57 not connected" },
+      { ref: "U1", name: "TI LMR33640", role: "12 V to 5 V buck, 3 A rail, 400 kHz, power-good" },
+      { ref: "U2", name: "TI LMR38010", role: "5 V to 3.3 V buck, 1 A, 784 kHz, enabled by PG_5V" },
+      { ref: "U4", name: "Microchip USB2514B", role: "Four-port USB 2.0 hub, self-powered, with a 24 MHz crystal" },
+      { ref: "U5 to U8 U10", name: "TI TPS2553", role: "Current-limited port switches, 500 mA USB ports and the HDMI 5 V supply" },
+      { ref: "J_ETH", name: "UDE RB1-125B8G1A", role: "Gigabit Ethernet magjack with four ESD arrays" },
+      { ref: "J_USB1 J_USB2", name: "Same Sky UJ2-ADH-3-TH", role: "Two stacked USB-A receptacles, four ports" },
+      { ref: "J_HDMI", name: "HDMI-A receptacle", role: "HDMI0, with a TXS0108E DDC level shifter and a TPS2553 5 V switch" },
+      { ref: "J_SD", name: "Molex 47219-2001", role: "microSD socket, 4-bit, VDD switched by a TPS22918" },
+      { ref: "J_CAM J_DSI", name: "Hirose FH12-22S-0.5SH(55)", role: "Two 22-pin 0.5 mm FFC connectors, CAM0 and DSI0" },
+      { ref: "J_GPIO1 J_GPIO2", name: "2 × 1x20 2.54 mm headers", role: "The 40-pin Raspberry Pi header, all 28 CM4 GPIOs" },
+      { ref: "U12 Y2 J_BT1", name: "NXP PCF85063ATL, 32.768 kHz crystal, CR2032 holder", role: "RTC on +3V3 or the coin cell" },
+      { ref: "Q1 F1 D1", name: "DMP3098L, 2.6 A PTC, SMAJ15A", role: "Reverse-polarity FET with a gate clamp, input fuse and TVS" },
+      { ref: "J1", name: "JST XH 2-pin", role: "12 V input" },
+      { ref: "H1 to H4", name: "M2.5 non-plated holes", role: "Mounting holes in the four corners" },
+      { ref: "TP_5V to TP_HDMI_FLT", name: "Ten 1.5 mm test pads", role: "Rails, reference, reset and power-good test points on the back" },
+    ],
+    checks: [
+      { label: "Routing", value: "156 nets connected, 0 open; 4403 track segments, 807 vias, 11133 mm of copper. Routed with KiCadRoutingTools on the six-layer HDI profile, with the DF40 underpad escape on In2/In3. The route is a committed artefact: on current main the router rejects the J_CM4A escape, so it cannot be re-run end to end. Record: README.md, Routing history" },
+      { label: "KiCad design-rule check", value: "0 errors, 0 warnings, 0 unconnected items, from `kicad-cli pcb drc --severity-all --refill-zones` on the committed board, with and without zone refill. Record: README.md, Checks" },
+      { label: "Schematic ERC", value: "0 errors, 2 warnings: one library issue (`Q1` Si2301CDS is not in KiCad's `Transistor_FET` library) and one `label_multiple_wires`. Record: README.md, Checks" },
+      { label: "Synth validate", value: "0 errors, 69 warnings, 2 info (71 diagnostics). Every one is triaged in the README and pinned by a test; `synth dump-ir` lowers 178 components and 156 nets with no netlist errors." },
+      { label: "UVLO and feedback simulation", value: "`synth sim` on the resistor networks: 5 PASS, 0 FAIL. `uvlo_on` 1.22616 V and `uvlo_off` 1.13079 V are inside the LMR33640 EN window; the 5 V and 3.3 V feedback midpoints are 0.9968 V and 0.9955 V; `pg_5v_low` is 0.192 V. Deck: cm4_carrier.sim.toml" },
+      { label: "Synth check --fab", value: "INCOMPLETE (exit 3), no release verdict. The source and simulation stages pass, the manufacturing stage fails on the unrouted baseline, and the DRC stage is blocked because the router rejects the U4 grid-array escape. The Gerbers are plotted separately and are not release evidence." },
+      { label: "Part reviews", value: "The 11 parts authored for this board were reviewed by Steve Munene on 2026-12-04 against their datasheets, one by one, with citations in the part files. This is an author review, not an independent review; the SI/PI, EMC, thermal, mechanical, fabrication and manufacturer gates are open." },
+      { label: "Fabrication package", value: "Gerbers, BOM and CPL plotted with `kicad-cli` from the committed board; 18 Gerber/drill files, 178 BOM lines and 164 placement entries. Not release evidence, and the HDI via-in-pad fill is not confirmed with a fab." },
+      { label: "Published files", value: `Board, schematic sheets, source, placement, simulation deck, README, KiCad project and fabrication package are from absmach/synth#417, updated by the #576 review follow-up, revision ${CM4_REVISION}. The copper-layer SVGs, composed schematic SVG, GLB and render are made from that board with KiCad 10.0.7. The GLB omits the GND zone fills and the one missing KiCad test-point model; the layer SVGs show the copper.` },
+      { label: "Synth build", value: `The validation, dump-ir and check --fab runs were made on Synth main ${CM4_MAIN_REVISION} plus the review changes, with KiCad 10.0.7. The board was routed with KiCadRoutingTools, not FreeRouting.` },
+    ],
+    limits: [
+      "Experimental Class D board, not a product. Not fabricated, not powered and not hardware-tested. The authored parts were reviewed by their author, not independently; all human review gates are open.",
+      "No release verdict. `synth check --fab` returns INCOMPLETE, the manufacturing stage fails on the unrouted baseline, and the DRC stage is blocked by the U4 grid-array escape. Gerbers are plotted but are not release evidence.",
+      "The route is not reproducible on current main: KiCadRoutingTools rejects the J_CM4A DF40 escape. The committed copper is one successful run, not a two-run determinism result.",
+      "No signal-integrity measurement. There is no eye diagram, TDR or compliance test for Ethernet, USB or HDMI, and the declared 100 Ω and 90 Ω pairs are not verified. The router does not guarantee coupled routing, length matching or a reference plane.",
+      "No EMC, ESD or surge test. The TVS arrays and the ferrite bead are datasheet choices; no radiated or conducted emissions were measured and no ESD gun was used.",
+      "No thermal simulation or measurement. The regulators sit on via-in-pad exposed pads, but no junction temperature or board temperature was measured.",
+      "No CM4 was fitted. The pin map is from the CM4 datasheet, the DF40 rating is from the Hirose page, and no hub was enumerated. No microSD card, camera, display, battery or fan was fitted.",
+      "Power-up sequencing is designed in, not simulated or measured: no regulator has a SPICE model, and no timing was captured.",
+      "12 V input only. At the 9 V UVLO the full 3 A load is 2.26 A, above the PTC's 2.00 A hold at 60 C; the 60 C ambient limit applies at 12 V. No input transient or reverse-polarity test was done.",
+      "The USB port outputs carry 1 µF and 100 nF, not the 120 µF per hub that the TPS2553 datasheet notes for USB.",
+      "The RTC coin-cell life and the 32.768 kHz accuracy were not calculated or measured.",
+      "The regulator values follow the datasheet examples. There is no loop measurement, load-transient result or efficiency measurement.",
+      "The custom 3D models were placed by eye, not measured. Four come from EasyEDA/LCSC and the USB-A from the manufacturer; their terms are in models/README.md. The PCB references model files that are not in this download, so its 3D view will show missing parts; the whole-board STEP has them embedded.",
+      "Sourcing is incomplete: 32 BOM lines are sourced, 99 are generic and 33 have no LCSC number. Stock and availability were not checked at order time.",
+      "Mechanical fit is not checked: no enclosure, screw-head or connector mating was measured. The mounting holes and test points have no 3D body.",
+      "The schematic ERC is not clean (2 warnings), and the 71 Synth diagnostics are triaged, not zero. No CM4 software or driver work is in this repository, so no interface was exercised.",
+    ],
+    source: { file: "cm4_carrier.synth" },
+    schematicAlt:
+      "Four-page schematic arranged in a 2 × 2 grid: the CM4 module interface, the interfaces (GbE, USB, HDMI, microSD and FFC), the peripherals (RTC, GPIO, LEDs and fan) and the power chain (12 V input, 5 V and 3.3 V bucks), each in its own group boxes",
+    layers: [
+      {
+        id: "top",
+        label: "Top",
+        file: "layer-top.svg",
+        alt: "Top copper layer with silkscreen: the 40-pin header at the left, the CR2032 holder and FFC connectors at the front-left, the CM4 DF40 receptacles in the middle, and the RJ45, HDMI, microSD and USB-A connectors at the right, over a ground pour",
+        note: "Top copper (F.Cu) with silkscreen. Signal routing, components and a GND pour.",
+      },
+      {
+        id: "inner1",
+        label: "Inner 1",
+        file: "layer-inner1.svg",
+        alt: "Inner layer 1: a continuous ground plane with via stitching",
+        note: "Inner copper (In1.Cu), a GND plane.",
+      },
+      {
+        id: "inner2",
+        label: "Inner 2",
+        file: "layer-inner2.svg",
+        alt: "Inner layer 2: signal routing, including the CM4 underpad escape",
+        note: "Inner copper (In2.Cu), a signal layer carrying the DF40 underpad escape.",
+      },
+      {
+        id: "inner3",
+        label: "Inner 3",
+        file: "layer-inner3.svg",
+        alt: "Inner layer 3: signal routing, including the CM4 underpad escape",
+        note: "Inner copper (In3.Cu), a signal layer carrying the DF40 underpad escape.",
+      },
+      {
+        id: "inner4",
+        label: "Inner 4",
+        file: "layer-inner4.svg",
+        alt: "Inner layer 4: a continuous ground plane with via stitching",
+        note: "Inner copper (In4.Cu), a GND plane.",
+      },
+      {
+        id: "bottom",
+        label: "Bottom",
+        file: "layer-bottom.svg",
+        alt: "Bottom copper layer seen from below: signal routing, a ground pour and the ten round test pads",
+        note: "Bottom copper (B.Cu), seen from below, so it is mirrored. Signal routing, a GND pour and the test points.",
+      },
+    ],
+    assets: {
+      glb: "cm4_carrier.glb",
+      render: "render-3d.png",
+      schematic: "schematic.svg",
+    },
+    files: [
+      { label: "Design source", path: "cm4_carrier.synth", note: "The .synth file Synth compiles" },
+      { label: "Placement layout", path: "cm4_carrier.placement.layout.toml", note: "Where each part sits on the board, in board millimetres" },
+      { label: "Simulation deck", path: "cm4_carrier.sim.toml", note: "The resistor-network deck for the UVLO and feedback checks" },
+      { label: "Qualification record", path: "README.md", note: "What was checked, what is not verified, the routing history and the part reviews" },
+      { label: "KiCad PCB", path: "kicad/cm4_carrier.kicad_pcb", note: "Routed six-layer board" },
+      { label: "KiCad root schematic", path: "kicad/cm4_carrier.kicad_sch", note: "The root sheet of the generated schematic" },
+      { label: "KiCad CM4 sheet", path: "kicad/cm4_carrier_CM4.kicad_sch", note: "The 200-pin module interface" },
+      { label: "KiCad interfaces sheet", path: "kicad/cm4_carrier_Interfaces.kicad_sch", note: "GbE, USB, HDMI, microSD and FFC" },
+      { label: "KiCad peripherals sheet", path: "kicad/cm4_carrier_Peripherals.kicad_sch", note: "RTC, GPIO, LEDs and fan" },
+      { label: "KiCad power sheet", path: "kicad/cm4_carrier_Power.kicad_sch", note: "12 V input, 5 V and 3.3 V bucks" },
+      { label: "KiCad symbols", path: "kicad/cm4_carrier.kicad_sym", note: "Generated symbol library" },
+      { label: "KiCad project", path: "kicad/cm4_carrier.kicad_pro", note: "Project settings" },
+      { label: "KiCad custom rules", path: "kicad/cm4_carrier.kicad_dru", note: "The board's design rules" },
+      { label: "Symbol library table", path: "kicad/sym-lib-table", note: "The symbol libraries the generated schematic uses" },
+      { label: "Bill of materials", path: "fab/bom.csv", note: "178 lines: 164 parts, four holes and ten test points" },
+      { label: "Placement file", path: "fab/cpl.csv", note: "The 164 placement entries" },
+      { label: "Gerbers", path: "fab/gerbers.zip", note: "18 Gerber and drill files. Not release evidence" },
+      { label: "Schematic (PDF)", path: "images/schematic.pdf", note: "All five pages, including the root sheet, as a vector PDF" },
+      { label: "3D model", path: "cm4_carrier.glb", note: "Binary glTF for the viewer. The GND zone fills and the missing test-point body are omitted to keep it smaller" },
+      { label: "3D model (STEP)", path: "cm4_carrier.step", note: "The whole board with the custom models embedded, for CAD and enclosure work" },
+      { label: "Model sources and terms", path: "models/README.md", note: "Where the five custom 3D models came from and how they are aligned" },
+      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip. Regenerated for this folder" },
       { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
     ],
   },

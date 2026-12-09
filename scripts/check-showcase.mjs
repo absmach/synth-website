@@ -29,6 +29,11 @@ for (const b of boards) {
     if (!text(b[k])) fail(`${where}: "${k}" is empty`);
   }
   // A board whose merged pull request has no approving review leaves reviewedBy empty and says so in the status.
+  const storyPath = join(root, "src/data/stories", `${b.slug}.md`);
+  const storyText = existsSync(storyPath) ? readFileSync(storyPath, "utf8") : "";
+  if (!storyText.startsWith("# ")) fail(`${where}: src/data/stories/${b.slug}.md is missing or does not start with a "# " headline`);
+  if (/editorial|I'd |I would /.test(storyText)) fail(`${where}: the story file reads like an editor's note, not page copy`);
+  if (!/not fabricated|hasn't been fabricated|has not been fabricated/i.test(storyText)) fail(`${where}: the story must say the board is not fabricated`);
   if (!text(stories[b.slug]?.starter) || !list(stories[b.slug]?.variations)) fail(`${where}: no story (starting prompt and variations) in src/data/showcase-stories.ts`);
   if (!text(b.reviewedBy) && !/no approving review/i.test(b.status ?? "")) fail(`${where}: "reviewedBy" is empty and the status does not say there is no approving review`);
   if (!Array.isArray(b.layers) || b.layers.length < 1) fail(`${where}: expected at least one copper layer`);
@@ -157,7 +162,11 @@ for (const b of boards) {
   if (page === null) {
     fail(`${where}: dist/showcase/${b.slug}/index.html was not built`);
   } else {
-    for (const id of ["prompt", "source", "board", "checks", "files"]) {
+    // "More boards made with Synth" shows two other boards (one when only two boards exist).
+    const wantMore = Math.min(2, boards.length - 1);
+    const shown = (page.match(/class="sc-card"/g) ?? []).length;
+    if (shown !== wantMore) fail(`${where}: "More boards" shows ${shown} cards, expected ${wantMore}`);
+    for (const id of ["story", "prompt", "source", "board", "checks", "files"]) {
       if (!page.includes(`id="${id}"`)) fail(`${where}: page has no section id="${id}"`);
     }
     if (!page.includes("data-board-viewer")) fail(`${where}: page has no 3D viewer hook`);

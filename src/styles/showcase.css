@@ -831,3 +831,39 @@ html:has(dialog[open]) {
     grid-template-columns: 1fr;
   }
 }
+
+/* Long-form story text. */
+.sc-prose {
+  max-width: 44em;
+  margin-top: 8px;
+}
+.sc-prose p,
+.sc-prose li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #27364b;
+}
+.sc-prose p {
+  margin: 0 0 16px;
+}
+.sc-prose h3 {
+  margin: 36px 0 12px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.sc-prose ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+.sc-prose li {
+  margin: 0 0 6px;
+}
+.sc-prose code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #eef2f8;
+  font-size: 0.9em;
+}
+.sc-prose a {
+  color: var(--blue);
+}

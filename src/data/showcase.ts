@@ -380,7 +380,8 @@ export const boards: Board[] = [
     ],
     source: { file: "irrigation_controller.synth" },
     schematicAlt:
-      "Top sheet of the schematic: ten hierarchical sheet boxes for the buck, MCU, two valves, two soil probes, flow input, I2C sensors, LEDs and test points, joined by labelled nets such as VIN_FUSED, GND and the soil, valve and I2C signals",
+      "One-page schematic of the irrigation controller: the power input with fuse, TVS and buck stage on the top sheet, then the buck, MCU, two valve drivers, two soil probes, flow input, I2C sensors, LEDs and test points, each sheet in its own labelled block",
+    schematicNote: "All sheets are tiled on one page; long sheet notes are left out. The full sheets are in the KiCad files.",
     layers: [
       {
         id: "top",

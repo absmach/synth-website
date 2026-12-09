@@ -33,6 +33,10 @@ const USB_REPORT_BUILD_REVISION = "e6455e1";
 const BUCK_REVISION = "f1d3947";
 const BUCK_MAIN_REVISION = "a79570c";
 const BUCK_REPORT_BUILD_REVISION = "a79570c";
+// The board merged in #375; these artifacts are the #573 re-route merged on main.
+const RTD_REVISION = "df504bda";
+const RTD_MAIN_REVISION = "26331a6e";
+const RTD_REPORT_BUILD_REVISION = "e014b157";
 
 export const boards: Board[] = [
   {
@@ -298,6 +302,152 @@ export const boards: Board[] = [
       { label: "Release gate result", path: "reports/release.json", note: "Synth's source and DRC release record" },
       { label: "Manufacturing-package gate result", path: "reports/release-fab.json", note: "Synth's record for the Gerber, drill and pick-and-place package" },
       { label: "Qualification matrix", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open. Published as merged; its reproduce section and the Gerber, drill, pick-and-place and pad-gap files live in absmach/synth#110" },
+      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip. Regenerated for this folder; the matrix's hash paragraph describes the Synth repository copy" },
+      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+    ],
+  },
+  {
+    slug: "rtd-afe",
+    title: "PT100 4-wire RTD front end",
+    tagline: "A 24-bit thermometer input on one ground plane.",
+    status: `Engineering draft. Not fabricated, not powered, not tested on hardware. Reviewed by ${reviewedBy} at the part level; the SI/PI/RF review is open.`,
+    qualification: {
+      text: "This is an engineering draft and a showcase artifact, not a completed Class-B qualification. The routing, the KiCad checks and the qualification-matrix row are published, but the analog accuracy, the SI/PI/RF review, EMC, thermal and fabrication checks are open. Synth's release gate passing is not a qualification.",
+      evidence: [
+        { label: "Qualification matrix and open items", path: "QUALIFICATION.md" },
+        { label: "Release gate result", path: "reports/release.json" },
+        { label: "Route record", path: "reports/rtd_afe.routing.json" },
+        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
+      ],
+    },
+    revision: RTD_REVISION,
+    mainRevision: RTD_MAIN_REVISION,
+    reportBuildRevision: RTD_REPORT_BUILD_REVISION,
+    reviewedBy,
+    summary:
+      "Intended use: a bench or lab 4-wire PT100 front end with a USB readout. It is not an instrument, a product or a safety function. J2 takes F+, S+, S- and F-; a 1 k 0.1 % and 100 nF/10 nF RC network feeds the ADS124S08's AIN1/AIN2 differential input, while IDAC1 pushes 1 mA through AIN0/F+ and R_BIAS sets the common mode near 1.1 V. The REF5025 is the 2.5 V reference, so the reading is absolute, not ratiometric. An RP2350A reads the ADC over SPI and exposes USB-C; a W25Q128 flash, a 12 MHz crystal and a 3-pin SWD header complete the digital side. One GND plane runs on all four layers, with no AGND/DGND split. The board is 40.0 × 44.2 mm with four M2.5 non-plated holes.",
+    renderAlt:
+      "Angled 3D view of a green four-layer circuit board with a USB-C receptacle at the top edge, the ADS124S08 ADC and REF5025 reference at the left, the RP2350 QFN, flash and crystal on the right, two pin headers along the bottom edge and four M2.5 mounting holes",
+    stats: [
+      { label: "Overall size", value: "40.0 × 44.2 mm" },
+      { label: "Layers", value: "4" },
+      { label: "Nets routed", value: "40 of 40" },
+      { label: "KiCad DRC", value: "0 errors, 0 warnings" },
+    ],
+    prompt: {
+      summary:
+        "A 4-wire PT100 front end with a 24-bit ADS124S08, a REF5025 absolute reference and an RP2350A USB-C readout on one GND plane, where every claim must be true and measured.",
+      note: "There is no single prompt: the board was built by agents in stages, with hand review and routing rounds. The prompt below is a cleaned, self-contained version of those briefs, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and it describes the published board: the briefs asked for a split ground, but the published board uses one GND plane because the split left isolated pours on the router. A different run will not give an identical board.",
+    },
+    model: "opencode with DeepSeek, in staged sessions, with hand review",
+    keyParts: ["ADS124S08", "REF5025", "RP2350"],
+    tools: [
+      { name: "Synth command line", use: "validate during the design, then export-kicad with FreeRouting, PnP, Gerbers and drill output" },
+      { name: "Manufacturer datasheets", use: "TI, Raspberry Pi, Winbond, ECS, HRO, Tech Public and LCSC datasheets, read from the web and cited in the qualification matrix" },
+      { name: "KiCad and FreeRouting", use: "kicad-cli DRC, ERC, render, GLB and STEP export; FreeRouting 2.4.1 on OpenJDK 27. These did not go through MCP." },
+    ],
+    parts: [
+      { ref: "U1", name: "TI ADS124S08IRHBR", role: "24-bit delta-sigma ADC with PGA and IDAC1, VQFN-32" },
+      { ref: "U3", name: "TI REF5025AIDR", role: "2.5 V reference on REFP0/REFN0; absolute, not ratiometric" },
+      { ref: "U2", name: "Raspberry Pi RP2350A", role: "MCU, QFN-60, SPI to the ADC and USB-C to the host" },
+      { ref: "U4", name: "Winbond W25Q128JVSIQ", role: "128 Mbit QSPI flash, SOIC-8 208 mil" },
+      { ref: "Y1", name: "ECS-120-20-33-TR", role: "12 MHz crystal with 33 pF C0G load capacitors" },
+      { ref: "U5", name: "TI LP5907MFX-3.3", role: "3.3 V LDO from VBUS, 250 mA" },
+      { ref: "J1", name: "HRO TYPE-C-31-M-12", role: "USB-C receptacle: power and data" },
+      { ref: "J2", name: "1x4 2.54 mm header", role: "PT100 input: F+, S+, S-, F-" },
+      { ref: "J3", name: "1x3 2.54 mm header", role: "SWD: SWDIO, SWCLK, GND" },
+      { ref: "L2", name: "BLM18AG601SN1D", role: "600 Ω at 100 MHz ferrite bead isolating +3V3A for the ADC and reference" },
+      { ref: "R_S1 R_S2 R_BIAS", name: "1 kΩ 0.1 %", role: "Input filter resistors and the 1 mA IDAC return that sets the common mode" },
+      { ref: "C_D C_CM1 C_CM2 C_F", name: "100 nF X7R and 10 nF C0G", role: "Differential and common-mode input filter" },
+      { ref: "D1 D2", name: "ESD5V0B03-323", role: "Bidirectional TVS on D+ and D-" },
+      { ref: "H1 to H4", name: "M2.5 non-plated holes", role: "2.7 mm clearance holes in the four corners" },
+    ],
+    checks: [
+      { label: "Routing", value: "40 nets connected, 0 open; 422 segments, 93 vias (60 GND, 33 signal), 705.2 mm of copper. No via sits inside a pad. Record: reports/rtd_afe.routing.json" },
+      { label: "KiCad design-rule check", value: "0 errors, 0 warnings, 0 unconnected items, from `kicad-cli pcb drc --severity-all --refill-zones` with the project's custom rules (copper to a board edge 0.3 mm, to a hole or an NPTH hole 0.2 mm, from the JLCPCB profile). Report: reports/rtd_afe.kicad-drc.json" },
+      { label: "Schematic ERC", value: "0 errors, 1 warning: the embedded REF5025ID symbol differs from the library copy. Its pin numbers and electrical types match, and the board connectivity is clean. Report: reports/rtd_afe.kicad-erc.json" },
+      { label: "Connectivity and parity", value: "Schematic and board are identical pad by pad: 181 netted pads in 40 nets. KiCad's schematic-parity check lists 78 naming and field items, none a connection; they are dispositioned in QUALIFICATION.md." },
+      { label: "Ground", value: "One GND plane on all four layers. `check.sh` reopens the board in pcbnew and asserts that GND exists and AGND and DGND do not; it prints `reopen ok; single GND plane`." },
+      { label: "Release gate", value: "release_ready is true and production_status is production in reports/release.json, and fabrication_ready is true in the routing record. Those cover only Synth's routing and export gates (its gate_scope says so). fabrication_ready is not a manufacturing sign-off: nothing was fabricated and no fab house has seen the files. Records: reports/release.json, reports/rtd_afe.routing.json" },
+      { label: "Signal integrity", value: "5 findings, 0 blocking: 3 layer changes with no ground return via within 0.80 mm (SPI_SCK, SPI_MISO, ADC_DRDY) and 2 parallel runs (SPI_SCK/ADC_RESET_N 5.4 mm on B.Cu; XOUT_R/+3V3 2.3 mm on F.Cu). No RTD, AIN or VREF net is flagged. Full-speed USB totals 25.15 mm on DP and 27.70 mm on DN, a 2.55 mm mismatch; the pair is not coupled. Record: reports/release.json" },
+      { label: "Qualification matrix", value: "The `rtd-afe` row runs with `expect = pass` and re-routes the board in CI, on default settings. That covers Synth's routing gate, not analog accuracy or an expert review." },
+      { label: "Published files", value: `Board, schematic, source, layout and reports are from absmach/synth#375 as re-routed and merged on main in #573, revision ${RTD_REVISION} (qualification/class-b/rtd-afe/). The reports name source_revision e014b157, the branch revision they were produced from. The copper-layer SVGs and schematic SVG are made from that board by KiCad 10.0.7. The GLB, STEP and render use the GrabCAD USB-C model on a scratch copy; the board file still names KiCad's installed placeholder path.` },
+      { label: "Synth build", value: `The routing and release reports were produced on Synth main ${RTD_MAIN_REVISION} plus the board's source changes, as QUALIFICATION.md records, with FreeRouting 2.4.1 on OpenJDK 27 and KiCad 10.0.8.` },
+    ],
+    limits: [
+      "Engineering draft, not a completed Class-B qualification. Not fabricated, powered or measured. Part-level registry reviews exist, but the SI/PI/RF review is open.",
+      "One GND plane is a design decision, not a measurement. No ground-noise, impedance or return-path measurement was made; the analog/digital return interaction is the main item for the analog review.",
+      "The reference is absolute, not ratiometric. IDAC1 accuracy and drift, the REF5025 grade and drift, the 1 kΩ filter resistors and the PT100 wiring set the accuracy. There is no calibration or error budget, and 0.1 % resistors do not make a 0.1 % thermometer.",
+      "RP2350 decoupling is below the registry and Raspberry Pi recommendation: 4 IOVDD 100 nF capacitors for 6 IOVDD pins, and 2 DVDD 100 nF plus bulk for 3 DVDD pins. This is an open SI/PI gap.",
+      "Full-speed USB only. The pair is not routed as a coupled pair and has no controlled impedance; DP is 25.15 mm and DN 27.70 mm, a 2.55 mm mismatch, and USB_DN changes layer twice. No signal-integrity measurement was made.",
+      "USB protection is incomplete: no VBUS fuse, TVS or reverse-polarity protection, no TVS on CC1/CC2, and the shield is tied directly to GND. ESD and USB-C compliance were not checked.",
+      "Synth's SI pass reports 5 non-blocking findings: 3 layer changes with no ground return via within 0.80 mm and 2 parallel runs. None was judged. No RTD, AIN or VREF net is flagged.",
+      "The ERC has 1 warning: the embedded REF5025ID symbol differs from the library copy. Pin numbers and electrical types match, and the pad-by-pad connectivity is clean.",
+      "No test points. A 12-pad set was tried on an earlier outline and left GND islands; bench bring-up must probe component pads or use a harness.",
+      "Mechanical fit is not checked: enclosure, screw-head clearance, connector overhang and mating were not measured. The holes leave 2.15 to 2.24 mm around a 2.7 mm hole; J2/J3 are 0.71 mm from the bottom edge and J1 1.27 mm from the top.",
+      "No fab house has seen the Gerbers, drill, BOM or PnP. The 0.4 mm QFN-60, 0.5 mm VQFN-32 and 0.5 mm USB-C need a capability check; the 1.586 mm stackup is a design note not declared in the exported board; there is no controlled-impedance quote. The source declares jlc-filled-via; this route has no via in a pad, but a re-route can bring one back and no fab has accepted the process.",
+      "The firmware does not exist: gain, data rate, IDAC value, register map, USB descriptors and calibration are unwritten and untested.",
+      "Sourcing: C_D is X7R, not C0G (no 0603 C0G 100 nF is stocked); L1's DCR and saturation current are not checked; U2's LCSC number was not checked against stock; several generic passives are matched by value. Part-level registry reviews exist, but no fab-house BOM check.",
+      "34 reference labels are hidden to fit the compact layout; the refdes remain in the BOM, PnP and schematic. Synth places no board-name or revision text on the silk.",
+      "The qualification matrix re-routes the rtd-afe row and expects pass. That covers Synth's routing gate, not analog accuracy, SI/PI, EMC, thermal or manufacturing.",
+    ],
+    source: { file: "rtd_afe.synth" },
+    schematicAlt:
+      "Schematic of the board: the RTD input filter, the ADS124S08 ADC, the REF5025 reference and analog supply, the USB-C readout and LDO, the RP2350 with flash and crystal, the SWD header and the four mounting holes, each in its own colored group box",
+    layers: [
+      {
+        id: "top",
+        label: "Top",
+        file: "layer-top.svg",
+        alt: "Top copper layer with silkscreen: the PT100 input and ADC at the left, the reference and analog supply at the top-left, the RP2350, flash, crystal and USB-C at the right, over a ground pour",
+        note: "Top copper (F.Cu) with silkscreen. 422 track segments, the components and a GND pour.",
+      },
+      {
+        id: "inner1",
+        label: "Inner 1",
+        file: "layer-inner1.svg",
+        alt: "Inner layer 1: a continuous ground plane with via stitching and the through-hole pads",
+        note: "Inner copper (In1.Cu), a GND pour.",
+      },
+      {
+        id: "inner2",
+        label: "Inner 2",
+        file: "layer-inner2.svg",
+        alt: "Inner layer 2: a second continuous ground plane with via stitching and the through-hole pads",
+        note: "Inner copper (In2.Cu), a GND pour.",
+      },
+      {
+        id: "bottom",
+        label: "Bottom",
+        file: "layer-bottom.svg",
+        alt: "Bottom copper layer seen from below: a ground plane with via stitching and the through-hole pads",
+        note: "Bottom copper (B.Cu), seen from below, so it is mirrored. A GND pour.",
+      },
+    ],
+    assets: {
+      glb: "rtd_afe.glb",
+      render: "render-3d.png",
+      schematic: "schematic.svg",
+    },
+    files: [
+      { label: "Design source", path: "rtd_afe.synth", note: "The .synth file Synth compiles" },
+      { label: "Placement layout", path: "rtd_afe.placement.layout.toml", note: "Where each part sits on the board, in board millimetres" },
+      { label: "KiCad PCB", path: "kicad/rtd_afe.kicad_pcb", note: "Routed board" },
+      { label: "KiCad schematic", path: "kicad/rtd_afe.kicad_sch", note: "Generated sheet" },
+      { label: "KiCad symbols", path: "kicad/rtd_afe.kicad_sym", note: "Generated symbol library" },
+      { label: "KiCad project", path: "kicad/rtd_afe.kicad_pro", note: "Project settings" },
+      { label: "KiCad custom rules", path: "kicad/rtd_afe.kicad_dru", note: "Copper to a board edge 0.3 mm, to a hole or NPTH hole 0.2 mm, from the manufacturer profile" },
+      { label: "Bill of materials", path: "kicad/bom.csv", note: "Reference, value, description, with the source's dielectric and tolerance columns" },
+      { label: "Symbol library table", path: "kicad/sym-lib-table", note: "The symbol libraries the generated schematic uses" },
+      { label: "3D model", path: "rtd_afe.glb", note: "Binary glTF, as shown in the viewer. The mounting holes have no model" },
+      { label: "3D model (STEP)", path: "rtd_afe.step", note: "The board and component models as a STEP assembly. It uses the GrabCAD USB-C model; the board file names KiCad's installed placeholder path" },
+      { label: "Route record", path: "reports/rtd_afe.routing.json", note: "Synth's routing run: router, settings, nets, segments, vias" },
+      { label: "Connectivity report", path: "reports/rtd_afe.connectivity.json", note: "Net-by-net connectivity and the via-in-pad list" },
+      { label: "KiCad netlist", path: "reports/rtd_afe.net", note: "The exported netlist compared pad by pad against the routed board" },
+      { label: "Design-rule check", path: "reports/rtd_afe.kicad-drc.json", note: "KiCad 10 DRC report for the routed board" },
+      { label: "Schematic ERC", path: "reports/rtd_afe.kicad-erc.json", note: "KiCad 10.0.8 ERC report for the generated schematic" },
+      { label: "Release gate result", path: "reports/release.json", note: "Synth's source and routing release record" },
+      { label: "Qualification matrix", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open. Published as merged; the Gerber, drill, pick-and-place and image files live in absmach/synth#573" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip. Regenerated for this folder; the matrix's hash paragraph describes the Synth repository copy" },
       { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
     ],

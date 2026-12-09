@@ -379,7 +379,8 @@ export const boards: Board[] = [
     ],
     source: { file: "ice40_sdram_node.synth" },
     schematicAlt:
-      "Root sheet of the schematic: the power input section with the USB-C receptacle, CC pull-downs, fuse, TVS diode and the SDRAM pull-down resistors, above boxes for the ten sub-sheets: FPGA clock, 3.3 V rail, 1.2 V core rail, FPGA, SDRAM, series termination, configuration, status LEDs, test points and mechanical",
+      "One-page schematic of the SDRAM node: the power input on the top sheet, then the 1.2 V core and 3.3 V rails, configuration, FPGA clock, the FPGA, SDRAM, series termination, status LEDs, test points and mechanical sheets, each in its own labelled block",
+    schematicNote: "All sheets are tiled on one page; long sheet notes are left out. The full sheets are in the KiCad files.",
     layers: [
       { id: "top", label: "Top", file: "layer-top.svg", alt: "Top copper layer with silkscreen: the FPGA in the middle, the SDRAM on the left joined by parallel tracks, the flash and header on the right and the USB-C receptacle at the bottom edge", note: "Top copper (F.Cu) with silkscreen and the board outline." },
       { id: "inner1", label: "Inner 1", file: "layer-inner1.svg", alt: "Inner copper layer 1: a ground plane under the top layer with signal tracks and vias", note: "First inner copper layer (In1.Cu)." },

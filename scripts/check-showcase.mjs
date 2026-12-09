@@ -160,8 +160,8 @@ for (const b of boards) {
     }
     if (!page.includes("data-board-viewer")) fail(`${where}: page has no 3D viewer hook`);
     if (!page.includes('class="menu-toggle"') || !page.includes('aria-controls="primary-nav"')) fail(`${where}: page has no mobile menu toggle`);
-    if (!/data-spin[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Auto-rotate is not on by default`);
-    if (!/data-view="angled"[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Angled view is not selected by default`);
+    if (!/data-spin[^>]*aria-pressed="false"/.test(page)) fail(`${where}: Auto-rotate is not off by default`);
+    if (!/data-view="top"[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Top view is not selected by default`);
     if (!page.includes(b.assets?.glb ?? "\0")) fail(`${where}: page does not reference the GLB`);
     if (text(b.reviewedBy) && !page.includes(`Reviewed by ${b.reviewedBy}`)) fail(`${where}: page does not name the reviewer`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);

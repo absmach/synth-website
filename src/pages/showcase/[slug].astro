@@ -89,10 +89,10 @@ const badge = board.status.split(/(?<=\.)\s+/).filter((t) => !t.startsWith("Revi
         <div class="sc-stage" data-viewer-stage>
           <img data-viewer-fallback src={asset(board.assets.render)} alt={board.renderAlt} width="1600" height="1100" fetchpriority="high" />
           <div class="sc-controls" role="group" aria-label="3D view controls" hidden>
-            <button type="button" class="sc-btn" data-view="top" aria-pressed="false">Top</button>
-            <button type="button" class="sc-btn" data-view="angled" aria-pressed="true">Angled</button>
+            <button type="button" class="sc-btn" data-view="top" aria-pressed="true">Top</button>
+            <button type="button" class="sc-btn" data-view="angled" aria-pressed="false">Angled</button>
             <button type="button" class="sc-btn" data-view="bottom" aria-pressed="false">Bottom</button>
-            <button type="button" class="sc-btn" data-spin aria-pressed="true">Auto-rotate</button>
+            <button type="button" class="sc-btn" data-spin aria-pressed="false">Auto-rotate</button>
           </div>
         </div>
         <p class="sc-status" data-viewer-status role="status"></p>

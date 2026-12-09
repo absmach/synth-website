@@ -170,7 +170,10 @@ function mount(root: HTMLElement) {
         canvas.hidden = false;
         if (controlsBar) controlsBar.hidden = false;
         if (fallback) fallback.hidden = true;
-        goTo("angled");
+        // Open on the top view, which shows every part; the angled view is one click away.
+        controls.autoRotate = false;
+        spin?.setAttribute("aria-pressed", "false");
+        goTo("top");
         root.dataset.ready = "true";
         say("Drag to rotate, scroll to zoom, arrow keys to move.");
         wake();

@@ -95,33 +95,34 @@ for (const b of boards) {
   // unless the page itself explains what the field means.
   const routingFile = (b.files ?? []).map((f) => f.path).find((p) => p.endsWith(".routing.json"));
   const record = routingFile ? read(join(dir, routingFile)) : null;
-  if (record === null) fail(`${where}: no routing report in files`);
   if (record !== null && /not fabricated/i.test(b.status) && JSON.parse(record).validation?.fabrication_ready !== false) {
     const gate = (b.checks ?? []).find((c) => c.label === "Release gate")?.value ?? "";
     if (!/fabrication_ready/.test(gate) || !/not a manufacturing sign-off/i.test(gate)) {
       fail(`${where}: ${routingFile} says fabrication_ready, the page says the board is not fabricated, and the "Release gate" check does not explain that fabrication_ready is not a manufacturing sign-off`);
     }
   }
-  // The build the reports came from is the one the board declares, and every report QUALIFICATION.md cites is published.
-  const qual = read(join(dir, "QUALIFICATION.md")) ?? "";
+  // A board does not need a routing report: some were routed outside Synth, or have no release verdict.
+  // The build the reports came from is the one the board declares, and every report the record cites is published.
+  const qualFile = b.qualificationRecord ?? "QUALIFICATION.md";
+  const qual = read(join(dir, qualFile)) ?? "";
   const release = read(join(dir, "reports/release.json"));
   const reportRevision = record ? JSON.parse(record).provenance?.source_revision : null;
   const releaseRevision = release ? JSON.parse(release).source_revision : null;
   const publishedBuild = reportRevision ?? releaseRevision;
-  if (!publishedBuild || !publishedBuild.startsWith(b.reportBuildRevision ?? "\0")) {
+  if (publishedBuild && !publishedBuild.startsWith(b.reportBuildRevision ?? "\0")) {
     fail(`${where}: reportBuildRevision ${b.reportBuildRevision} is not the source_revision in the routing or release report (${publishedBuild})`);
   }
   for (const cited of new Set(qual.match(/reports\/[\w.-]+\.json/g) ?? [])) {
-    if (!existsSync(join(dir, cited))) fail(`${where}: QUALIFICATION.md cites ${cited}, which is not published`);
+    if (!existsSync(join(dir, cited))) fail(`${where}: ${qualFile} cites ${cited}, which is not published`);
   }
   // The qualification state is stated, with the evidence a reviewer needs.
-  if (!/engineering draft/i.test(b.qualification?.text ?? "") || !/not a completed class-b qualification/i.test(b.qualification?.text ?? "")) {
-    fail(`${where}: qualification.text must call the board an engineering draft, not a completed Class-B qualification`);
+  if (!/engineering draft/i.test(b.qualification?.text ?? "") || !/not a completed (class[- ][a-d] )?qualification/i.test(b.qualification?.text ?? "")) {
+    fail(`${where}: qualification.text must call the board an engineering draft, not a completed qualification`);
   }
   for (const e of b.qualification?.evidence ?? []) {
     if (!existsSync(join(dir, e.path))) fail(`${where}: qualification evidence missing: ${e.path}`);
   }
-  if (!(b.qualification?.evidence ?? []).some((e) => e.path === "QUALIFICATION.md")) fail(`${where}: qualification evidence must include QUALIFICATION.md`);
+  if (!(b.qualification?.evidence ?? []).some((e) => e.path === qualFile)) fail(`${where}: qualification evidence must include ${qualFile}`);
   // SHA256SUMS lists every published file except the zip and itself, and each hash is right.
   const sums = read(join(dir, "SHA256SUMS"));
   if (sums === null) {
@@ -161,7 +162,8 @@ for (const b of boards) {
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the runnable prompt`);
     // The whole source is on the page, not an excerpt: its last statement must be there.
     const source = read(join(dir, b.source.file)) ?? "";
-    const lastStatement = source.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("connect ")).at(-1);
+    const statements = source.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//"));
+    const lastStatement = statements.filter((l) => l.startsWith("connect ")).at(-1) ?? statements.filter((l) => l.length > 10 && l !== "}").at(-1);
     const decoded = page.replace(/&gt;|&#62;/g, ">").replace(/&lt;|&#60;/g, "<").replace(/&quot;|&#34;/g, '"').replace(/&amp;|&#38;/g, "&");
     if (!lastStatement || !decoded.includes(lastStatement)) fail(`${where}: page does not show the whole ${b.source.file} (last statement missing)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);

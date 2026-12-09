@@ -22,6 +22,8 @@ export interface Board {
   limits: string[];
   source: { file: string };
   schematicAlt: string;
+  /** Shown under the schematic when the page image differs from the KiCad sheets, for example all sheets tiled on one page. */
+  schematicNote?: string;
   layers: { id: string; label: string; file: string; alt: string; note: string }[];
   assets: { glb: string; render: string; schematic: string };
   files: { label: string; path: string; note: string }[];

@@ -128,7 +128,7 @@ const badge = board.status.split(/(?<=\.)\s+/).filter((t) => !t.startsWith("Revi
           <p class="sc-lede">{board.summary}</p>
           <figure class="sc-figure sc-figure-wide">
             <img src={asset(board.assets.schematic)} alt={board.schematicAlt} loading="lazy" />
-            <figcaption>Schematic, drawn by Synth. It is a wide sheet, so zoom in to read the text. <span class="sc-tools"><a class="sc-link" href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" href={asset(board.assets.schematic)} download>Download SVG</a></span></figcaption>
+            <figcaption>Schematic, drawn by Synth. It is a wide sheet, so zoom in to read the text.{board.schematicNote && ` ${board.schematicNote}`} <span class="sc-tools"><a class="sc-link" href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" href={asset(board.assets.schematic)} download>Download SVG</a></span></figcaption>
           </figure>
           <div class="sc-pair">
             <figure class="sc-figure sc-layers" data-layers>

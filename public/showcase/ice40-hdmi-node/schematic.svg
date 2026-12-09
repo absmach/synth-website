@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1479.0309219360352mm" height="434.06207275390625mm" viewBox="0 0 1479.0309219360352 434.06207275390625">
-<text x="0" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">TOP SHEET</text><svg x="0" y="14" width="204.7508087158203" height="115.07129669189453" viewBox="18.093151092529297 9.938193321228027 204.7508087158203 115.07129669189453" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1456.9763259887695mm" height="444.06207275390625mm" viewBox="-1 -1 1458.9763259887695 446.06207275390625">
+<rect x="0" y="0" width="212.7508087158203" height="444.06207275390625" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="106.37540435791016" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">TOP SHEET</text>
+<svg x="0" y="16" width="212.7508087158203" height="123.07129669189453" viewBox="14.093151092529297 5.938193321228027 212.7508087158203 123.07129669189453" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g><g style="fill:none; 
 stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 
@@ -12878,7 +12880,9 @@ L83.8200 97.7900
 </g><g style="fill:#009600; fill-opacity:1.0000; stroke:none;">
 <circle cx="111.7600" cy="43.1800" r="0.4572"></circle> 
 </g></svg>
-<text x="220.7508087158203" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">CONFIG FLASH</text><svg x="220.7508087158203" y="14" width="82.05459594726562" height="63.192108154296875" viewBox="14.228202819824219 14.097480773925781 82.05459594726562 63.192108154296875" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="212.7508087158203" y="0" width="100" height="444.06207275390625" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="262.7508087158203" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">CONFIG FLASH</text>
+<svg x="217.7235107421875" y="16" width="90.05459594726562" height="71.19210815429688" viewBox="10.228202819824219 10.097480773925781 90.05459594726562 71.19210815429688" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 </g><g style="fill:#FFFFC2; fill-opacity:1.0000; stroke:none;">
 <rect x="69.850000" y="29.210000" width="17.780000" height="20.320000" rx="0.000000"></rect>
@@ -21066,7 +21070,9 @@ L77.4700 58.4200
 L77.4700 66.0400
 "></path>
 </g></svg>
-<text x="318.80540466308594" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">FPGA</text><svg x="318.80540466308594" y="14" width="432.9593505859375" height="420.06207275390625" viewBox="12.358200073242188 176.657470703125 432.9593505859375 420.06207275390625" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="312.7508087158203" y="0" width="440.9593505859375" height="444.06207275390625" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="533.2304840087891" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">FPGA</text>
+<svg x="312.7508087158203" y="16" width="440.9593505859375" height="428.06207275390625" viewBox="8.358200073242188 172.657470703125 440.9593505859375 428.06207275390625" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
@@ -94075,7 +94081,9 @@ L146.0500 228.6000
 L146.0500 236.2200
 "></path>
 </g></svg>
-<text x="767.7647552490234" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">HDMI</text><svg x="767.7647552490234" y="14" width="386.50372314453125" height="240.64279174804688" viewBox="10.543601989746094 14.097494125366211 386.50372314453125 240.64279174804688" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="753.7101593017578" y="0" width="394.50372314453125" height="444.06207275390625" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="950.9620208740234" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">HDMI</text>
+<svg x="753.7101593017578" y="16" width="394.50372314453125" height="248.64279174804688" viewBox="6.543601989746094 10.097494125366211 394.50372314453125 248.64279174804688" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
@@ -138480,7 +138488,9 @@ stroke-linecap:round; stroke-linejoin:round;">
 L308.6100 156.2100
 "></path>
 </g></svg>
-<text x="1170.2684783935547" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">RAILS</text><svg x="1170.2684783935547" y="14" width="124.33794403076172" height="147.58360290527344" viewBox="19.574851989746094 12.256000518798828 124.33794403076172 147.58360290527344" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="1148.213882446289" y="0" width="132.33794403076172" height="444.06207275390625" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="1214.38285446167" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">RAILS</text>
+<svg x="1148.213882446289" y="16" width="132.33794403076172" height="155.58360290527344" viewBox="15.574851989746094 8.256000518798828 132.33794403076172 155.58360290527344" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
@@ -148586,7 +148596,9 @@ stroke-linecap:round; stroke-linejoin:round;">
 L132.0800 20.3200
 "></path>
 </g></svg>
-<text x="1310.6064224243164" y="11" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#27364b">STATUS</text><svg x="1310.6064224243164" y="14" width="168.42449951171875" height="168.6020965576172" viewBox="12.116300582885742 15.367481231689453 168.42449951171875 168.6020965576172" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
+<rect x="1280.5518264770508" y="0" width="176.42449951171875" height="444.06207275390625" fill="none" stroke="rgb(49,66,150)" stroke-width="0.35"/>
+<text x="1368.7640762329102" y="13" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="rgb(0,0,194)">STATUS</text>
+<svg x="1280.5518264770508" y="16" width="176.42449951171875" height="176.6020965576172" viewBox="8.116300582885742 11.367481231689453 176.42449951171875 176.6020965576172" overflow="hidden"><g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000;
 stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
 <path style="fill:none; 
 stroke:#840000; stroke-width:0.2540; stroke-opacity:1; 

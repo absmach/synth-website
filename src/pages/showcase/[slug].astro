@@ -204,10 +204,7 @@ const written = storyText ? renderStory(storyText, base) : null;
           <figure class="sc-figure">
             <img src={asset(board.assets.schematic)} alt={board.schematicAlt} loading="lazy" />
           </figure>
-          <div class="sc-sch-caption">
-            <p>Every connection, drawn by Synth from the same source.</p>
-            <p class="sc-side-note">It is a wide sheet, so zoom in to read the text.{board.schematicNote && ` ${board.schematicNote}`} <span class="sc-tools"><a class="sc-link" href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" href={asset(board.assets.schematic)} download>Download SVG</a></span></p>
-          </div>
+          <p class="sc-sch-caption">Zoom in to read the text.{board.schematicNote && ` ${board.schematicNote}`} <span class="sc-tools"><a class="sc-link" href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" href={asset(board.assets.schematic)} download>Download SVG</a></span></p>
         </div>
       </section>
 

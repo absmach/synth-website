@@ -918,3 +918,13 @@ html:has(dialog[open]) {
   line-height: 1.55;
   color: #3c4b60;
 }
+
+.sc-budget th[scope="row"] {
+  width: 12em;
+  text-align: left;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.sc-budget td {
+  vertical-align: middle;
+}

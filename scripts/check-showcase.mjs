@@ -95,7 +95,7 @@ for (const b of boards) {
       names.push(zip.subarray(at + 46, at + 46 + len).toString("utf8"));
       at += 46 + len + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32);
     }
-    const walk = (d, pre = "") => readdirSync(join(d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
+    const walk = (d, pre = "") => readdirSync(join(d), { withFileTypes: true }).filter((e) => e.name !== ".gitignore").flatMap((e) => (e.isDirectory() ? walk(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
     // KiCad writes this local editor state when the board is opened; it is not a published artifact.
     const expected = [...walk(dir).filter((f) => f !== zipName && !f.endsWith(".kicad_prl")), "LICENSE"].map((f) => `${b.slug}/${f}`);
     const missing = expected.filter((f) => !names.includes(f));
@@ -148,7 +148,7 @@ for (const b of boards) {
     fail(`${where}: SHA256SUMS is missing`);
   } else {
     const listed = new Map(sums.split("\n").filter(Boolean).map((l) => [l.slice(66), l.slice(0, 64)]));
-    const files = (d, pre = "") => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
+    const files = (d, pre = "") => readdirSync(d, { withFileTypes: true }).filter((e) => e.name !== ".gitignore").flatMap((e) => (e.isDirectory() ? files(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
     for (const f of files(dir).filter((f) => f !== "SHA256SUMS" && f !== `${b.slug}-files.zip` && !f.endsWith(".kicad_prl"))) {
       if (!listed.has(f)) fail(`${where}: SHA256SUMS does not list ${f}`);
       else if (listed.get(f) !== createHash("sha256").update(readFileSync(join(dir, f))).digest("hex")) fail(`${where}: SHA256SUMS has the wrong hash for ${f}`);

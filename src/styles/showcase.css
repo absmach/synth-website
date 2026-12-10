@@ -867,3 +867,29 @@ html:has(dialog[open]) {
 .sc-prose a {
   color: var(--blue);
 }
+
+/* At a glance, power rails and the block diagram. */
+.sc-glance th {
+  width: 11em;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 600;
+}
+.sc-glance td,
+.sc-rails td {
+  line-height: 1.5;
+}
+.sc-rails {
+  margin-bottom: 8px;
+}
+.sc-rails thead th {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-diagram img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+}

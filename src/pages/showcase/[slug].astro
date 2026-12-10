@@ -5,6 +5,7 @@ import { boards } from "../../data/showcase";
 import type { Board } from "../../data/showcase";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { stories } from "../../data/showcase-stories";
+import { facts as allFacts } from "../../data/showcase-facts";
 import { renderStory } from "../../lib/story-markdown";
 
 export function getStaticPaths() {
@@ -29,6 +30,8 @@ const licenseParagraphs = onDisk("LICENSE-NOTES.md").split(/\n\s*\n/).map((p) =>
 const zipFile = `${board.slug}-files.zip`;
 const lineage = [
   { id: "story", label: "The story" },
+  { id: "glance", label: "At a glance" },
+  ...(allFacts[board.slug]?.diagram ? [{ id: "fits", label: "How it fits together" }] : []),
   { id: "board", label: "Board" },
   { id: "try", label: "Start your own" },
   { id: "prompt", label: "Prompt" },
@@ -41,6 +44,7 @@ const others = [1, 2]
   .map((step) => boards[(at + step) % boards.length])
   .filter((o, i, all) => o.slug !== board.slug && all.findIndex((x) => x.slug === o.slug) === i);
 const story = stories[board.slug];
+const facts = allFacts[board.slug];
 // Where the files come from: kept with the files, not in a checks section.
 const provenance = board.checks.filter((c) => c.label === "Published files" || c.label === "Synth build");
 const storyFiles = import.meta.glob<string>("../../data/stories/*.md", { query: "?raw", import: "default", eager: true });
@@ -129,6 +133,44 @@ const badge = board.status.split(/(?<=\.)\s+/).filter((t) => !t.startsWith("Revi
           <p class="sc-status-note sc-status-full">{board.status}</p>
         </div>
       </section>
+
+      {facts && (
+        <section id="glance" class="sc-section wrap" aria-labelledby="glance-title">
+          <div class="sc-side"><h2 id="glance-title">At a glance</h2><p>The facts, in one place.</p></div>
+          <div class="sc-body">
+            <table class="sc-table sc-glance">
+              <caption class="sr-only">{board.title}: key facts</caption>
+              <tbody>
+                {facts.glance.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+              </tbody>
+            </table>
+            {facts.rails && (
+              <>
+                <h3>Power rails</h3>
+                <table class="sc-table sc-rails">
+                  <caption class="sr-only">{board.title}: power rails</caption>
+                  <thead><tr><th scope="col">Rail</th><th scope="col">Made by</th><th scope="col">Feeds</th></tr></thead>
+                  <tbody>
+                    {facts.rails.map((r) => <tr><th scope="row">{r.rail}</th><td>{r.madeBy}</td><td>{r.feeds}</td></tr>)}
+                  </tbody>
+                </table>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
+      {facts?.diagram && (
+        <section id="fits" class="sc-section wrap" aria-labelledby="fits-title">
+          <div class="sc-side"><h2 id="fits-title">How it fits together</h2><p>The main blocks and how power and signals move.</p></div>
+          <div class="sc-body">
+            <figure class="sc-figure sc-figure-wide sc-diagram">
+              <img src={asset(facts.diagram.file)} alt={facts.diagram.alt} loading="lazy" />
+              <figcaption>{facts.diagram.caption}</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
 
       <section id="board" class="sc-section wrap" aria-labelledby="board-sec-title">
         <div class="sc-side"><h2 id="board-sec-title">The board</h2><p>Schematic, every copper layer and the parts, from the same files.</p></div>

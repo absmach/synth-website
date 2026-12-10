@@ -999,25 +999,3 @@ html:has(dialog[open]) {
   letter-spacing: 0;
   color: #5b6779;
 }
-
-/* Diagram and schematic sections: the heading sits above one full-width panel. */
-.sc-stack {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-.sc-stack .sc-side p {
-  max-width: 62ch;
-}
-.sc-stack .sc-use,
-.sc-stack .sc-lede {
-  max-width: 760px;
-}
-@media (min-width: 901px) {
-  .sc-stack .sc-figure-wide {
-    margin-left: 0;
-    width: 100%;
-  }
-}
-.sc-stack .sc-body {
-  max-width: none;
-}

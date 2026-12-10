@@ -327,7 +327,7 @@ export const boards: Board[] = [
     tools: [
       { name: "Synth MCP", use: "design validation, placement review and the final exports (the synth_export tool, three times into empty directories)" },
       { name: "Manufacturer datasheets and distributor listings", use: "read from the web for the part data cited in the board's README" },
-      { name: "Command line", use: "kicad-cli design-rule check, schematic ERC, 3D render, GLB and STEP export, and the SVG exports. These did not go through MCP." },
+      { name: "Command line", use: "kicad-cli design-rule check, schematic ERC, 3D render and GLB export, and the SVG exports. These did not go through MCP." },
     ],
     parts: [
       { ref: "U2", name: "ST STM32G030F6P6", role: "Microcontroller, TSSOP-20" },
@@ -402,7 +402,7 @@ export const boards: Board[] = [
       { label: "Bill of materials", path: "kicad/bom.csv", note: "Reference, value, description, KiCad symbol and footprint, LCSC number and MPN where the registry has them" },
       { label: "Symbol library table", path: "kicad/sym-lib-table", note: "The generated symbol library" },
       { label: "3D model", path: "i2c-sensor-node.glb", note: "Binary glTF, as shown in the viewer" },
-      { label: "Fuse 3D model", path: "models/Fuse_1812_4532Metric.step", note: "Simplified 1812 fuse body that KiCad's library lacks; used for the 3D model, STEP file and render only" },
+      { label: "Fuse 3D model", path: "models/Fuse_1812_4532Metric.step", note: "Simplified 1812 fuse body that KiCad's library lacks; used for the 3D model and render only" },
       { label: "3D model (STEP)", path: "i2c_sensor_node.step", note: "The board and component models as a STEP assembly, for CAD and enclosure work" },
       { label: "Route record", path: "reports/i2c_sensor_node.routing.json", note: "Synth's routing run: router, settings, statistics, validation and advisories" },
       { label: "Design-rule check", path: "reports/i2c_sensor_node.drc.json", note: "KiCad 10.0.8 DRC report for the routed board" },

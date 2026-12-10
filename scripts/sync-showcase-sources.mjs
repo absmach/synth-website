@@ -17,10 +17,13 @@ const specs = existsSync(sourcesDir) ? readdirSync(sourcesDir).filter((f) => f.e
 for (const spec of specs) {
   const slug = spec.replace(/\.json$/, "");
   const { repo, commit, dir, files } = JSON.parse(readFileSync(join(sourcesDir, spec), "utf8"));
-  for (const [rel, want] of Object.entries(files)) {
+  for (const [rel, entry] of Object.entries(files)) {
+    // A plain string is the SHA-256 of the file at the same path. An object names a different path in the Synth repository.
+    const want = typeof entry === "string" ? entry : entry.sha256;
+    const from = typeof entry === "string" ? rel : entry.from;
     const target = join(root, "public/showcase", slug, rel);
     if (existsSync(target) && sha(readFileSync(target)) === want) continue;
-    const url = `https://raw.githubusercontent.com/${repo}/${commit}/${dir}/${rel}`;
+    const url = `https://raw.githubusercontent.com/${repo}/${commit}/${dir}/${from}`;
     // GitHub's raw host drops a connection now and then: try each file up to four times.
     let res = { ok: false, status: "not tried" };
     for (let attempt = 1; attempt <= 4 && !res.ok; attempt++) {

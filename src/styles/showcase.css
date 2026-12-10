@@ -1005,3 +1005,20 @@ html:has(dialog[open]) {
   font: 11px/1.5 var(--mono);
   color: var(--muted);
 }
+
+/* One schematic panel size on every board. */
+.sc-sch-panel {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  overflow: hidden;
+}
+.sc-sch-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+}

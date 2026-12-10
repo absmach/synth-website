@@ -246,7 +246,6 @@ const written = storyText ? renderStory(storyText, base) : null;
             <pre id="starter-text" class="sc-code sc-brief" tabindex="0" aria-label="A starting prompt for a similar board">{story.starter}</pre>
             <h3>Then ask for a variation</h3>
             <ul class="sc-variations">{story.variations.map((v) => <li>{v}</li>)}</ul>
-            <p class="sc-cta"><a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a></p>
           </div>
         </section>
       )}

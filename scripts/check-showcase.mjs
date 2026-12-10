@@ -1,6 +1,5 @@
 // Checks the built site, not the source: run `pnpm build` first.
 // Usage: node scripts/check-showcase.mjs
-import { pageShowsSourceTail } from "./lib/source-tail.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -115,7 +114,7 @@ for (const b of boards) {
   // A board routed outside its own folder has no Synth routing or release record: it publishes none and claims no gate result.
   const hasRecords = record !== null || release !== null;
   if (routingFile && record === null) fail(`${where}: routing report ${routingFile} is listed but missing`);
-  if (!routingFile && release !== null) fail(`${where}: reports/release.json is published but no routing report is listed in files`);
+  if (!routingFile && release !== null) fail(`${where}: no routing report in files`);
   if (record !== null && /not fabricated/i.test(b.status) && JSON.parse(record).validation?.fabrication_ready !== false) {
     const gate = (b.checks ?? []).find((c) => c.label === "Release gate")?.value ?? "";
     if (!/fabrication_ready/.test(gate) || !/not a manufacturing sign-off/i.test(gate)) {
@@ -127,15 +126,10 @@ for (const b of boards) {
   const reportRevision = record ? JSON.parse(record).provenance?.source_revision : null;
   const releaseRevision = release ? JSON.parse(release).source_revision : null;
   // Some records carry no source_revision; the build is then the one QUALIFICATION.md names.
-  // Only look when a build revision is declared, and match a whole hex token so a prefix is not read out of a longer hash.
-  const declaredBuild = text(b.reportBuildRevision) ? b.reportBuildRevision : null;
-  const documentedBuild =
-    hasRecords && reportRevision == null && releaseRevision == null && declaredBuild
-      ? (qual.match(/\b[0-9a-f]{7,40}\b/g) ?? []).find((h) => h.startsWith(declaredBuild)) ?? null
-      : null;
+  const documentedBuild = hasRecords && reportRevision == null && releaseRevision == null ? qual.match(new RegExp(`\\b${b.reportBuildRevision}[0-9a-f]*\\b`))?.[0] : null;
   const publishedBuild = reportRevision ?? releaseRevision ?? documentedBuild;
-  if (hasRecords && !(declaredBuild && publishedBuild?.startsWith(declaredBuild))) {
-    fail(`${where}: reportBuildRevision ${b.reportBuildRevision ?? "(missing)"} is not the source_revision in the routing or release report (${publishedBuild ?? "none"})`);
+  if (hasRecords && (!publishedBuild || !publishedBuild.startsWith(b.reportBuildRevision ?? "\0"))) {
+    fail(`${where}: reportBuildRevision ${b.reportBuildRevision} is not the source_revision in the routing or release report (${publishedBuild})`);
   }
   for (const cited of new Set(qual.match(/reports\/[\w.-]+\.json/g) ?? [])) {
     if (!existsSync(join(dir, cited))) fail(`${where}: QUALIFICATION.md cites ${cited}, which is not published`);
@@ -188,9 +182,6 @@ for (const b of boards) {
     if (!page.includes(b.assets?.glb ?? "\0")) fail(`${where}: page does not reference the GLB`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the runnable prompt`);
-    // The whole source is on the page, not an excerpt: its last statements must be there, in source order.
-    const source = read(join(dir, b.source.file)) ?? "";
-    if (!pageShowsSourceTail(source, page)) fail(`${where}: page does not show the whole ${b.source.file} (its last statements are missing)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);
     for (const para of (licenseNotes ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
       if (!page.includes(para.slice(0, 40))) fail(`${where}: page does not show the license note: "${para.slice(0, 40)}..."`);

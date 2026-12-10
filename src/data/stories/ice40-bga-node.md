@@ -1,6 +1,6 @@
 # A 121-ball FPGA. Six layers. Every net routed.
 
-Imagine you want to build with an FPGA, but the chip comes in a package that is hard before you've drawn a single circuit. This board is built around a Lattice iCE40HX4K in a 121-ball BGA, with just 0.8 mm between the ball centres. Getting signals out from underneath a package like that takes careful planning and several layers of routing.
+Some chips are hard to work with before you've drawn a single circuit. The Lattice iCE40HX4K on this board comes in a 121-ball BGA, with just 0.8 mm between the ball centres, and getting signals out from underneath a package like that takes careful planning and several layers of routing.
 
 We gave Synth a plain-language brief describing the FPGA, the power input, the flash memory and the programming connections. It produced a six-layer board with all 31 nets connected, including the connections beneath the FPGA.
 

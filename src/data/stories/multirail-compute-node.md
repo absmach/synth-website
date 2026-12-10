@@ -1,6 +1,6 @@
 # One compact compute board. Four voltage rails.
 
-Imagine your microcontroller board needs several different voltages for its processor, memory and the electronics around it. We wanted to bring four rails together on a single 47 × 47 mm board, alongside USB-C, external flash memory and two ways to power it.
+A microcontroller board can need several different voltages for its processor, memory and the electronics around it. We wanted to bring four rails together on a single 47 × 47 mm board, alongside USB-C, external flash memory and two ways to power it.
 
 At its centre is an STM32F103C8 microcontroller with 128 Mbit of SPI flash. You can power it from a 5–12 V DC input or from USB-C.
 

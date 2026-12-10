@@ -21,7 +21,12 @@ for (const spec of specs) {
     const target = join(root, "public/showcase", slug, rel);
     if (existsSync(target) && sha(readFileSync(target)) === want) continue;
     const url = `https://raw.githubusercontent.com/${repo}/${commit}/${dir}/${rel}`;
-    const res = await fetch(url).catch((e) => ({ ok: false, status: String(e) }));
+    // GitHub's raw host drops a connection now and then: try each file up to four times.
+    let res = { ok: false, status: "not tried" };
+    for (let attempt = 1; attempt <= 4 && !res.ok; attempt++) {
+      res = await fetch(url).catch((e) => ({ ok: false, status: String(e) }));
+      if (!res.ok && attempt < 4) await new Promise((r) => setTimeout(r, 1000 * attempt));
+    }
     if (!res.ok) {
       console.error(`FAIL ${slug}: ${url} -> ${res.status}`);
       problems++;

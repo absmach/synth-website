@@ -291,7 +291,7 @@ export const boards: Board[] = [
   {
     slug: "ice40-hdmi-node",
     title: "iCE40 HDMI (DVI-style TMDS) node",
-    tagline: "An iCE40 FPGA driving an HDMI connector. DVI-style, not HDMI-compliant.",
+    tagline: "An iCE40 FPGA driving an HDMI connector, DVI-style.",
     status: "Engineering draft. Not fabricated. Not tested on hardware. Reviewed by rodneyosodo (GitHub approval of the merged pull request); no independent expert sign-off.",
     qualification: {
       text: "This is an engineering draft and a showcase artifact. It is not a completed Class-C qualification result: no independent expert has signed off the interface claims. Only the skew budget is met; pair spacing, coupling and impedance are not (issue #447), and no HDMI compliance is claimed. The matrix, the KiCad reports and the file hashes are linked below.",

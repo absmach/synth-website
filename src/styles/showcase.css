@@ -1045,3 +1045,15 @@ html:has(dialog[open]) {
     object-fit: contain;
   }
 }
+
+/* Every caption is centred under its figure and stays on one line where it fits. */
+.sc-status,
+.sc-figure figcaption {
+  text-align: center;
+}
+.sc-body .sc-status {
+  max-width: none;
+}
+.sc-body .sc-sch-caption {
+  max-width: none;
+}

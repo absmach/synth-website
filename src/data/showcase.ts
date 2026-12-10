@@ -291,7 +291,7 @@ export const boards: Board[] = [
   {
     slug: "irrigation-controller",
     title: "Two-zone irrigation controller",
-    tagline: "12 V in. Two valves. Two soil probes. One flow input.",
+    tagline: "A 12 V controller for two valves, two soil probes and a flow meter.",
     status:
       "Engineering draft. Not fabricated. Not tested on hardware. Reviewed by Rodney Osodo, who approved absmach/synth#270 at d4dd5043; two commits followed that approval. Two registry parts have no reviewer.",
     qualification: {

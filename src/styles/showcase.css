@@ -1018,15 +1018,14 @@ html:has(dialog[open]) {
   max-width: 68ch;
 }
 
-/* The note under the full-width schematic is centred beneath it. */
+/* One short line under the full-width schematic, in the same style as the 3D viewer hint. */
 .sc-sch-caption {
-  margin: 12px auto 0;
+  margin: 10px auto 0;
+  max-width: 100ch;
   text-align: center;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
 }
-.sc-sch-caption p {
-  margin: 0 auto 6px;
-  max-width: 78ch;
-}
-.sc-sch-caption .sc-side-note {
-  margin-top: 4px;
+.sc-sch-caption .sc-link {
+  margin-left: 8px;
 }

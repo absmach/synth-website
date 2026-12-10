@@ -1,0 +1,17 @@
+# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
+/ice40_sdram_node.placement.layout.toml
+/ice40_sdram_node.synth
+/kicad/ice40_sdram_node.kicad_pcb
+/kicad/ice40_sdram_node.kicad_prl
+/kicad/ice40_sdram_node.kicad_pro
+/kicad/ice40_sdram_node.kicad_sch
+/kicad/ice40_sdram_node_1V2_CORE_RAIL.kicad_sch
+/kicad/ice40_sdram_node_3V3_RAIL.kicad_sch
+/kicad/ice40_sdram_node_CONFIGURATION.kicad_sch
+/kicad/ice40_sdram_node_FPGA.kicad_sch
+/kicad/ice40_sdram_node_FPGA_CLOCK.kicad_sch
+/kicad/ice40_sdram_node_MECHANICAL.kicad_sch
+/kicad/ice40_sdram_node_SDRAM.kicad_sch
+/kicad/ice40_sdram_node_SERIES_TERMINATION.kicad_sch
+/kicad/ice40_sdram_node_STATUS_LEDS.kicad_sch
+/kicad/ice40_sdram_node_TEST_POINTS.kicad_sch

@@ -31,9 +31,9 @@ const lineage = [
   { id: "story", label: "The story" },
   { id: "glance", label: "At a glance" },
   ...(allFacts[board.slug]?.diagram ? [{ id: "fits", label: "How it fits together" }] : []),
-  { id: "schematic", label: "Schematic" },
   { id: "board", label: "Board" },
   { id: "files", label: "Files" },
+  { id: "schematic", label: "Schematic" },
   { id: "try", label: "Start your own" },
 ];
 // Always two other boards: the next two in the list, wrapping around, so the pairs differ from page to page.
@@ -198,16 +198,6 @@ const written = storyText ? renderStory(storyText, base) : null;
         </section>
       )}
 
-      <section id="schematic" class="sc-section sc-fullpage wrap" aria-labelledby="schematic-title">
-        <div class="sc-side"><h2 id="schematic-title">The schematic</h2><p>Every connection, drawn by Synth from the same source.</p>
-          <p class="sc-side-note">It is a wide sheet, so zoom in to read the text.{board.schematicNote && ` ${board.schematicNote}`} <span class="sc-tools"><a class="sc-link" href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" href={asset(board.assets.schematic)} download>Download SVG</a></span></p></div>
-        <div class="sc-body">
-          <figure class="sc-figure">
-            <img src={asset(board.assets.schematic)} alt={board.schematicAlt} loading="lazy" />
-          </figure>
-        </div>
-      </section>
-
       <section id="board" class="sc-section wrap" aria-labelledby="board-sec-title">
         <div class="sc-side"><h2 id="board-sec-title">The board</h2><p>What it is for, every copper layer and the parts.</p></div>
         <div class="sc-body">
@@ -255,8 +245,18 @@ const written = storyText ? renderStory(storyText, base) : null;
         </div>
       </section>
 
+      <section id="schematic" class="sc-section sc-fullpage wrap" aria-labelledby="schematic-title">
+        <div class="sc-side"><h2 id="schematic-title">The schematic</h2><p>Every connection, drawn by Synth from the same source.</p>
+          <p class="sc-side-note">It is a wide sheet, so zoom in to read the text.{board.schematicNote && ` ${board.schematicNote}`} <span class="sc-tools"><a class="sc-link" href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" href={asset(board.assets.schematic)} download>Download SVG</a></span></p></div>
+        <div class="sc-body">
+          <figure class="sc-figure">
+            <img src={asset(board.assets.schematic)} alt={board.schematicAlt} loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
       {story && (
-        <section id="try" class="sc-section sc-try wrap" aria-labelledby="try-title">
+        <section id="try" class="sc-section sc-try sc-fullpage wrap" aria-labelledby="try-title">
           <div class="sc-side"><h2 id="try-title">Start a board like this</h2><p>Begin from this brief, then make it yours.</p></div>
           <div class="sc-body">
             <p class="sc-lede">Describe what you need and Synth compiles it into a routed board and a KiCad project. Start from this prompt and change what you like.</p>

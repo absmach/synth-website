@@ -294,7 +294,7 @@ export const boards: Board[] = [
   {
     slug: "ice40-sdram-node",
     title: "iCE40 FPGA and SDR SDRAM node",
-    tagline: "An FPGA, 64 Mbit of SDR SDRAM and a USB-C power input on six layers.",
+    tagline: "An FPGA and 64 Mbit of SDR SDRAM on six layers.",
     status: `Engineering draft. Not fabricated. Not tested on hardware. Class C qualification was not achieved: no independent expert has signed the interface claims. Reviewed by Rodney Osodo (approved the merged board on GitHub); the board's own README lists what is not verified.`,
     qualification: {
       text: "This is an engineering draft and a showcase artifact. It is not a completed Class-C qualification result: Class C qualification was not achieved, because no independent expert has signed the memory-interface claims, and no controller or bitstream has run on the board. Case 2 is claimed for the routing of the memory lines only. The status, the KiCad reports and the open items are linked below.",

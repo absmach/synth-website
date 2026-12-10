@@ -126,7 +126,6 @@ const written = storyText ? renderStory(storyText, base) : null;
           ) : (
             <p class="sc-lede sc-lede-big">{board.whatItDoes}</p>
           )}
-          <p class="sc-status-note sc-status-full">{board.status}</p>
         </div>
       </section>
 
@@ -272,10 +271,11 @@ const written = storyText ? renderStory(storyText, base) : null;
           <ul class="sc-files">
             {board.files.map((f) => <li><a href={asset(f.path)}><span>{f.label}</span><small>{f.note}</small><code>{f.path}</code></a></li>)}
           </ul>
-          {provenance.length > 0 && (
+          {(provenance.length > 0 || board.reviewedBy) && (
             <>
               <h3>Where these files come from</h3>
               {provenance.map((c) => <p><strong>{c.label}.</strong> {c.value}</p>)}
+              {board.reviewedBy && <p><strong>Review.</strong> Reviewed by {board.reviewedBy}.</p>}
             </>
           )}
           <h3>License</h3>

@@ -1,0 +1,11 @@
+# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
+/fab/bom.csv
+/fab/cpl.csv
+/ice40_bga_node.placement.layout.toml
+/ice40_bga_node.synth
+/kicad/ice40_bga_node.kicad_dru
+/kicad/ice40_bga_node.kicad_pcb
+/kicad/ice40_bga_node.kicad_prl
+/kicad/ice40_bga_node.kicad_pro
+/kicad/ice40_bga_node.kicad_sch
+/models/SiT8008_QFN_5032_4pins.stp

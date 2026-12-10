@@ -1,0 +1,17 @@
+{
+  "repo": "absmach/synth",
+  "commit": "9ead109c92b50051096d99e983457e94df032e69",
+  "dir": "qualification/class-c/ice40-bga-node",
+  "files": {
+    "fab/bom.csv": "ad146949f87b0fedb4ce90629876db2bf726608ea588320d0716c864fd3d0428",
+    "fab/cpl.csv": "e1d5dadf2ef32598ad4db079b0c22beb24948190876c3f3eb9f9cf45b514a813",
+    "ice40_bga_node.placement.layout.toml": "574fcd261f9c5e77a8eaadb77eb57111e971e8058163b82d73a4851946510c44",
+    "ice40_bga_node.synth": "e3a25db4a775f3e55070bb6b7382cba3cb71bd4cced18333a3c5ec4a5db45713",
+    "kicad/ice40_bga_node.kicad_dru": "70b92926f03f755235b0eade2b5c441136bd7305e1286c8eadb3991ce3002547",
+    "kicad/ice40_bga_node.kicad_pcb": "67aff6a0a4550c61a5f8685613fd002ffd2603d98000ab7a2b8622ce49c7acd7",
+    "kicad/ice40_bga_node.kicad_prl": "76eac0254862efcf3e46f990944be01518277f03d9e927b2b0c95a0063c37ed6",
+    "kicad/ice40_bga_node.kicad_pro": "30d3c14ec1cb78c6d3b27b883dab86c3dd9cf86b3b74fff34e40e43c250ee84f",
+    "kicad/ice40_bga_node.kicad_sch": "6ed9e54e729cccf24d4b5cf8551bdfd703a7c251deba6bc48f4e67d2d80b1085",
+    "models/SiT8008_QFN_5032_4pins.stp": "2fc83d3d70ffbb8520760f91461cd2c3b399676bd4ed50d76f301c7c9aa1a767"
+  }
+}

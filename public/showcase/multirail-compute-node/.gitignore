@@ -1,0 +1,12 @@
+# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
+/fab/bom.csv
+/fab/cpl.csv
+/kicad/multirail_compute_node.kicad_dru
+/kicad/multirail_compute_node.kicad_pcb
+/kicad/multirail_compute_node.kicad_prl
+/kicad/multirail_compute_node.kicad_pro
+/kicad/multirail_compute_node.kicad_sch
+/kicad/multirail_compute_node.kicad_sym
+/kicad/sym-lib-table
+/multirail_compute_node.placement.layout.toml
+/multirail_compute_node.synth

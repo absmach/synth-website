@@ -1,0 +1,18 @@
+{
+  "repo": "absmach/synth",
+  "commit": "9ead109c92b50051096d99e983457e94df032e69",
+  "dir": "qualification/class-c/multirail-compute-node",
+  "files": {
+    "fab/bom.csv": "c87765f8fdcb30f9bc0f19290379e038da86ad4ee7d3d112f6c6165121f3a5fd",
+    "fab/cpl.csv": "40505d51d586d2db1df1900d364d2ea72a8692f1f133bf3aadc84dc3b96a02b1",
+    "kicad/multirail_compute_node.kicad_dru": "6213b7bcb07520d4dbd9e33e25145c9b3534da63ea00ebfa8a696820021c9840",
+    "kicad/multirail_compute_node.kicad_pcb": "3aed6731433ce7a98dd57905ac4f937d189c084b40898af470fcdafa71088016",
+    "kicad/multirail_compute_node.kicad_prl": "5f63d954e3c9a47282b4895e54568892ee50fee2ad924b8a8bff0ccc06b54e33",
+    "kicad/multirail_compute_node.kicad_pro": "098ae2e11e83c212c2be06e4797639e23fb1c76ebe8a90cb910aca51dd509251",
+    "kicad/multirail_compute_node.kicad_sch": "c993ac97054c319a5700d0e81417d731d2a1d11b3dc0ed3a82c5e4b5cc973a93",
+    "kicad/multirail_compute_node.kicad_sym": "c8c302ed7d4d837734f6e8c10fa740816fd615faadad393195d02fef17a2df7d",
+    "kicad/sym-lib-table": "22af1ffe6391bb45d2a916e717eb20eb6c7f675cb920b21f0e8730597f55a439",
+    "multirail_compute_node.placement.layout.toml": "a74d24c7f2d2fb062c60f5e516aa5938936a6f6a6a5e33c72b480a22946b16d4",
+    "multirail_compute_node.synth": "a196234eb662a7bd4de517ac073b483bcc1ccf7fb442a457b3596a8fde7603d0"
+  }
+}

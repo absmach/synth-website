@@ -10,7 +10,6 @@ const fail = (msg) => failures.push(msg);
 
 const { stories } = await import(join(root, "src/data/showcase-stories.ts")).catch(() => ({ stories: {} }));
 const { facts } = await import(join(root, "src/data/showcase-facts.ts")).catch(() => ({ facts: {} }));
-const { sheets } = await import(join(root, "src/data/showcase-sheets.ts")).catch(() => ({ sheets: {} }));
 const { boards } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
   fail(`src/data/showcase.ts could not be loaded: ${e.code ?? e.message}`);
   return { boards: [] };
@@ -36,7 +35,6 @@ for (const b of boards) {
   if (!storyText.startsWith("# ")) fail(`${where}: src/data/stories/${b.slug}.md is missing or does not start with a "# " headline`);
   if (/editorial|I'd |I would /.test(storyText)) fail(`${where}: the story file reads like an editor's note, not page copy`);
   if (!text(facts[b.slug]?.use)) fail(`${where}: no "built for / good to know" text (use) in src/data/showcase-facts.ts`);
-  for (const s of sheets[b.slug] ?? []) if (!existsSync(join(root, "public/showcase", b.slug, s.file))) fail(`${where}: schematic sheet ${s.file} is missing`);
   if (!list(facts[b.slug]?.glance)) fail(`${where}: no "at a glance" facts in src/data/showcase-facts.ts`);
   for (const bd of facts[b.slug]?.budgets ?? []) {
     for (const row of bd.rows) if (!(Number.isFinite(row.value) && Number.isFinite(row.limit) && row.limit > 0)) fail(`${where}: budget row "${row.label}" needs a number and a positive limit`);

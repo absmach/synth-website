@@ -321,7 +321,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A six-layer iCE40HX4K board with an HDMI Type-A connector driven by four DVI-style TMDS pairs through 270 ohm resistors, a 5 V input stage, 3.3 V and 1.2 V regulators, an SPI boot flash and test points, where the pairs are declared at 100 ohm differential with a 25 mm skew budget.",
-      note: "There is no single prompt: the board came from an agent session. The prompt below is a cleaned, self-contained version of the brief, written after the board was finished. It is not the exact text the agent was given, and it describes the published board (the merged absmach/synth#448). A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "Not recorded: the board's README does not name the model",
     keyParts: ["iCE40HX4K", "W25Q128JVSIQ"],
@@ -450,7 +450,7 @@ export const boards: Board[] = [
       { label: "Schematic: status", path: "schematic/status.svg", note: "Status LEDs" },
       { label: "Qualification status", path: "QUALIFICATION.md", note: "What was checked, what was not met, and what is open. Written for this page from the board's README" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

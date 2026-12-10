@@ -16,6 +16,10 @@
     "kicad/ice40_hdmi_node_HDMI.kicad_sch": "ce4e5574f8f983c2d385fac880b7c3f826b3157c13529fd395cb928b19078556",
     "kicad/ice40_hdmi_node_RAILS.kicad_sch": "8104f7bf9eaabb4e0dc9ae913ea8d831134dd2f75c7d7a9111349f51f151c493",
     "kicad/ice40_hdmi_node_STATUS.kicad_sch": "355730ebcef0c536155a5f38cdbb0408cc7d1a3187eeb8f6f0db49f4486300cd",
-    "models/SiT8008_QFN_5032_4pins.stp": "2fc83d3d70ffbb8520760f91461cd2c3b399676bd4ed50d76f301c7c9aa1a767"
+    "models/SiT8008_QFN_5032_4pins.stp": "2fc83d3d70ffbb8520760f91461cd2c3b399676bd4ed50d76f301c7c9aa1a767",
+    "prompt.md": {
+      "sha256": "64df4faad82bede23bc2b27e3d7be048417038bb07a6ac65a1b1de79bedd75c7",
+      "from": "PROMPT.md"
+    }
   }
 }

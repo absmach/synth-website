@@ -84,9 +84,6 @@ const written = storyText ? renderStory(storyText, base) : null;
         <p class="sc-crumb"><a href={`${base}#showcase`}>Showcase</a> <span aria-hidden="true">/</span> <span>Made with Synth</span></p>
         <h1 id="board-title">{board.title}</h1>
         <p class="sc-tagline">{board.tagline}</p>
-        <ul class="sc-chips" aria-label="Board facts">
-          {board.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
-        </ul>
         <p class="sc-cta">
           <a class="button button-primary" href={betaAccessUrl}>Build a board like this <span aria-hidden="true">→</span></a>
           <a class="button button-outline" href={asset(zipFile)} download>Download the KiCad files <span aria-hidden="true">↓</span></a>
@@ -191,11 +188,10 @@ const written = storyText ? renderStory(storyText, base) : null;
 
       {facts?.diagram && (
         <section id="fits" class="sc-section wrap" aria-labelledby="fits-title">
-          <div class="sc-side"><h2 id="fits-title">How it fits together</h2><p>The main blocks and how power and signals move.</p></div>
+          <div class="sc-side"><h2 id="fits-title">How it fits together</h2><p>The main blocks and how power and signals move.</p><p class="sc-side-note">{facts.diagram.caption}</p></div>
           <div class="sc-body">
             <figure class="sc-figure sc-figure-wide sc-diagram">
               <img src={asset(facts.diagram.file)} alt={facts.diagram.alt} loading="lazy" />
-              <figcaption>{facts.diagram.caption}</figcaption>
             </figure>
           </div>
         </section>

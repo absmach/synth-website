@@ -42,7 +42,7 @@ export const boards: Board[] = [
   {
     slug: "usb-uart",
     title: "USB-C dual UART and RS-485 adapter",
-    tagline: "One USB-C cable. Two serial ports.",
+    tagline: "A USB-C adapter with a TTL serial port and an RS-485 port.",
     status: `Engineering draft. Not fabricated. Not tested on hardware. Reviewed by ${reviewedBy}.`,
     qualification: {
       text: "This is an engineering draft and a showcase artifact. It is not a completed Class-B qualification result: the qualification matrix is published and its Section B lists the analysis that is still open, and Synth's release gate passing is not a qualification. The matrix, the gate result and the file hashes are linked below.",
@@ -166,7 +166,7 @@ export const boards: Board[] = [
   {
     slug: "buck",
     title: "24 V to 3.3 V buck converter",
-    tagline: "24 V in. 3.3 V out. Power-good on the header.",
+    tagline: "A 24 V to 3.3 V converter with a power-good signal.",
     status: `Engineering draft. Not fabricated. Not tested on hardware. Reviewed by ${reviewedBy}.`,
     qualification: {
       text: "This is an engineering draft and a showcase artifact. It is not a completed Class-B qualification result: the qualification matrix is published and its Section B lists the analysis that is still open, and Synth's release gate passing is not a qualification. The matrix, the gate results, the reviewer state and the file hashes are linked below.",

@@ -1,7 +1,7 @@
 # 12 V in. Two valves. Two soil probes. One flow input.
 
-Managing two irrigation zones means keeping track of more than just when to turn the water on and off. You need to control the valves, read the soil, and know when water is flowing. This board brings those jobs together in one compact controller.
+Imagine you're looking after two irrigation zones. Turning the water on and off is only part of the job: you also need to read the soil and know when water is actually flowing. We wanted one compact controller that brings those jobs together.
 
-We asked Synth to design a 12 V irrigation controller that could manage two solenoid valves independently. It also needed to read two soil-moisture probes, accept pulses from a flow meter, and provide an I2C connection for additional sensors.
+We asked Synth to design a 12 V controller that could run two solenoid valves independently, read two soil-moisture probes, accept pulses from a flow meter, and give you an I2C connection for extra sensors.
 
-The two valve outputs go through dedicated electronic switches with built-in protection features, so the design does not rely entirely on the microcontroller or software to deal with an electrical fault on a valve connection. The soil probes have an interesting detail of their own: rather than applying a constant voltage across them, the circuit alternates the electrical polarity when taking measurements, which helps reduce the effects of leaving a continuous DC voltage across the probes.
+We didn't want an electrical fault on a valve connection to depend entirely on the microcontroller or software, so each valve output goes through a dedicated electronic switch with built-in protection. And instead of leaving a constant voltage across your soil probes, the circuit alternates the electrical polarity when it takes a measurement, which helps reduce the effects of a continuous DC voltage on the probes.

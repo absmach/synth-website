@@ -12,6 +12,10 @@
     "kicad/ice40_bga_node.kicad_prl": "76eac0254862efcf3e46f990944be01518277f03d9e927b2b0c95a0063c37ed6",
     "kicad/ice40_bga_node.kicad_pro": "30d3c14ec1cb78c6d3b27b883dab86c3dd9cf86b3b74fff34e40e43c250ee84f",
     "kicad/ice40_bga_node.kicad_sch": "6ed9e54e729cccf24d4b5cf8551bdfd703a7c251deba6bc48f4e67d2d80b1085",
-    "models/SiT8008_QFN_5032_4pins.stp": "2fc83d3d70ffbb8520760f91461cd2c3b399676bd4ed50d76f301c7c9aa1a767"
+    "models/SiT8008_QFN_5032_4pins.stp": "2fc83d3d70ffbb8520760f91461cd2c3b399676bd4ed50d76f301c7c9aa1a767",
+    "prompt.md": {
+      "sha256": "ca26ce7f17c11c02141ea907973074f68eb4740f51531a48c3920a4a657afd9d",
+      "from": "PROMPT.md"
+    }
   }
 }

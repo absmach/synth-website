@@ -262,7 +262,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A six-layer iCE40HX4K BGA node with a power-only USB-C input, an SPI boot flash and a programming header, where every claim must be true and measured.",
-      note: "The prompt below is a cleaned, self-contained version of the brief, written from the finished board, with our local setup removed. It is not the exact text the agent was given, and it describes the published board (the merged absmach/synth#442). A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "Not recorded: the board README says an AI agent drove `synth mcp`, and the model is not named in the package",
     keyParts: ["iCE40HX4K", "AMS1117"],
@@ -349,7 +349,7 @@ export const boards: Board[] = [
       { label: "Schematic ERC", path: "reports/ice40_bga_node.kicad-erc.json", note: "KiCad 10.0.8 ERC report for the schematic" },
       { label: "Qualification status", path: "QUALIFICATION.md", note: "What was checked, what was not, and the review state" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

@@ -36,6 +36,9 @@ for (const b of boards) {
   if (/editorial|I'd |I would /.test(storyText)) fail(`${where}: the story file reads like an editor's note, not page copy`);
   if (!/not fabricated|hasn't been fabricated|has not been fabricated/i.test(storyText)) fail(`${where}: the story must say the board is not fabricated`);
   if (!list(facts[b.slug]?.glance)) fail(`${where}: no "at a glance" facts in src/data/showcase-facts.ts`);
+  for (const bd of facts[b.slug]?.budgets ?? []) {
+    for (const row of bd.rows) if (!(Number.isFinite(row.value) && Number.isFinite(row.limit) && row.limit > 0)) fail(`${where}: budget row "${row.label}" needs a number and a positive limit`);
+  }
   if (facts[b.slug]?.diagram && !existsSync(join(root, "public/showcase", b.slug, facts[b.slug].diagram.file))) fail(`${where}: block diagram ${facts[b.slug].diagram.file} is missing`);
   if (!text(stories[b.slug]?.starter) || !list(stories[b.slug]?.variations)) fail(`${where}: no story (starting prompt and variations) in src/data/showcase-stories.ts`);
   if (!text(b.reviewedBy) && !/no approving review/i.test(b.status ?? "")) fail(`${where}: "reviewedBy" is empty and the status does not say there is no approving review`);

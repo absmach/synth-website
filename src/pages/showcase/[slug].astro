@@ -156,6 +156,26 @@ const badge = board.status.split(/(?<=\.)\s+/).filter((t) => !t.startsWith("Revi
                 </table>
               </>
             )}
+            {facts.budgets && facts.budgets.map((bd) => (
+              <>
+                <h3>{bd.title}</h3>
+                <table class="sc-table sc-budget">
+                  <caption class="sr-only">{bd.title}</caption>
+                  <thead><tr><th scope="col">Item</th><th scope="col">Measured</th><th scope="col">Limit</th><th scope="col"><span class="sr-only">Measured against the limit</span></th></tr></thead>
+                  <tbody>
+                    {bd.rows.map((row) => (
+                      <tr>
+                        <th scope="row">{row.label}</th>
+                        <td>{row.value} {bd.unit}</td>
+                        <td>{row.limit} {bd.unit}</td>
+                        <td class="sc-bar-cell"><span class="sc-bar" role="img" aria-label={`${row.value} of ${row.limit} ${bd.unit}`}><span style={`width:${Math.min(100, (row.value / row.limit) * 100).toFixed(1)}%`}></span></span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="sc-budget-note">{bd.note}</p>
+              </>
+            ))}
           </div>
         </section>
       )}

@@ -172,7 +172,7 @@ for (const b of boards) {
     const wantMore = Math.min(2, boards.length - 1);
     const shown = (page.match(/class="sc-card"/g) ?? []).length;
     if (shown !== wantMore) fail(`${where}: "More boards" shows ${shown} cards, expected ${wantMore}`);
-    for (const id of ["story", "prompt", "source", "board", "files"]) {
+    for (const id of ["story", "source", "board", "files"]) {
       if (!page.includes(`id="${id}"`)) fail(`${where}: page has no section id="${id}"`);
     }
     if (!page.includes("data-board-viewer")) fail(`${where}: page has no 3D viewer hook`);

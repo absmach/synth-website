@@ -893,3 +893,28 @@ html:has(dialog[open]) {
   height: auto;
   background: #fff;
 }
+
+/* Measured against a limit, as bars. */
+.sc-bar-cell {
+  width: 40%;
+}
+.sc-bar {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: #e3e9f3;
+  overflow: hidden;
+}
+.sc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--blue);
+}
+.sc-budget-note {
+  max-width: 44em;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3c4b60;
+}

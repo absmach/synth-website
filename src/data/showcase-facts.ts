@@ -4,6 +4,13 @@ export interface Facts {
   glance: Array<[label: string, value: string]>;
   rails?: Array<{ rail: string; madeBy: string; feeds: string }>;
   diagram?: { file: string; alt: string; caption: string };
+  /** Measured against a declared limit, drawn as a bar per row. */
+  budgets?: Array<{
+    title: string;
+    note: string;
+    unit: string;
+    rows: Array<{ label: string; value: number; limit: number }>;
+  }>;
 }
 
 export const facts: Record<string, Facts> = {
@@ -35,6 +42,11 @@ export const facts: Record<string, Facts> = {
       ["Protection", "Resettable fuse, Schottky diode for reverse polarity, TVS diode"],
     ],
     rails: [{ rail: "3.3 V", madeBy: "LMR38010 buck converter from the 24 V input", feeds: "The output connector, up to 1 A" }],
+    diagram: {
+      file: "block-diagram.svg",
+      alt: "Block diagram: a 24 V input passes through protection (fuse, Schottky diode, TVS) to an LMR38010 buck converter and a 3.3 V output connector. A lockout divider enables the converter, and a power-good signal reaches the connector and the status LEDs.",
+      caption: "Simplified from the design source. The schematic has every connection.",
+    },
   },
   "irrigation-controller": {
     glance: [
@@ -49,6 +61,11 @@ export const facts: Record<string, Facts> = {
       { rail: "12 V", madeBy: "Supply connector through the fuse and protection", feeds: "The valve outputs and the buck converter" },
       { rail: "3.3 V", madeBy: "AP63203 buck converter from 12 V", feeds: "The microcontroller, sensors and external I2C devices (current-limited)" },
     ],
+    diagram: {
+      file: "block-diagram.svg",
+      alt: "Block diagram: a 12 V input passes through protection to a 12 V rail that feeds two valve switches and an AP63203 buck converter. The 3.3 V supply feeds the STM32G030, which controls the valve switches and reads two soil probes, a flow meter input and an I2C header.",
+      caption: "Simplified from the design source. The schematic has every connection.",
+    },
   },
   "protected-power-entry": {
     glance: [
@@ -80,6 +97,11 @@ export const facts: Record<string, Facts> = {
       ["Not on the board", "USB. Programming is over SWD, and serial needs an external USB-to-UART adapter"],
     ],
     rails: [{ rail: "3.3 V", madeBy: "AMS1117 regulator from the 5 V input", feeds: "The board's electronics (supported load: 100 mA)" }],
+    diagram: {
+      file: "block-diagram.svg",
+      alt: "Block diagram: a 5 V input passes through protection and a 3.3 V regulator to an STM32G030. The microcontroller talks to a BME680 sensor and a 24LC256 EEPROM over I2C, and brings out SWD, UART and GPIO headers.",
+      caption: "Simplified from the design source. The schematic has every connection.",
+    },
   },
   "multirail-compute-node": {
     glance: [
@@ -95,6 +117,11 @@ export const facts: Record<string, Facts> = {
       { rail: "1.8 V", madeBy: "Linear regulator behind a load switch (about 10 ms delay)", feeds: "The expansion header and test points only" },
       { rail: "1.2 V", madeBy: "Linear regulator, enabled by the 1.8 V rail", feeds: "The expansion header and test points only" },
     ],
+    diagram: {
+      file: "block-diagram.svg",
+      alt: "Block diagram: a DC input and a USB-C input each pass through protection into one 3.6 V buck converter. A 3.3 V regulator feeds the STM32F103C8 and SPI flash. A load switch with about a 10 ms delay enables a 1.8 V regulator, which enables a 1.2 V regulator; both feed only the expansion header and test points.",
+      caption: "Simplified from the design source. The schematic has every connection.",
+    },
   },
   "ice40-bga-node": {
     glance: [
@@ -109,6 +136,11 @@ export const facts: Record<string, Facts> = {
       { rail: "3.3 V", madeBy: "Regulator from the USB-C 5 V", feeds: "The 3.3 V devices on the board" },
       { rail: "1.2 V", madeBy: "Second regulator", feeds: "The FPGA core, with a ferrite bead filtering the PLL supply" },
     ],
+    diagram: {
+      file: "block-diagram.svg",
+      alt: "Block diagram: a USB-C power input passes through protection to 3.3 V and 1.2 V regulators that feed an iCE40HX4K FPGA in a 121-ball BGA. A 25 MHz oscillator, an SPI flash with a programming header, an I/O header and four LEDs connect to the FPGA.",
+      caption: "Simplified from the design source. The schematic has every connection.",
+    },
   },
   "ice40-sdram-node": {
     glance: [
@@ -122,6 +154,22 @@ export const facts: Record<string, Facts> = {
       { rail: "3.3 V", madeBy: "Regulator from the USB-C 5 V, after a fuse, TVS diode and series resistor", feeds: "The 3.3 V devices on the board" },
       { rail: "1.2 V", madeBy: "Second regulator", feeds: "The FPGA core, with a ferrite bead for the PLL supply" },
     ],
+    diagram: {
+      file: "block-diagram.svg",
+      alt: "Block diagram: a USB-C power input passes through protection to 3.3 V and 1.2 V regulators that feed an iCE40HX4K FPGA. The FPGA connects to a 64 Mbit SDR SDRAM, an SPI flash with a programming header, a 25 MHz oscillator and three status LEDs.",
+      caption: "Simplified from the design source. The schematic has every connection.",
+    },
+    budgets: [
+      {
+        title: "Memory-line length against the limits",
+        note: "Reported in the board's README and not re-run for this page. Meeting a length limit does not show the memory timing works: no controller or bitstream has run on this board.",
+        unit: "mm",
+        rows: [
+          { label: "Address and command skew", value: 57.6, limit: 60 },
+          { label: "Data-bus spread", value: 6.3, limit: 10 },
+        ],
+      },
+    ],
   },
   "ice40-hdmi-node": {
     glance: [
@@ -134,6 +182,24 @@ export const facts: Record<string, Facts> = {
     rails: [
       { rail: "3.3 V", madeBy: "AP7361C regulator", feeds: "The 3.3 V devices on the board" },
       { rail: "1.2 V", madeBy: "TLV70012 regulator", feeds: "The FPGA core, with ferrite beads on the PLL supply" },
+    ],
+    diagram: {
+      file: "block-diagram.svg",
+      alt: "Block diagram: a 5 V input passes through protection to 3.3 V and 1.2 V regulators that feed an iCE40HX4K FPGA. The FPGA drives an HDMI Type-A connector through 270-ohm resistors, with DDC level shifters and hot-plug detect, and connects to an SPI flash, an oscillator, LEDs and test points.",
+      caption: "Simplified from the design source. The schematic has every connection.",
+    },
+    budgets: [
+      {
+        title: "Skew within each video pair",
+        note: "Measured against the declared 25 mm budget. This is the only requirement met: the two traces in a pair are not routed as coupled differential pairs, their spacing misses the declared 0.15 mm target, and differential impedance is not established.",
+        unit: "mm",
+        rows: [
+          { label: "Data channel 0", value: 1.9, limit: 25 },
+          { label: "Data channel 1", value: 14.51, limit: 25 },
+          { label: "Data channel 2", value: 7.39, limit: 25 },
+          { label: "Clock", value: 4.24, limit: 25 },
+        ],
+      },
     ],
   },
 };

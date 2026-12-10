@@ -18,6 +18,10 @@
     "kicad/ice40_sdram_node_SDRAM.kicad_sch": "b96c0087fa075ad9751e96c1d273b2caa6f52ce6ff8f80a5b45388f1b54f985c",
     "kicad/ice40_sdram_node_SERIES_TERMINATION.kicad_sch": "5c32a3d6b3c36125bd5b7e3927491a5f77a16193d9d049eb9d42ca1a4752bc54",
     "kicad/ice40_sdram_node_STATUS_LEDS.kicad_sch": "b0ea95508ea60108898af76c1e3c974105f06d9feb3ce6b5843df6bcaf828e83",
-    "kicad/ice40_sdram_node_TEST_POINTS.kicad_sch": "09e68979aab941fc73273a61e34c7aa9fda5ff8ea2beb9c2f3c50c707896ee32"
+    "kicad/ice40_sdram_node_TEST_POINTS.kicad_sch": "09e68979aab941fc73273a61e34c7aa9fda5ff8ea2beb9c2f3c50c707896ee32",
+    "prompt.md": {
+      "sha256": "9e64cb4977f89502d31b9aedf53c40dc3529a66afc7e52b4a7af0fd34479d51b",
+      "from": "PROMPT.md"
+    }
   }
 }

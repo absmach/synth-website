@@ -324,7 +324,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A six-layer iCE40HX4K and IS42S16400J SDR SDRAM node for JLCPCB, powered from a 5 V USB-C receptacle, where every claim must be true and measured and nothing says DDR.",
-      note: "There is no single prompt: the board came from an agent session using the Synth MCP server, then review. The prompt below is a cleaned, self-contained version of the brief for the published board, written from the finished board. It is not the exact text the agent ran, and a different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "An AI agent driving the Synth MCP server (the model is not recorded in the board's README)",
     keyParts: ["iCE40HX4K", "IS42S16400J"],
@@ -402,7 +402,7 @@ export const boards: Board[] = [
       { label: "Schematic ERC", path: "reports/ice40_sdram_node.kicad-erc.json", note: "KiCad 10.0.8 ERC report" },
       { label: "Qualification status", path: "QUALIFICATION.md", note: "What was run, what the README says, and what is not verified" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

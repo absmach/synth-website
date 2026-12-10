@@ -1017,3 +1017,16 @@ html:has(dialog[open]) {
 .sc-fullpage .sc-side p {
   max-width: 68ch;
 }
+
+/* The note under the full-width schematic is centred beneath it. */
+.sc-sch-caption {
+  margin: 12px auto 0;
+  text-align: center;
+}
+.sc-sch-caption p {
+  margin: 0 auto 6px;
+  max-width: 78ch;
+}
+.sc-sch-caption .sc-side-note {
+  margin-top: 4px;
+}

@@ -928,3 +928,14 @@ html:has(dialog[open]) {
 .sc-budget td {
   vertical-align: middle;
 }
+
+/* The story opens straight into its first paragraph; the hero tagline already carries the hook. */
+.sc-prose-first {
+  margin-top: 0;
+}
+.sc-prose-first > p:first-child {
+  font-size: clamp(19px, 2.2vw, 23px);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #1c2a3e;
+}

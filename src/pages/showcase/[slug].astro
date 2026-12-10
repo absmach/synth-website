@@ -121,8 +121,7 @@ const written = storyText ? renderStory(storyText, base) : null;
         <div class="sc-body">
           {written ? (
             <>
-              <p class="sc-lede sc-lede-big">{written.headline}</p>
-              <div class="sc-prose" set:html={written.html} />
+              <div class="sc-prose sc-prose-first" set:html={written.html} />
             </>
           ) : (
             <p class="sc-lede sc-lede-big">{board.whatItDoes}</p>

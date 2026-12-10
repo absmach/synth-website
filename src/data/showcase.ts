@@ -233,7 +233,7 @@ export const boards: Board[] = [
   {
     slug: "protected-power-entry",
     title: "Protected 12 V power hub",
-    tagline: "12 V in. 5 V, switched 5 V and 3.3 V out.",
+    tagline: "A 12 V input with 5 V, switched 5 V and 3.3 V outputs.",
     status: "Engineering draft. Not fabricated. Not tested on hardware. No approving review: the merged pull request has none, and its last review comments asked for changes.",
     qualification: {
       text: "This is an engineering draft and a showcase artifact. It is not a completed Class-A qualification result, and the merged pull request has no approving review: its reviewer asked for changes and the author's own sign-off is not an independent review. The record of what the package checked and what it did not, the reports and the file hashes are linked below.",

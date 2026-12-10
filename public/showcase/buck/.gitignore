@@ -1,0 +1,18 @@
+# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
+/buck.placement.layout.toml
+/buck.synth
+/buck_neg_fb_sw.synth
+/kicad/bom.csv
+/kicad/buck.kicad_dru
+/kicad/buck.kicad_pcb
+/kicad/buck.kicad_pro
+/kicad/buck.kicad_sch
+/kicad/buck.kicad_sym
+/kicad/sym-lib-table
+/reports/buck.connectivity.json
+/reports/buck.kicad-drc.json
+/reports/buck.kicad-erc.json
+/reports/buck.routing.json
+/reports/registry-qualify.txt
+/reports/release-fab.json
+/reports/release.json

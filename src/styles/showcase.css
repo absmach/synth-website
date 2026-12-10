@@ -1005,3 +1005,15 @@ html:has(dialog[open]) {
   font: 11px/1.5 var(--mono);
   color: var(--muted);
 }
+
+/* The schematic takes the whole page width: heading and note above, one ruled sheet below. */
+.sc-fullpage {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.sc-fullpage .sc-body {
+  max-width: none;
+}
+.sc-fullpage .sc-side p {
+  max-width: 68ch;
+}

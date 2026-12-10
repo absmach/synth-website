@@ -224,27 +224,26 @@ const written = storyText ? renderStory(storyText, base) : null;
         <section id="try" class="sc-section sc-try wrap" aria-labelledby="try-title">
           <div class="sc-side"><h2 id="try-title">Start a board like this</h2><p>Begin from this brief, then make it yours.</p></div>
           <div class="sc-body">
-            <p class="sc-lede">This board began as a written brief. Yours can too: describe what you need, and Synth compiles it into a routed board and a KiCad project. Start from this one and change what you like.</p>
-            <h3>A starting prompt</h3>
+            <p class="sc-lede">Describe what you need and Synth compiles it into a routed board and a KiCad project. Start from this prompt and change what you like.</p>
+            <h3>Starter prompt</h3>
             <div class="sc-codebar"><button type="button" class="sc-btn" data-copy data-copy-target="starter-text">Copy prompt</button></div>
             <pre id="starter-text" class="sc-code sc-brief" tabindex="0" aria-label="A starting prompt for a similar board">{story.starter}</pre>
             <h3>Then ask for a variation</h3>
             <ul class="sc-variations">{story.variations.map((v) => <li>{v}</li>)}</ul>
-            <p class="sc-cta"><a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a><a class="text-link" href={asset(zipFile)} download>Or download this board to start from <span aria-hidden="true">↓</span></a></p>
-            <p class="sc-try-note">A starting point, adapted from this board's brief. Your result will differ: Synth routes each board from its own brief and reports what it checked.</p>
+            <p class="sc-cta"><a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a></p>
           </div>
         </section>
       )}
 
       <section id="prompt" class="sc-section wrap" aria-labelledby="prompt-title">
-        <div class="sc-side"><h2 id="prompt-title">The prompt</h2><p>What the AI was asked, and with what. Run it yourself.</p></div>
+        <div class="sc-side"><h2 id="prompt-title">How it was made</h2><p>The brief, the AI and the tools behind this board.</p></div>
         <div class="sc-body">
           <h3>The brief in one sentence</h3>
           <p class="sc-quote">{board.prompt.summary}</p>
           <p>{board.prompt.note}</p>
           <details class="sc-details">
-            <summary>Read the prompt you can run</summary>
-            <div class="sc-codebar"><button type="button" class="sc-btn" data-copy data-copy-target="prompt-text">Copy prompt</button><a class="text-link" href={asset("prompt.md")} download>Download prompt.md</a></div>
+            <summary>Read the full prompt this board was made from</summary>
+            <div class="sc-codebar"><button type="button" class="sc-btn" data-copy data-copy-target="prompt-text">Copy full prompt</button><a class="text-link" href={asset("prompt.md")} download>Download prompt.md</a></div>
             <pre id="prompt-text" class="sc-code sc-brief" tabindex="0" aria-label="Prompt text">{promptText}</pre>
           </details>
           {briefText && <p><a class="text-link" href={asset("brief.txt")} download>Original agent brief, word for word <span aria-hidden="true">↓</span></a></p>}

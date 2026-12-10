@@ -407,7 +407,6 @@ export const boards: Board[] = [
       { label: "Design source", path: "irrigation_controller.synth", note: "The .synth file Synth compiles" },
       { label: "Placement layout", path: "irrigation_controller.placement.layout.toml", note: "Where each part sits on the board, in board millimetres" },
       { label: "KiCad PCB", path: "kicad/irrigation_controller.kicad_pcb", note: "Routed board" },
-      { label: "KiCad schematic (top sheet)", path: "kicad/irrigation_controller.kicad_sch", note: "Top sheet with the ten sheet boxes" },
       { label: "KiCad schematic sheets", path: "kicad/irrigation_controller_MCU.kicad_sch", note: "One example of the ten sheet files in kicad/ (MCU); the others sit beside it" },
       { label: "KiCad symbols", path: "kicad/irrigation_controller.kicad_sym", note: "Generated symbol library" },
       { label: "KiCad project", path: "kicad/irrigation_controller.kicad_pro", note: "Project settings" },

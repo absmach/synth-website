@@ -209,18 +209,11 @@ const written = storyText ? renderStory(storyText, base) : null;
             </figure>
             <div>
               <h3>Parts</h3>
-              {groupParts(board.parts).map((g) => (
-                g.collapsed ? (
-                  <details class="sc-parts-more">
-                    <summary>{g.title} <span>({g.parts.length} lines)</span></summary>
-                    <table class="sc-table"><tbody>{g.parts.map((p) => <tr><th scope="row">{p.ref}</th><td>{p.name}</td><td>{p.role}</td></tr>)}</tbody></table>
-                  </details>
-                ) : (
-                  <>
-                    <h4 class="sc-parts-group">{g.title}</h4>
-                    <table class="sc-table"><caption class="sr-only">{g.title}</caption><tbody>{g.parts.map((p) => <tr><th scope="row">{p.ref}</th><td>{p.name}</td><td>{p.role}</td></tr>)}</tbody></table>
-                  </>
-                )
+              {groupParts(board.parts).map((g, i) => (
+                <details class="sc-parts-more" open={i === 0}>
+                  <summary>{g.title} <span>({g.parts.length} {g.parts.length === 1 ? "line" : "lines"})</span></summary>
+                  <table class="sc-table"><caption class="sr-only">{g.title}</caption><tbody>{g.parts.map((p) => <tr><th scope="row">{p.ref}</th><td>{p.name}</td><td>{p.role}</td></tr>)}</tbody></table>
+                </details>
               ))}
             </div>
           </div>

@@ -291,7 +291,7 @@ export const boards: Board[] = [
   {
     slug: "i2c-sensor-node",
     title: "I2C sensor node with an STM32G030",
-    tagline: "A BME680 and an EEPROM on one I2C bus. 5 V in.",
+    tagline: "A BME680 and an EEPROM on one I2C bus.",
     status: "Engineering draft. Not fabricated. Not tested on hardware. Reviewed by Sammy Kerata Oina.",
     qualification: {
       text: "This is an engineering draft and a showcase artifact. It is not a completed Class-A qualification result and not a hardware-verified design: the qualification matrix is published and its Section B lists what no check here proves, and Synth's release gate passing is not a qualification. The matrix, the reviewer state, the reports and the file hashes are linked below.",

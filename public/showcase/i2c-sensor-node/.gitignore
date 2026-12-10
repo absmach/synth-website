@@ -1,0 +1,4 @@
+# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
+/i2c_sensor_node.placement.layout.toml
+/i2c_sensor_node.synth
+/reports/footprint_diff.txt

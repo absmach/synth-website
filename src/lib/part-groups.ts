@@ -35,3 +35,30 @@ export function groupParts(parts: Part[]): PartGroup[] {
     .filter(([, v]) => v.length)
     .map(([title, v]) => ({ title, parts: v, collapsed: title.startsWith("Passives") }));
 }
+
+export interface BoardFile {
+  label: string;
+  note: string;
+  path: string;
+}
+
+export interface FileGroup {
+  title: string;
+  files: BoardFile[];
+}
+
+/** Sort a board's downloadable files into Design files, 3D model and images, Reports and checks, Manufacturing, and Prompt. */
+export function groupFiles(files: BoardFile[]): FileGroup[] {
+  const order = ["Design files", "3D model and images", "Reports and checks", "Manufacturing files", "Prompt"];
+  const buckets: Record<string, BoardFile[]> = Object.fromEntries(order.map((o) => [o, []]));
+  for (const f of files) {
+    const p = f.path;
+    let g = "Design files";
+    if (/^fab\//.test(p)) g = "Manufacturing files";
+    else if (/^reports\//.test(p) || /QUALIFICATION\.md$|SHA256SUMS$/.test(p)) g = "Reports and checks";
+    else if (/(^|\/)prompt\.md$|brief\.txt$/.test(p)) g = "Prompt";
+    else if (/\.(glb|step|svg|png|webp)$/i.test(p)) g = "3D model and images";
+    buckets[g].push(f);
+  }
+  return order.filter((o) => buckets[o].length).map((title) => ({ title, files: buckets[title] }));
+}

@@ -958,3 +958,29 @@ html:has(dialog[open]) {
   color: #3142 96;
   color: rgb(49, 66, 150);
 }
+
+/* Parts grouped by function. */
+.sc-parts-group {
+  margin: 22px 0 6px;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(49, 66, 150);
+}
+.sc-parts-more {
+  margin-top: 22px;
+}
+.sc-parts-more summary {
+  cursor: pointer;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(49, 66, 150);
+  padding: 6px 0;
+}
+.sc-parts-more summary span {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #5b6779;
+}

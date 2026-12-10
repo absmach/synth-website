@@ -968,7 +968,9 @@ html:has(dialog[open]) {
   color: rgb(49, 66, 150);
 }
 .sc-parts-more {
-  margin-top: 22px;
+  margin-top: 14px;
+  border-top: 1px solid #dfe3ee;
+  padding-top: 4px;
 }
 .sc-parts-more summary {
   cursor: pointer;

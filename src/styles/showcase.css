@@ -1019,13 +1019,29 @@ html:has(dialog[open]) {
 }
 
 /* One short line under the full-width schematic, in the same style as the 3D viewer hint. */
-.sc-sch-caption {
+.sc-body .sc-sch-caption {
   margin: 10px auto 0;
   max-width: 100ch;
   text-align: center;
   font: 11px/1.5 var(--mono);
   color: var(--muted);
 }
-.sc-sch-caption .sc-link {
+.sc-body .sc-sch-caption .sc-link {
   margin-left: 8px;
+}
+
+/* The schematic is wider than the text column, at one standard width on every board. The height stays capped, so square sheets keep their length. */
+@media (min-width: 1000px) {
+  .sc-sch-wide .sc-figure {
+    width: min(1600px, calc(100vw - 56px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .sc-sch-wide .sc-figure img {
+    width: 100%;
+    height: auto;
+    max-height: 860px;
+    object-fit: contain;
+  }
 }

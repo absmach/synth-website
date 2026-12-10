@@ -4,6 +4,10 @@
   "dir": "qualification/class-a/protected-power-entry",
   "files": {
     "protected_power_entry.placement.layout.toml": "16552a8e0d67f6e85d2e6ad603f824bb7d582a52fbc6d4b8321c167d84de6694",
+    "protected_power_entry.step": {
+      "sha256": "2ffca5666b064acd1db4352cb94f14c96f1721b64d66367a530d80789eeee9da",
+      "from": "fab/protected_power_entry.step"
+    },
     "protected_power_entry.synth": "f94bf35adce8e20be0e6870c601b4340fb98083f16f3bae9192abee97fa8a1ec",
     "reports/delivered_board_counts.json": "4883952f58642b2e9762941354a5062a7caef87d24fdb1f8710fcfd898c94a30",
     "reports/footprint_diff.txt": "7bbd58f111750f6e117d57158a67d367196eb2e6b7a6ade318654763b07ed6ae",

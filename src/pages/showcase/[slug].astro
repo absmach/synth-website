@@ -207,8 +207,8 @@ const written = storyText ? renderStory(storyText, base) : null;
         <div class="sc-body">
           {schematicSheets.length > 0 && (
             <div class="sc-tabs" role="tablist" aria-label="Schematic sheets">
-              <a role="tab" id="sch-tab-all" class="sc-tab" href={asset(board.assets.schematic)} target="_blank" rel="noopener" aria-controls="schematic-panel" data-layer="all" data-file={asset(board.assets.schematic)} data-alt={board.schematicAlt} data-note={schematicNote} aria-selected="true">All sheets</a>
-              {schematicSheets.map((s, i) => <a role="tab" id={`sch-tab-${i}`} class="sc-tab" href={asset(s.file)} target="_blank" rel="noopener" aria-controls="schematic-panel" data-layer={`sheet-${i}`} data-file={asset(s.file)} data-alt={`${board.title} schematic, ${s.label} sheet`} data-note={`${s.label} sheet, with its notes. Zoom in to read the text.`} aria-selected="false">{s.label}</a>)}
+              <a role="tab" id="sch-tab-all" class="sc-tab" href={asset(board.assets.schematic)} target="_blank" rel="noopener" aria-controls="schematic-panel" data-layer="all" data-file={asset(board.assets.schematic)} data-alt={board.schematicAlt} data-note={schematicNote} aria-selected="true" aria-label="All sheets" title="All sheets on one page">All</a>
+              {schematicSheets.map((s, i) => <a role="tab" id={`sch-tab-${i}`} class="sc-tab" href={asset(s.file)} target="_blank" rel="noopener" aria-controls="schematic-panel" data-layer={`sheet-${i}`} data-file={asset(s.file)} data-alt={`${board.title} schematic, ${s.label} sheet`} data-note={`Sheet ${i + 1} of ${schematicSheets.length}: ${s.label}, with its notes. Zoom in to read the text.`} aria-selected="false" aria-label={`Sheet ${i + 1}: ${s.label}`} title={s.label}>{i + 1}</a>)}
             </div>
           )}
           <div id="schematic-panel" class="sc-sch-panel" role={schematicSheets.length > 0 ? "tabpanel" : undefined} aria-labelledby={schematicSheets.length > 0 ? "sch-tab-all" : undefined} data-layer-panel>

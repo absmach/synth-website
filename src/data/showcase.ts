@@ -326,7 +326,7 @@ export const boards: Board[] = [
       note: "This is the prompt file published with the board in the Synth repository, word for word. The board departs from it in five places, each with a reason in the notes. A different run will not give an identical board.",
     },
     model: "Not recorded: the board package does not name the model that produced it",
-    keyParts: ["STM32G030K8T6", "LM74700-Q1", "AP63203", "ZXMS6004DG"],
+    keyParts: ["STM32G030", "24LC256"],
     tools: [
       { name: "Synth MCP", use: "the original request asks for the design through Synth's MCP server" },
       { name: "Manufacturer datasheets", use: "Texas Instruments, Diodes, STMicroelectronics, Epson, Bourns and other datasheets, cited in the notes' design figures and sourcing table" },

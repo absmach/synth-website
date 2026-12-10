@@ -999,3 +999,9 @@ html:has(dialog[open]) {
   letter-spacing: 0;
   color: #5b6779;
 }
+
+.sc-side .sc-side-note {
+  margin-top: 14px;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+}

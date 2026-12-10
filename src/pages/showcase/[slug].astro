@@ -190,7 +190,7 @@ const written = storyText ? renderStory(storyText, base) : null;
       )}
 
       {facts?.diagram && (
-        <section id="fits" class="sc-section sc-stack wrap" aria-labelledby="fits-title">
+        <section id="fits" class="sc-section wrap" aria-labelledby="fits-title">
           <div class="sc-side"><h2 id="fits-title">How it fits together</h2><p>The main blocks and how power and signals move.</p></div>
           <div class="sc-body">
             <figure class="sc-figure sc-figure-wide sc-diagram">
@@ -201,7 +201,7 @@ const written = storyText ? renderStory(storyText, base) : null;
         </section>
       )}
 
-      <section id="board" class="sc-section sc-stack wrap" aria-labelledby="board-sec-title">
+      <section id="board" class="sc-section wrap" aria-labelledby="board-sec-title">
         <div class="sc-side"><h2 id="board-sec-title">The board</h2><p>Schematic, every copper layer and the parts, from the same files.</p></div>
         <div class="sc-body">
           {useHtml ? <div class="sc-prose sc-use" set:html={useHtml} /> : <p class="sc-lede">{board.summary}</p>}

@@ -34,6 +34,7 @@ for (const b of boards) {
   const storyText = existsSync(storyPath) ? readFileSync(storyPath, "utf8") : "";
   if (!storyText.startsWith("# ")) fail(`${where}: src/data/stories/${b.slug}.md is missing or does not start with a "# " headline`);
   if (/editorial|I'd |I would /.test(storyText)) fail(`${where}: the story file reads like an editor's note, not page copy`);
+  if (!text(facts[b.slug]?.use)) fail(`${where}: no "built for / good to know" text (use) in src/data/showcase-facts.ts`);
   if (!list(facts[b.slug]?.glance)) fail(`${where}: no "at a glance" facts in src/data/showcase-facts.ts`);
   for (const bd of facts[b.slug]?.budgets ?? []) {
     for (const row of bd.rows) if (!(Number.isFinite(row.value) && Number.isFinite(row.limit) && row.limit > 0)) fail(`${where}: budget row "${row.label}" needs a number and a positive limit`);

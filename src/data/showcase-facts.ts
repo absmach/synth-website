@@ -1,6 +1,8 @@
 // Reference facts for each board: an "at a glance" table, the power rails, and an optional block diagram.
 // Every value comes from the board's own source, README or story. A slug without a board page is skipped.
 export interface Facts {
+  /** Short lead for the board section: built for, not built for, good to know. Markdown: paragraphs, bold and bullets. */
+  use: string;
   glance: Array<[label: string, value: string]>;
   rails?: Array<{ rail: string; madeBy: string; feeds: string }>;
   diagram?: { file: string; alt: string; caption: string };
@@ -15,6 +17,14 @@ export interface Facts {
 
 export const facts: Record<string, Facts> = {
   "usb-uart": {
+    use: `**Built for the bench.** Use it with short cables, point-to-point or as the last node on an RS-485 bus.
+
+**Not built for** industrial installs, long cable runs or a node in the middle of a multidrop bus.
+
+**Good to know**
+
+- The RS-485 side has no external surge protection or common-mode choke, and its 120 Ω termination is always connected.
+- The two TX LEDs are dark while a line idles.`,
     glance: [
       ["Board", "41 × 32 mm, 2 layers, 26 nets, all routed"],
       ["Input", "USB-C, 5 V from the host"],
@@ -33,6 +43,14 @@ export const facts: Record<string, Facts> = {
     },
   },
   buck: {
+    use: `**Built for the bench.** A prototype 24 V rail with a 1 A load and a short input cable.
+
+**Not built for** automotive, industrial or mains-derived 24 V systems. It is not a general-purpose module.
+
+**Good to know**
+
+- The input is 24 V nominal (+10%, 26.4 V maximum).
+- The input has a PTC fuse, a reverse-block Schottky diode and a TVS diode, but the board is not surge-tested and no thermal or loop-stability result exists.`,
     glance: [
       ["Board", "71 × 34 mm, 4 layers, 13 nets, all routed"],
       ["Input", "24 V nominal (26.4 V maximum)"],
@@ -49,6 +67,13 @@ export const facts: Record<string, Facts> = {
     },
   },
   "irrigation-controller": {
+    use: `**Built for a prototype** on a 12 V DC supply (10.8 to 12.6 V), with two solenoid valves of at most 0.5 A each, two resistive soil probes, a flow-meter pulse input and an I2C sensor header.
+
+**Not built for** a higher supply, a surge above 14 A peak (10/1000 µs) or an ambient above 40 °C.
+
+**Good to know**
+
+- The input protection is sized from datasheets and is not surge-tested.`,
     glance: [
       ["Board", "58 × 54 mm, 2 layers, 43 nets, all routed"],
       ["Input", "12 V DC"],
@@ -68,6 +93,13 @@ export const facts: Record<string, Facts> = {
     },
   },
   "protected-power-entry": {
+    use: `**Built for the bench.** A power stage that runs from one 12 V supply of 12 V ±5% (10.8 to 12.6 V). It has no microcontroller.
+
+**Good to know**
+
+- The input protection (a 1.5 A polyfuse, a TVS diode and a reverse-polarity PFET) is not surge-tested.
+- The switched 5 V output stays off until LOAD_EN is above 1.0 V.
+- The 3.3 V rail supplies up to 0.35 A.`,
     glance: [
       ["Board", "115 × 76 mm, 2 layers, 34 nets, all routed"],
       ["Input", "12 V DC"],
@@ -88,6 +120,13 @@ export const facts: Record<string, Facts> = {
     },
   },
   "i2c-sensor-node": {
+    use: `**Built for a field sensor node prototype,** run from 5 V on a JST XH connector.
+
+**Good to know**
+
+- The 3.3 V rail supports a load of 100 mA.
+- There is no USB: you program it over SWD.
+- It is not hardware-proven. It was not fabricated or tested, and it is not surge-tested.`,
     glance: [
       ["Board", "84 × 50 mm, 2 layers, 35 nets, all routed"],
       ["Input", "5 V through a resettable fuse and a Schottky diode"],
@@ -104,6 +143,14 @@ export const facts: Record<string, Facts> = {
     },
   },
   "multirail-compute-node": {
+    use: `An STM32F103C8 board with SPI flash and USB-C, powered from a 5 to 12 V DC header or from USB VBUS.
+
+**Good to know**
+
+- The USB-C receptacle is 5 V only, and USB data goes to the microcontroller.
+- On USB alone, the 3.3 V rail can drop out at its full 250 mA.
+- The 1.8 V and 1.2 V regulators exceed 125 °C at their rated current. Both rails feed only the expansion header and test points.
+- Nothing was powered or measured.`,
     glance: [
       ["Board", "47 × 47 mm, 4 layers, 44 nets, all routed"],
       ["Inputs", "5 to 12 V DC, or USB-C (5 V power and data, not USB Power Delivery)"],
@@ -124,6 +171,14 @@ export const facts: Record<string, Facts> = {
     },
   },
   "ice40-bga-node": {
+    use: `**Built for the bench:** learning to escape and route a fine-pitch BGA, programmed through an external programmer.
+
+**Not a USB device.** It carries no firmware and no USB data path. The USB-C receptacle supplies power only.
+
+**Good to know**
+
+- The vias under the BGA pads are filled and capped via-in-pad.
+- The 12-pin I/O header carries 3.3 V, ground and four FPGA I/O through 100 Ω resistors, with no protection device.`,
     glance: [
       ["Board", "59.9 × 43.5 mm, 6 layers, 31 nets, all routed"],
       ["FPGA", "Lattice iCE40HX4K, 121-ball BGA at 0.8 mm pitch"],
@@ -143,6 +198,14 @@ export const facts: Record<string, Facts> = {
     },
   },
   "ice40-sdram-node": {
+    use: `A 64 Mbit single-data-rate SDRAM next to an iCE40HX4K FPGA, with an SPI boot flash, a 1x6 programming header and three status LEDs. The USB-C receptacle takes 5 V from VBUS only.
+
+**Good to know**
+
+- It is SDR, not DDR: there is no DQS strobe and no differential pair.
+- Only DQ8 to DQ15 reach the FPGA, and the lower byte is pulled down.
+- No controller or bitstream has run on the board, so no interface timing is claimed.
+- The USB-C input is not surge-tested.`,
     glance: [
       ["Board", "70 × 61 mm, 6 layers, 69 nets, all routed"],
       ["FPGA", "Lattice iCE40HX4K"],
@@ -172,6 +235,12 @@ export const facts: Record<string, Facts> = {
     ],
   },
   "ice40-hdmi-node": {
+    use: `An iCE40HX4K FPGA drives an HDMI Type-A connector through four TMDS-style pairs with 270 Ω source resistors. It is powered from 5.0 to 5.25 V on a 2-pin terminal.
+
+**Good to know**
+
+- The interface is DVI-style: LVCMOS33 outputs through series resistors, because the iCE40 cannot source TMDS levels. No HDMI compliance is claimed.
+- The pairs are routed as independent nets, not a coupled differential interface. Of the declared impedance, pair spacing and skew, only the skew budget is met.`,
     glance: [
       ["Board", "52 × 50 mm, 6 layers, 49 nets, all routed"],
       ["FPGA", "Lattice iCE40HX4K, 144-pin package"],

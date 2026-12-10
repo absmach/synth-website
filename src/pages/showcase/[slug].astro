@@ -1,6 +1,5 @@
 ---
 import { groupParts, groupFiles } from "../../lib/part-groups";
-import { sheets as allSheets } from "../../data/showcase-sheets";
 import "../../../styles.css";
 import "../../styles/showcase.css";
 import { boards } from "../../data/showcase";
@@ -44,8 +43,6 @@ const others = [1, 2]
   .filter((o, i, all) => o.slug !== board.slug && all.findIndex((x) => x.slug === o.slug) === i);
 const story = stories[board.slug];
 const facts = allFacts[board.slug];
-const schematicSheets = allSheets[board.slug] ?? [];
-const schematicNote = `It is a wide sheet, so zoom in to read the text.${board.schematicNote ? ` ${board.schematicNote}` : ""}`;
 const useHtml = facts?.use ? renderStory(facts.use, base).html : null;
 // Where the files come from: kept with the files, not in a checks section.
 const storyFiles = import.meta.glob<string>("../../data/stories/*.md", { query: "?raw", import: "default", eager: true });
@@ -201,19 +198,13 @@ const written = storyText ? renderStory(storyText, base) : null;
         </section>
       )}
 
-      <section id="schematic" class="sc-section wrap" aria-labelledby="schematic-title" data-layers>
+      <section id="schematic" class="sc-section wrap" aria-labelledby="schematic-title">
         <div class="sc-side"><h2 id="schematic-title">The schematic</h2><p>Every connection, drawn by Synth from the same source.</p>
-          <p class="sc-side-note"><span data-layer-note>{schematicNote}</span> <span class="sc-tools"><a class="sc-link" data-layer-zoom href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" data-layer-download href={asset(board.assets.schematic)} download>Download SVG</a></span></p></div>
+          <p class="sc-side-note">It is a wide sheet, so zoom in to read the text.{board.schematicNote && ` ${board.schematicNote}`} <span class="sc-tools"><a class="sc-link" href={asset(board.assets.schematic)} target="_blank" rel="noopener" data-zoom={asset(board.assets.schematic)} data-alt={board.schematicAlt}>Zoom</a><a class="sc-link" href={asset(board.assets.schematic)} download>Download SVG</a></span></p></div>
         <div class="sc-body">
-          {schematicSheets.length > 0 && (
-            <div class="sc-tabs" role="tablist" aria-label="Schematic sheets">
-              <a role="tab" id="sch-tab-all" class="sc-tab" href={asset(board.assets.schematic)} target="_blank" rel="noopener" aria-controls="schematic-panel" data-layer="all" data-file={asset(board.assets.schematic)} data-alt={board.schematicAlt} data-note={schematicNote} aria-selected="true">All sheets</a>
-              {schematicSheets.map((s, i) => <a role="tab" id={`sch-tab-${i}`} class="sc-tab" href={asset(s.file)} target="_blank" rel="noopener" aria-controls="schematic-panel" data-layer={`sheet-${i}`} data-file={asset(s.file)} data-alt={`${board.title} schematic, ${s.label} sheet`} data-note={`${s.label} sheet, with its notes. Zoom in to read the text.`} aria-selected="false">{s.label}</a>)}
-            </div>
-          )}
-          <div id="schematic-panel" class="sc-sch-panel" role={schematicSheets.length > 0 ? "tabpanel" : undefined} aria-labelledby={schematicSheets.length > 0 ? "sch-tab-all" : undefined} data-layer-panel>
-            <img data-layer-img src={asset(board.assets.schematic)} alt={board.schematicAlt} loading="lazy" />
-          </div>
+          <figure class="sc-figure">
+            <img src={asset(board.assets.schematic)} alt={board.schematicAlt} loading="lazy" />
+          </figure>
         </div>
       </section>
 

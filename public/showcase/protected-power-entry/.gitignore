@@ -1,0 +1,6 @@
+# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
+/protected_power_entry.placement.layout.toml
+/protected_power_entry.synth
+/reports/delivered_board_counts.json
+/reports/footprint_diff.txt
+/reports/step_verify.txt

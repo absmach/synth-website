@@ -1,0 +1,12 @@
+{
+  "repo": "absmach/synth",
+  "commit": "9ead109c92b50051096d99e983457e94df032e69",
+  "dir": "qualification/class-a/protected-power-entry",
+  "files": {
+    "protected_power_entry.placement.layout.toml": "16552a8e0d67f6e85d2e6ad603f824bb7d582a52fbc6d4b8321c167d84de6694",
+    "protected_power_entry.synth": "f94bf35adce8e20be0e6870c601b4340fb98083f16f3bae9192abee97fa8a1ec",
+    "reports/delivered_board_counts.json": "4883952f58642b2e9762941354a5062a7caef87d24fdb1f8710fcfd898c94a30",
+    "reports/footprint_diff.txt": "7bbd58f111750f6e117d57158a67d367196eb2e6b7a6ade318654763b07ed6ae",
+    "reports/step_verify.txt": "69ac3ad259c2a933bf0e7d6dca04dee3a51a1169cb29dcbc02136fad79c2bb27"
+  }
+}

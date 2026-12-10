@@ -13,6 +13,10 @@
     "kicad/multirail_compute_node.kicad_sym": "c8c302ed7d4d837734f6e8c10fa740816fd615faadad393195d02fef17a2df7d",
     "kicad/sym-lib-table": "22af1ffe6391bb45d2a916e717eb20eb6c7f675cb920b21f0e8730597f55a439",
     "multirail_compute_node.placement.layout.toml": "a74d24c7f2d2fb062c60f5e516aa5938936a6f6a6a5e33c72b480a22946b16d4",
-    "multirail_compute_node.synth": "a196234eb662a7bd4de517ac073b483bcc1ccf7fb442a457b3596a8fde7603d0"
+    "multirail_compute_node.synth": "a196234eb662a7bd4de517ac073b483bcc1ccf7fb442a457b3596a8fde7603d0",
+    "prompt.md": {
+      "sha256": "4e1d4a629ea8ad6165f218ccacc82812f03171f42d8fc4dc9bfdc77ece7a46b4",
+      "from": "PROMPT.md"
+    }
   }
 }

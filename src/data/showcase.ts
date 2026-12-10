@@ -260,7 +260,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A four-layer multi-rail compute node for JLCPCB with USB-C and 5 to 12 V inputs, a 3.6 V buck, 3.3 V, 1.8 V and 1.2 V LDOs behind a load switch, an STM32F103C8 and SPI flash, where every claim must be true and measured.",
-      note: "The board came from an agent session that drove Synth's MCP server; its original brief is one paragraph. The prompt below is a cleaned, self-contained version of that brief with the board's decisions added from its README, so you can run it yourself. It is not the exact text that was run, and it describes the published board (the merged absmach/synth#450). A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. The board came from an agent session that drove Synth's MCP server. A different run will not give an identical board.",
     },
     model: "An AI agent driving the Synth MCP server (the model is not recorded in the board's README)",
     keyParts: ["LMR33640", "STM32F103C8"],
@@ -369,7 +369,7 @@ export const boards: Board[] = [
       { label: "Schematic ERC", path: "reports/multirail_compute_node.erc.json", note: "KiCad 10.0.8 ERC report for the generated schematic" },
       { label: "Status and open items", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

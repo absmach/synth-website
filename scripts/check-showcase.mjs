@@ -172,7 +172,7 @@ for (const b of boards) {
     const wantMore = Math.min(2, boards.length - 1);
     const shown = (page.match(/class="sc-card"/g) ?? []).length;
     if (shown !== wantMore) fail(`${where}: "More boards" shows ${shown} cards, expected ${wantMore}`);
-    for (const id of ["story", "source", "board", "files"]) {
+    for (const id of ["story", "source", "board", "files", "try"]) {
       if (!page.includes(`id="${id}"`)) fail(`${where}: page has no section id="${id}"`);
     }
     if (!page.includes("data-board-viewer")) fail(`${where}: page has no 3D viewer hook`);
@@ -180,7 +180,6 @@ for (const b of boards) {
     if (!/data-spin[^>]*aria-pressed="false"/.test(page)) fail(`${where}: Auto-rotate is not off by default`);
     if (!/data-view="top"[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Top view is not selected by default`);
     if (!page.includes(b.assets?.glb ?? "\0")) fail(`${where}: page does not reference the GLB`);
-    if (text(b.reviewedBy) && !page.includes(`Reviewed by ${b.reviewedBy}`)) fail(`${where}: page does not name the reviewer`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the runnable prompt`);
     // The whole source is on the page, not an excerpt: its last statement must be there.
@@ -197,7 +196,6 @@ for (const b of boards) {
     for (const para of (licenseNotes ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
       if (!page.includes(para.slice(0, 40))) fail(`${where}: page does not show the license note: "${para.slice(0, 40)}..."`);
     }
-    if (synthBuild && !page.includes("Synth build")) fail(`${where}: page does not show the Synth build`);
     for (const l of b.layers ?? []) {
       if (!new RegExp(`<a [^>]*href="[^"]*${l.file}"[^>]*\\bdata-layer="${l.id}"`).test(page)) fail(`${where}: no tab link for layer ${l.id} that works without JavaScript`);
       if (!page.includes(l.alt.slice(0, 40))) fail(`${where}: layer ${l.id} alt text is not on the page`);

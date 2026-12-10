@@ -4,6 +4,10 @@
   "dir": "qualification/class-a/irrigation-controller",
   "files": {
     "irrigation_controller.placement.layout.toml": "1f8494cd32a03913e55638a771f6c5b832ca17bbcccfabbf17942bdbcbe0ef5e",
+    "irrigation_controller.step": {
+      "sha256": "d9ed5c23fda0620dd29f49f967121f232d751fe3332f7a8f7618991aa845cda4",
+      "from": "models/irrigation_controller.step"
+    },
     "irrigation_controller.synth": "4d8435bc49872349601059e6e42eee556e6496e2f81cd69987f01230ad772692",
     "kicad/irrigation_controller.kicad_dru": "f11190f4fc55a05435c0acda0b21b9538be878f45246508e9c707c6d39b515b8",
     "kicad/irrigation_controller.kicad_pcb": "3365d77f7a945f6722895bf798e63900f9937572849dd47dde57200f8957c4e8",
@@ -20,6 +24,10 @@
     "kicad/irrigation_controller_TEST_POINTS_AND_MOUNTING.kicad_sch": "6dc079f2c4e20103e693826a22f8c7d3d2ca993404052ce218e67ffff397b4f6",
     "kicad/irrigation_controller_VALVE_1.kicad_sch": "40412a7d12b9b7221fed7742415e9a2512b94a8a0f0b473771f50c6f980564a6",
     "kicad/irrigation_controller_VALVE_2.kicad_sch": "2a2164751e1b21ef216d707baa7e9aceb338459fa2638d01dbf775a81da7e473",
-    "kicad/sym-lib-table": "aa9b912bede2abc3ab061b02093b841de4775d93b3718f45baa438a06745f95a"
+    "kicad/sym-lib-table": "aa9b912bede2abc3ab061b02093b841de4775d93b3718f45baa438a06745f95a",
+    "prompt.md": {
+      "sha256": "64cdb658cbbadd0d5728691866f8f2204403657463a6326372dc4bb6d2382b5c",
+      "from": "PROMPT.md"
+    }
   }
 }

@@ -323,7 +323,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A two-zone irrigation controller on a 12 V DC input, with a fuse, TVS and ideal-diode stage, an AP63203 buck, an STM32G030, self-protected valve switches and field-connector protection, where every claim must be true and measured.",
-      note: "There is no single prompt: the original request is in the Synth repository and the board departs from it in five places, each with a reason in the notes. The prompt below is a cleaned, self-contained version that describes the published board (the merged absmach/synth#270). It is not the exact text that was run. A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. The board departs from it in five places, each with a reason in the notes. A different run will not give an identical board.",
     },
     model: "Not recorded: the board package does not name the model that produced it",
     keyParts: ["STM32G030K8T6", "LM74700-Q1", "AP63203", "ZXMS6004DG"],
@@ -331,7 +331,7 @@ export const boards: Board[] = [
       { name: "Synth MCP", use: "the original request asks for the design through Synth's MCP server" },
       { name: "Manufacturer datasheets", use: "Texas Instruments, Diodes, STMicroelectronics, Epson, Bourns and other datasheets, cited in the notes' design figures and sourcing table" },
       { name: "KiCadRoutingTools", use: "v0.24.2 routed the board, run inside the Synth renderer image; the Gerbers and pick-and-place files in the Synth repository came from the same run" },
-      { name: "Command line", use: "synth export-kicad for the package. For this page, kicad-cli 10.0.8 reran the DRC, the ERC and the schematic parity check and made the 3D model, STEP file, render and SVGs" },
+      { name: "Command line", use: "synth export-kicad for the package. For this page, kicad-cli 10.0.8 reran the DRC, the ERC and the schematic parity check and made the 3D model, render and SVGs" },
     ],
     parts: [
       { ref: "U1 L1", name: "Diodes AP63203WU-7 and Bourns SRN6045TA-100M", role: "3.8 to 32 V in, 2 A, fixed 3.3 V buck with a 10 µH inductor" },
@@ -433,7 +433,7 @@ export const boards: Board[] = [
       { label: "Schematic parity check", path: "reports/irrigation_controller.kicad-parity.json", note: "KiCad 10.0.8 DRC with the schematic parity check" },
       { label: "Qualification notes", path: "QUALIFICATION.md", note: "The board's README as merged: parts, layout distances, checks, design figures and what is not verified" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

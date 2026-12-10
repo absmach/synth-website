@@ -1,5 +1,6 @@
 # Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
 /irrigation_controller.placement.layout.toml
+/irrigation_controller.step
 /irrigation_controller.synth
 /kicad/irrigation_controller.kicad_dru
 /kicad/irrigation_controller.kicad_pcb
@@ -17,3 +18,4 @@
 /kicad/irrigation_controller_VALVE_1.kicad_sch
 /kicad/irrigation_controller_VALVE_2.kicad_sch
 /kicad/sym-lib-table
+/prompt.md

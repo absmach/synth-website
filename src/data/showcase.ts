@@ -230,7 +230,7 @@ export const boards: Board[] = [
   {
     slug: "multirail-compute-node",
     title: "Multi-rail compute node with USB-C and a 5 to 12 V input",
-    tagline: "An STM32 with USB-C, SPI flash and four sequenced rails on four layers.",
+    tagline: "An STM32 with USB-C, SPI flash and four sequenced rails.",
     status: "Engineering draft. Not fabricated. Not tested on hardware. Not a case-4 pass. Reviewed by Rodney Osodo (approved the merged pull request); the independent PCB expert sign-off is still open.",
     qualification: {
       text: "This is an engineering draft and a showcase artifact. It is not a completed Class-C qualification result and not a case-4 pass: the JLCPCB DFM and BOM-matching run was not done, the fuse F1 is a consigned part, and the independent PCB expert sign-off is still open. The status page, the KiCad reports and the file hashes are linked below.",

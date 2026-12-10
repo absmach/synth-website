@@ -4,20 +4,4 @@ Some chips are difficult to work with before you even get to the circuit design.
 
 Synth produced a six-layer board with all 31 nets connected, including the connections beneath the FPGA.
 
-## Getting out from under the chip
-
-The central challenge was routing the FPGA's connections without running out of space.
-
-The design uses 18 filled and capped vias directly beneath the BGA pads to bring signals and power onto other copper layers. Each FPGA supply ball also has its own 100 nF decoupling capacitor. The result is a compact layout that gives the FPGA the connections it needs while making room for the rest of the circuit.
-
-The board is powered through USB-C, but this is a power input only. It does not carry USB data. It's intended as a bench board for learning about BGA routing and working with the FPGA through an external programmer. It doesn't come with firmware, and it isn't a USB data device.
-
-The design began with a plain-language brief describing the FPGA, power input, flash memory and programming connections. Synth turned that brief into a design source, then compiled and routed it into a KiCad project you can open to inspect how the BGA is routed.
-
-## What the checks show
-
-KiCad's design-rule check reports **zero errors and zero unconnected items**, with two warnings relating to silkscreen placement. The check uses a project-specific rules file that permits smaller vias and annular rings inside the FPGA's courtyard, where the BGA escape requires them. The schematic check reports zero errors and 13 warnings relating to symbol-library issues and mismatches.
-
-These are useful design checks, but they are not proof that the board will work when manufactured. The 18 vias beneath the FPGA require a filled-and-capped via-in-pad manufacturing process, and no fabricator has confirmed that process for this board. No manufacturing DFM or BOM-matching run is recorded, and the board has not been fabricated or tested.
-
-The power budget and regulator temperature estimates are calculations from component datasheets, not measurements from a working board. The design also has no independent expert sign-off on its interface claims.
+The central challenge was routing the FPGA's connections without running out of space. The design uses 18 filled and capped vias directly beneath the BGA pads to bring signals and power onto other copper layers. Each FPGA supply ball also has its own 100 nF decoupling capacitor, giving a compact layout that makes room for the rest of the circuit.

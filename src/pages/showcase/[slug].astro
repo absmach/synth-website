@@ -189,16 +189,17 @@ const written = storyText ? renderStory(storyText, base) : null;
 
       {facts?.diagram && (
         <section id="fits" class="sc-section wrap" aria-labelledby="fits-title">
-          <div class="sc-side"><h2 id="fits-title">How it fits together</h2><p>The main blocks and how power and signals move.</p><p class="sc-side-note">{facts.diagram.caption}</p></div>
+          <div class="sc-side"><h2 id="fits-title">How it fits together</h2><p>The main blocks and how power and signals move.</p></div>
           <div class="sc-body">
             <figure class="sc-figure sc-diagram">
               <img src={asset(facts.diagram.file)} alt={facts.diagram.alt} loading="lazy" />
             </figure>
+            <p class="sc-status">Simplified from the design source. The <a class="sc-link" href="#schematic">schematic</a> has every connection.</p>
           </div>
         </section>
       )}
 
-      <section id="schematic" class="sc-section sc-fullpage wrap" aria-labelledby="schematic-title">
+      <section id="schematic" class="sc-section sc-fullpage sc-sch-wide wrap" aria-labelledby="schematic-title">
         <div class="sc-side"><h2 id="schematic-title">The schematic</h2></div>
         <div class="sc-body">
           <figure class="sc-figure">

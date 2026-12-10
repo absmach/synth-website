@@ -1,0 +1,19 @@
+# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
+/irrigation_controller.placement.layout.toml
+/irrigation_controller.synth
+/kicad/irrigation_controller.kicad_dru
+/kicad/irrigation_controller.kicad_pcb
+/kicad/irrigation_controller.kicad_pro
+/kicad/irrigation_controller.kicad_sch
+/kicad/irrigation_controller.kicad_sym
+/kicad/irrigation_controller_BUCK_3V3.kicad_sch
+/kicad/irrigation_controller_FLOW.kicad_sch
+/kicad/irrigation_controller_I2C_SENSORS.kicad_sch
+/kicad/irrigation_controller_LEDS.kicad_sch
+/kicad/irrigation_controller_MCU.kicad_sch
+/kicad/irrigation_controller_SOIL_1.kicad_sch
+/kicad/irrigation_controller_SOIL_2.kicad_sch
+/kicad/irrigation_controller_TEST_POINTS_AND_MOUNTING.kicad_sch
+/kicad/irrigation_controller_VALVE_1.kicad_sch
+/kicad/irrigation_controller_VALVE_2.kicad_sch
+/kicad/sym-lib-table

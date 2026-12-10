@@ -1,0 +1,25 @@
+{
+  "repo": "absmach/synth",
+  "commit": "9ead109c92b50051096d99e983457e94df032e69",
+  "dir": "qualification/class-a/irrigation-controller",
+  "files": {
+    "irrigation_controller.placement.layout.toml": "1f8494cd32a03913e55638a771f6c5b832ca17bbcccfabbf17942bdbcbe0ef5e",
+    "irrigation_controller.synth": "4d8435bc49872349601059e6e42eee556e6496e2f81cd69987f01230ad772692",
+    "kicad/irrigation_controller.kicad_dru": "f11190f4fc55a05435c0acda0b21b9538be878f45246508e9c707c6d39b515b8",
+    "kicad/irrigation_controller.kicad_pcb": "3365d77f7a945f6722895bf798e63900f9937572849dd47dde57200f8957c4e8",
+    "kicad/irrigation_controller.kicad_pro": "0e3a8bc5f0bb956eff665535b8c8005f767c4845e90b94af1f38e2d6f16d26d3",
+    "kicad/irrigation_controller.kicad_sch": "62017f61927b212a71c7e43c60e28b27360701648d4044c84e5fcce46f4a57c7",
+    "kicad/irrigation_controller.kicad_sym": "04b8cc0180c0113f7833165310b35051eae98f4c8ad258ec677a469820592092",
+    "kicad/irrigation_controller_BUCK_3V3.kicad_sch": "916743b6a0e7de18b360acd82808a2cba6efc003ba1c8e32df79c82e96b48122",
+    "kicad/irrigation_controller_FLOW.kicad_sch": "993602f4a4808c5bf25b8b7e7ca5386d08870fb28d969032641a96e75e12682a",
+    "kicad/irrigation_controller_I2C_SENSORS.kicad_sch": "b74d458d63f852ea8f24fa03f13f24e985208121b80da9858c7f93faee0f1500",
+    "kicad/irrigation_controller_LEDS.kicad_sch": "e2e594aa3cf9c177f08953f81006b11fdc048b2ff4b9a92c39c1439d8e799430",
+    "kicad/irrigation_controller_MCU.kicad_sch": "dd86c2377ba903777826433e48bf44557426b8cdd22065be74114e16c2f4ac9a",
+    "kicad/irrigation_controller_SOIL_1.kicad_sch": "03fdfadca3f942264633548d2e32a22c9c39e9fc570f8cb34eb313540a515a12",
+    "kicad/irrigation_controller_SOIL_2.kicad_sch": "bd6037fde1eca0b43ee186399c2d64177352d3fce0cc7da96e984b8cf1b71bdd",
+    "kicad/irrigation_controller_TEST_POINTS_AND_MOUNTING.kicad_sch": "6dc079f2c4e20103e693826a22f8c7d3d2ca993404052ce218e67ffff397b4f6",
+    "kicad/irrigation_controller_VALVE_1.kicad_sch": "40412a7d12b9b7221fed7742415e9a2512b94a8a0f0b473771f50c6f980564a6",
+    "kicad/irrigation_controller_VALVE_2.kicad_sch": "2a2164751e1b21ef216d707baa7e9aceb338459fa2638d01dbf775a81da7e473",
+    "kicad/sym-lib-table": "aa9b912bede2abc3ab061b02093b841de4775d93b3718f45baa438a06745f95a"
+  }
+}

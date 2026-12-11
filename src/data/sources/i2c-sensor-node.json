@@ -1,14 +1,21 @@
 {
   "repo": "absmach/synth",
-  "commit": "9ead109c92b50051096d99e983457e94df032e69",
+  "ref": "main",
   "dir": "qualification/class-a/i2c-sensor-node",
   "files": {
-    "i2c_sensor_node.placement.layout.toml": "2eee46ef895c017f1d19b617000fdc503bdc416c63cffef24d30cc2bfc419a88",
-    "i2c_sensor_node.step": {
-      "sha256": "ba4e65c1319ef1644c0909325fa99f13773f96724e8995c29ae0f977893c0bbd",
-      "from": "models/i2c_sensor_node.step"
-    },
-    "i2c_sensor_node.synth": "670a9d0af029a49844d4626a7a0ad2bbc9cd7c7f2ed6685e8bfc24bbbcfcbd58",
-    "reports/footprint_diff.txt": "68d5c6957b1aa6786d884e6d9195ced7c1235e37fafcf1c8e449385b6516d895"
+    "i2c_sensor_node.placement.layout.toml": "i2c_sensor_node.placement.layout.toml",
+    "i2c_sensor_node.step": "models/i2c_sensor_node.step",
+    "i2c_sensor_node.synth": "i2c_sensor_node.synth",
+    "kicad/i2c_sensor_node.kicad_dru": "kicad/i2c_sensor_node.kicad_dru",
+    "kicad/i2c_sensor_node.kicad_pcb": "kicad/i2c_sensor_node.kicad_pcb",
+    "kicad/i2c_sensor_node.kicad_pro": "kicad/i2c_sensor_node.kicad_pro",
+    "kicad/i2c_sensor_node.kicad_sch": "kicad/i2c_sensor_node.kicad_sch",
+    "kicad/i2c_sensor_node.kicad_sym": "kicad/i2c_sensor_node.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "prompt.md": "PROMPT.md"
+  },
+  "derived_from": {
+    "kicad/i2c_sensor_node.kicad_pcb": "5e5d1ea62d2388fef970a428d8f53616d85e6f3d7e79dd3eb4dd5b96345af2bd",
+    "kicad/i2c_sensor_node.kicad_sch": "4376392c7e29c8fedd068c8009371e41810a84a4867af10177c2e835d7472fc5"
   }
 }

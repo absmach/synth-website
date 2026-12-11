@@ -320,7 +320,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A 5 V field sensor node with an STM32G030F6P6, a BME680 and a 24LC256 on one I2C bus, a 3.3 V regulator and protected connectors, where every claim must be true and measured.",
-      note: "There is no single prompt: the board came from an agent session driving Synth's MCP server, plus scripts and hand review. The prompt below is a cleaned, self-contained version of the board's brief, with the local setup removed, so you can run it yourself. It is not the exact text that was run, and it describes the published board (merged as absmach/synth#268). A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "Claude Sonnet 5.5 (claude-sonnet-5-5), run in Claude Code",
     keyParts: ["STM32G030F6P6", "BME680"],
@@ -410,7 +410,7 @@ export const boards: Board[] = [
       { label: "Footprint comparison", path: "reports/footprint_diff.txt", note: "Footprints against the KiCad library copies, from the board's own folder" },
       { label: "Qualification matrix", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

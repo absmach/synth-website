@@ -792,11 +792,30 @@ html:has(dialog[open]) {
   list-style: none;
 }
 .sc-variations li {
+  margin: 0;
+}
+.sc-variation {
   padding: 8px 14px;
   border: 1px solid #d9e0eb;
   border-radius: 999px;
   background: #fff;
+  color: inherit;
+  font: inherit;
   font-size: 14px;
+  cursor: pointer;
+}
+.sc-variation:hover {
+  border-color: var(--blue);
+}
+.sc-variation[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.sc-variations-hint {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--muted);
 }
 .sc-try-note {
   margin: 14px 0 0;

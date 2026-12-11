@@ -1,12 +1,16 @@
-# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
-/fab/bom.csv
-/fab/cpl.csv
-/ice40_bga_node.placement.layout.toml
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
 /ice40_bga_node.synth
-/kicad/ice40_bga_node.kicad_dru
+/ice40_bga_node.placement.layout.toml
+/fab/cpl.csv
+/fab/bom.csv
+/models/ice40_bga_node.step
+/models/SiT8008_QFN_5032_4pins.stp
+/models/TestPoint_Pad_D1.5mm.step
+/models/TYPE-C-31-M-12.step
+/kicad/ice40_bga_node.kicad_sch
+/kicad/ice40_bga_node.kicad_pro
 /kicad/ice40_bga_node.kicad_pcb
 /kicad/ice40_bga_node.kicad_prl
-/kicad/ice40_bga_node.kicad_pro
-/kicad/ice40_bga_node.kicad_sch
-/models/SiT8008_QFN_5032_4pins.stp
+/kicad/ice40_bga_node.kicad_dru
 /prompt.md

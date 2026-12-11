@@ -1057,3 +1057,79 @@ html:has(dialog[open]) {
 .sc-body .sc-sch-caption {
   max-width: none;
 }
+
+/* What we asked, the source behind one box, and what the checks turned up. */
+.sc-ask,
+.sc-source,
+.sc-found {
+  margin-top: 8px;
+}
+.sc-ask-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+.sc-source p code,
+.sc-found code {
+  font: 13px var(--mono);
+}
+.sc-found ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+.sc-found li {
+  margin: 0 0 10px;
+  max-width: 68ch;
+}
+/* The three steps above the zip button. */
+.sc-use-steps {
+  margin: 0 0 22px;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+.sc-use-steps li {
+  margin: 0 0 8px;
+}
+.sc-use-steps code {
+  font: 13px var(--mono);
+}
+/* Category chip on the cards and the filter above them. */
+.sc-cat {
+  display: inline-block;
+  margin-bottom: 8px;
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(49, 66, 150);
+}
+.sc-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.sc-filter-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font: 500 14px/1.2 inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.sc-filter-btn[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.sc-card[hidden] {
+  display: none;
+}
+
+/* The prompt shows in full, and the source excerpt wraps instead of scrolling sideways. */
+.sc-ask .sc-brief {
+  max-height: none;
+}
+.sc-source .sc-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

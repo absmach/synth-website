@@ -8,7 +8,7 @@
     "build": "node scripts/build-showcase-zip.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:showcase": "node scripts/check-showcase.mjs"
+    "check:showcase": "node scripts/test-source-tail.mjs && node scripts/check-showcase.mjs"
   },
   "packageManager": "pnpm@11.5.2",
   "dependencies": {

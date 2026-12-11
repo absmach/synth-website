@@ -1,5 +1,6 @@
 // Checks the built site, not the source: run `pnpm build` first.
 // Usage: node scripts/check-showcase.mjs
+import { pageShowsSourceTail } from "./lib/source-tail.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -165,16 +166,9 @@ for (const b of boards) {
     if (text(b.reviewedBy) && !page.includes(`Reviewed by ${b.reviewedBy}`)) fail(`${where}: page does not name the reviewer`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the runnable prompt`);
-    // The whole source is on the page, not an excerpt: its last statement must be there.
+    // The whole source is on the page, not an excerpt: its last statements must be there, in source order.
     const source = read(join(dir, b.source.file)) ?? "";
-    // A source wires with `connect` statements, with `net` blocks, or neither; fall back to its last line that is not a comment or a brace.
-    const sourceLines = source.split("\n").map((l) => l.trim());
-    const lastStatement =
-      sourceLines.filter((l) => l.startsWith("connect ")).at(-1) ??
-      sourceLines.filter((l) => l.startsWith("net ")).at(-1) ??
-      sourceLines.filter((l) => l !== "" && l !== "}" && !l.startsWith("//")).at(-1);
-    const decoded = page.replace(/&gt;|&#62;/g, ">").replace(/&lt;|&#60;/g, "<").replace(/&quot;|&#34;/g, '"').replace(/&amp;|&#38;/g, "&");
-    if (!lastStatement || !decoded.includes(lastStatement)) fail(`${where}: page does not show the whole ${b.source.file} (last statement missing)`);
+    if (!pageShowsSourceTail(source, page)) fail(`${where}: page does not show the whole ${b.source.file} (its last statements are missing)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);
     for (const para of (licenseNotes ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
       if (!page.includes(para.slice(0, 40))) fail(`${where}: page does not show the license note: "${para.slice(0, 40)}..."`);

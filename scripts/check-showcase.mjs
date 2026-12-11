@@ -165,6 +165,7 @@ for (const b of boards) {
     if (!page.includes(b.assets?.glb ?? "\0")) fail(`${where}: page does not reference the GLB`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the prompt`);
+    if (!page.includes("Sammy Oina and Rodney Osodo")) fail(`${where}: page does not name the reviewers`);
     if (!/What we asked Synth/.test(page)) fail(`${where}: page has no "What we asked Synth" block`);
     if (!/The source behind one box of the schematic/.test(page)) fail(`${where}: page has no source excerpt (check the group name in src/data/showcase-extras.ts)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);

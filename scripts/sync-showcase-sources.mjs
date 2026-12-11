@@ -23,16 +23,21 @@ for (const spec of specs) {
     const url = `https://raw.githubusercontent.com/${repo}/${ref}/${dir}/${from}`;
     // GitHub's raw host drops a connection now and then: try each file up to four times.
     let res = { ok: false, status: "not tried" };
-    for (let attempt = 1; attempt <= 4 && !res.ok; attempt++) {
-      res = await fetch(url).catch((e) => ({ ok: false, status: String(e) }));
-      if (!res.ok && attempt < 4) await new Promise((r) => setTimeout(r, 1000 * attempt));
+    let buf;
+    for (let attempt = 1; attempt <= 4 && !buf; attempt++) {
+      try {
+        res = await fetch(url);
+        if (res.ok) buf = Buffer.from(await res.arrayBuffer());
+      } catch (e) {
+        res = { ok: false, status: String(e) };
+      }
+      if (!buf && attempt < 4) await new Promise((r) => setTimeout(r, 1000 * attempt));
     }
-    if (!res.ok) {
+    if (!buf) {
       console.error(`FAIL ${slug}: ${url} -> ${res.status}`);
       problems++;
       continue;
     }
-    const buf = Buffer.from(await res.arrayBuffer());
     if (!existsSync(target) || sha(readFileSync(target)) !== sha(buf)) {
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, buf);

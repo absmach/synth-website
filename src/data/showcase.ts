@@ -263,7 +263,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A two-layer 12 V power-entry board with a polyfuse, SMAJ13A TVS and reverse-polarity PFET, an MP2307 5 V buck, a TPS22918 load switch, an AMS1117 3.3 V rail and a sense header, exported as a release export.",
-      note: "There is no single prompt: the board came from an agent session driving the Synth MCP tools, with the board's seed files in the workspace. The prompt below is a cleaned, self-contained brief of the published board, not the text of that run. A different run will not give an identical board. The board is the merged absmach/synth#269.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "Not recorded in the package: an agent run driving the Synth MCP tools",
     keyParts: ["MP2307", "SMAJ13A"],
@@ -361,7 +361,7 @@ export const boards: Board[] = [
       { label: "STEP check", path: "reports/step_verify.txt", note: "The STEP reopened and compared with the PCB" },
       { label: "Qualification record", path: "QUALIFICATION.md", note: "Review state, what the package checked and what is not verified. Written for this page from the board's README and the pull request" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

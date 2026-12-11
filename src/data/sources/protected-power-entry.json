@@ -1,16 +1,21 @@
 {
   "repo": "absmach/synth",
-  "commit": "9ead109c92b50051096d99e983457e94df032e69",
+  "ref": "main",
   "dir": "qualification/class-a/protected-power-entry",
   "files": {
-    "protected_power_entry.placement.layout.toml": "16552a8e0d67f6e85d2e6ad603f824bb7d582a52fbc6d4b8321c167d84de6694",
-    "protected_power_entry.step": {
-      "sha256": "2ffca5666b064acd1db4352cb94f14c96f1721b64d66367a530d80789eeee9da",
-      "from": "fab/protected_power_entry.step"
-    },
-    "protected_power_entry.synth": "f94bf35adce8e20be0e6870c601b4340fb98083f16f3bae9192abee97fa8a1ec",
-    "reports/delivered_board_counts.json": "4883952f58642b2e9762941354a5062a7caef87d24fdb1f8710fcfd898c94a30",
-    "reports/footprint_diff.txt": "7bbd58f111750f6e117d57158a67d367196eb2e6b7a6ade318654763b07ed6ae",
-    "reports/step_verify.txt": "69ac3ad259c2a933bf0e7d6dca04dee3a51a1169cb29dcbc02136fad79c2bb27"
+    "kicad/protected_power_entry.kicad_dru": "kicad/protected_power_entry.kicad_dru",
+    "kicad/protected_power_entry.kicad_pcb": "kicad/protected_power_entry.kicad_pcb",
+    "kicad/protected_power_entry.kicad_pro": "kicad/protected_power_entry.kicad_pro",
+    "kicad/protected_power_entry.kicad_sch": "kicad/protected_power_entry.kicad_sch",
+    "kicad/protected_power_entry.kicad_sym": "kicad/protected_power_entry.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "prompt.md": "PROMPT.md",
+    "protected_power_entry.placement.layout.toml": "protected_power_entry.placement.layout.toml",
+    "protected_power_entry.step": "models/protected_power_entry.step",
+    "protected_power_entry.synth": "protected_power_entry.synth"
+  },
+  "derived_from": {
+    "kicad/protected_power_entry.kicad_pcb": "d3ffa2c550d450ad4d74a994710fb78560bb3a3b8deae8cf336a875833688a81",
+    "kicad/protected_power_entry.kicad_sch": "e9926cfcedaac0ef9c73cfc4bd3aa1fec7d6ea48d3c3ef250eaf2e9671f16e4a"
   }
 }

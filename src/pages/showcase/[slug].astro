@@ -1,6 +1,7 @@
 ---
 import { groupParts, groupFiles } from "../../lib/part-groups";
 import { extras as allExtras } from "../../data/showcase-extras";
+import { reviewers } from "../../data/showcase-review";
 import "../../../styles.css";
 import "../../styles/showcase.css";
 import { boards } from "../../data/showcase";
@@ -184,6 +185,7 @@ const written = storyText ? renderStory(storyText, base) : null;
               <caption class="sr-only">{board.title}: key facts</caption>
               <tbody>
                 {facts.glance.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+                <tr><th scope="row">Reviewed by</th><td>{reviewers}</td></tr>
               </tbody>
             </table>
             {facts.rails && (

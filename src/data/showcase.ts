@@ -1,3 +1,4 @@
+import { reviewers } from "./showcase-review.ts";
 export interface Board {
   slug: string;
   title: string;
@@ -29,7 +30,7 @@ export interface Board {
   files: { label: string; path: string; note: string }[];
 }
 
-const reviewedBy = "Steve Munene";
+const reviewedBy = reviewers;
 // Published artifacts are byte-identical to the merged Synth commit; the reports name the Synth build they came from.
 const USB_REVISION = "de3613e";
 const USB_MAIN_REVISION = "e6455e1";

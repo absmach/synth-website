@@ -1,13 +1,18 @@
-# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
-/fab/bom.csv
-/fab/cpl.csv
-/kicad/multirail_compute_node.kicad_dru
-/kicad/multirail_compute_node.kicad_pcb
-/kicad/multirail_compute_node.kicad_prl
-/kicad/multirail_compute_node.kicad_pro
-/kicad/multirail_compute_node.kicad_sch
-/kicad/multirail_compute_node.kicad_sym
-/kicad/sym-lib-table
-/multirail_compute_node.placement.layout.toml
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
 /multirail_compute_node.synth
+/multirail_compute_node.placement.layout.toml
+/fab/cpl.csv
+/fab/bom.csv
+/models/multirail_compute_node.step
+/models/Fuse_1812_4532Metric.step
+/models/TestPoint_Pad_D1.5mm.step
+/models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step
+/kicad/multirail_compute_node.kicad_pcb
+/kicad/multirail_compute_node.kicad_sym
+/kicad/multirail_compute_node.kicad_prl
+/kicad/multirail_compute_node.kicad_sch
+/kicad/multirail_compute_node.kicad_dru
+/kicad/sym-lib-table
+/kicad/multirail_compute_node.kicad_pro
 /prompt.md

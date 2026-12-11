@@ -3,6 +3,7 @@
   "ref": "main",
   "dir": "qualification/class-a/protected-power-entry",
   "files": {
+    "README.md": "README.md",
     "kicad/protected_power_entry.kicad_dru": "kicad/protected_power_entry.kicad_dru",
     "kicad/protected_power_entry.kicad_pcb": "kicad/protected_power_entry.kicad_pcb",
     "kicad/protected_power_entry.kicad_pro": "kicad/protected_power_entry.kicad_pro",

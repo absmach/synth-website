@@ -1,5 +1,6 @@
 ---
 import { groupParts, groupFiles } from "../../lib/part-groups";
+import { extras as allExtras } from "../../data/showcase-extras";
 import "../../../styles.css";
 import "../../styles/showcase.css";
 import { boards } from "../../data/showcase";
@@ -26,6 +27,24 @@ const texts = import.meta.glob<string>("../../../public/showcase/*/*.{synth,txt,
 const onDisk = (name: string) => texts[`../../../public/showcase/${board.slug}/${name}`] ?? "";
 
 const promptText = onDisk("prompt.md");
+const askText = promptText.replace(/^# .*\n+/, "").trim();
+const extra = allExtras[board.slug];
+// One group of the .synth file, cut out by brace depth, so the excerpt always matches the board as Synth has it.
+const excerptText = (() => {
+  if (!extra) return "";
+  const lines = onDisk(extra.excerpt.file).split("\n");
+  const start = lines.findIndex((l) => new RegExp(`^\\s*group "${extra.excerpt.group}"`).test(l));
+  if (start < 0) return "";
+  let depth = 0;
+  for (let i = start; i < lines.length; i++) {
+    depth += (lines[i].match(/\{/g) ?? []).length - (lines[i].match(/\}/g) ?? []).length;
+    if (depth === 0) return lines.slice(start, i + 1).join("\n");
+  }
+  return "";
+})();
+const writeup = board.files.find((f) => f.path === "README.md" || f.path === "QUALIFICATION.md");
+const kicadProject = board.files.find((f) => f.path.endsWith(".kicad_pro"));
+const bomFile = board.files.find((f) => f.path.endsWith("bom.csv"));
 const briefText = onDisk("brief.txt");
 const licenseParagraphs = onDisk("LICENSE-NOTES.md").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const zipFile = `${board.slug}-files.zip`;
@@ -124,22 +143,35 @@ const written = storyText ? renderStory(storyText, base) : null;
           ) : (
             <p class="sc-lede sc-lede-big">{board.whatItDoes}</p>
           )}
+          {askText && (
+            <div class="sc-ask">
+              <h3>What we asked Synth</h3>
+              <p class="sc-ask-note">{board.prompt.note}</p>
+              <div class="sc-codebar"><button type="button" class="sc-btn" data-copy data-copy-target="prompt-text">Copy prompt</button><a class="text-link" href={asset("prompt.md")} download>Download prompt.md</a></div>
+              <pre id="prompt-text" class="sc-code sc-brief" tabindex="0" aria-label="The prompt this board was made from">{askText}</pre>
+            </div>
+          )}
+          {excerptText && (
+            <div class="sc-source">
+              <h3>The source behind one box of the schematic</h3>
+              <p>This is the <strong>{extra.excerpt.group}</strong> group of <code>{extra.excerpt.file}</code>. Synth draws each group as one boxed section of the schematic.</p>
+              <pre class="sc-code" tabindex="0" aria-label={`The ${extra.excerpt.group} group of ${extra.excerpt.file}`}><code>{excerptText}</code></pre>
+              {synthSource && <p><a class="text-link" href={`https://github.com/${synthSource.repo}/blob/${synthSource.ref}/${synthSource.dir}/${extra.excerpt.file}`} target="_blank" rel="noopener">Read the whole file on GitHub <span aria-hidden="true">↗</span></a></p>}
+            </div>
+          )}
+          {extra && extra.found.length > 0 && (
+            <div class="sc-found">
+              <h3>What the checks and reviews turned up</h3>
+              <ul>{extra.found.map((f) => <li set:html={f.replace(/`([^`]+)`/g, "<code>$1</code>")} />)}</ul>
+            </div>
+          )}
           <details class="sc-details sc-made">
-            <summary>How it was made: the brief, the AI and the tools</summary>
-          <h3>The brief in one sentence</h3>
-          <p class="sc-quote">{board.prompt.summary}</p>
-          <p>{board.prompt.note}</p>
-          <details class="sc-details sc-details-inner">
-            <summary>Read the full prompt this board was made from</summary>
-            <div class="sc-codebar"><button type="button" class="sc-btn" data-copy data-copy-target="prompt-text">Copy full prompt</button><a class="text-link" href={asset("prompt.md")} download>Download prompt.md</a></div>
-            <pre id="prompt-text" class="sc-code sc-brief" tabindex="0" aria-label="Prompt text">{promptText}</pre>
-          </details>
-          {briefText && <p><a class="text-link" href={asset("brief.txt")} download>Original agent brief, word for word <span aria-hidden="true">↓</span></a></p>}
-          <h3>Model and tools</h3>
-          <dl class="sc-dl">
-            <div><dt>AI model</dt><dd>{board.model}</dd></div>
-            {board.tools.map((tool) => <div><dt>{tool.name}</dt><dd>{tool.use}</dd></div>)}
-          </dl>
+            <summary>How it was made: the AI and the tools</summary>
+            <dl class="sc-dl">
+              <div><dt>AI model</dt><dd>{board.model}</dd></div>
+              {board.tools.map((tool) => <div><dt>{tool.name}</dt><dd>{tool.use}</dd></div>)}
+            </dl>
+            {briefText && <p><a class="text-link" href={asset("brief.txt")} download>Original agent brief, word for word <span aria-hidden="true">↓</span></a></p>}
           </details>
         </div>
       </section>
@@ -242,6 +274,11 @@ const written = storyText ? renderStory(storyText, base) : null;
       <section id="files" class="sc-section wrap" aria-labelledby="files-title">
         <div class="sc-side"><h2 id="files-title">Files</h2><p>Everything on this page, to open in your own tools.</p></div>
         <div class="sc-body">
+          <ol class="sc-use-steps">
+            <li>Download the zip, or open the files one by one.</li>
+            <li>{kicadProject ? <>Open <code>{kicadProject.path}</code> in KiCad 10.</> : <>Open the KiCad project in KiCad 10.</>}</li>
+            <li>{writeup ? <>Read <code>{writeup.path}</code> and the open items before you build anything. Nothing here was fabricated or tested.</> : <>Read the open items before you build anything. Nothing here was fabricated or tested.</>}{bomFile && <> The bill of materials is <code>{bomFile.path}</code>.</>}</li>
+          </ol>
           <p class="sc-zip"><a class="button button-primary" href={asset(zipFile)} download>Download everything (.zip) <span aria-hidden="true">↓</span></a></p>
           {synthSource && <p class="sc-status">The design source, KiCad project and BOM come from the Synth repository, <a class="sc-link" href={`https://github.com/${synthSource.repo}/tree/${synthSource.ref}/${synthSource.dir}`} target="_blank" rel="noopener">{synthSource.repo}</a>.</p>}
           {groupFiles(board.files).map((g, i) => (
@@ -282,7 +319,7 @@ const written = storyText ? renderStory(storyText, base) : null;
           <div class="sc-cards">
             {others.map((o) => <a class="sc-card" href={`${base}showcase/${o.slug}/`}>
               <div class="sc-card-image"><img src={`${base}showcase/${o.slug}/${o.assets.render}`} alt={o.renderAlt} width="1600" height="1100" loading="lazy" /></div>
-              <div class="sc-card-copy"><h3>{o.title}</h3><p>{o.tagline}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
+              <div class="sc-card-copy">{allExtras[o.slug] && <span class="sc-cat">{allExtras[o.slug].category}</span>}<h3>{o.title}</h3><p>{o.tagline}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
             </a>)}
           </div>
         </section>

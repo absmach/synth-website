@@ -10,6 +10,7 @@ const fail = (msg) => failures.push(msg);
 
 const { stories } = await import(join(root, "src/data/showcase-stories.ts")).catch(() => ({ stories: {} }));
 const { facts } = await import(join(root, "src/data/showcase-facts.ts")).catch(() => ({ facts: {} }));
+const { extras } = await import(join(root, "src/data/showcase-extras.ts")).catch(() => ({ extras: {} }));
 const { boards } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
   fail(`src/data/showcase.ts could not be loaded: ${e.code ?? e.message}`);
   return { boards: [] };
@@ -45,6 +46,7 @@ for (const b of boards) {
       else if (createHash("sha256").update(readFileSync(f)).digest("hex") !== want) fail(`${where}: ${rel} changed in the Synth repository since this page's 3D model, SVGs and numbers were made from it. Regenerate them, check the page's claims, then update derived_from in src/data/sources/${b.slug}.json`);
     }
   }
+  if (!extras[b.slug]) fail(`${where}: no category, source excerpt and findings in src/data/showcase-extras.ts`);
   if (!list(facts[b.slug]?.glance)) fail(`${where}: no "at a glance" facts in src/data/showcase-facts.ts`);
   for (const bd of facts[b.slug]?.budgets ?? []) {
     for (const row of bd.rows) if (!(Number.isFinite(row.value) && Number.isFinite(row.limit) && row.limit > 0)) fail(`${where}: budget row "${row.label}" needs a number and a positive limit`);
@@ -162,7 +164,9 @@ for (const b of boards) {
     if (!/data-view="top"[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Top view is not selected by default`);
     if (!page.includes(b.assets?.glb ?? "\0")) fail(`${where}: page does not reference the GLB`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);
-    if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the runnable prompt`);
+    if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the prompt`);
+    if (!/What we asked Synth/.test(page)) fail(`${where}: page has no "What we asked Synth" block`);
+    if (!/The source behind one box of the schematic/.test(page)) fail(`${where}: page has no source excerpt (check the group name in src/data/showcase-extras.ts)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);
     for (const para of (licenseNotes ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
       if (!page.includes(para.slice(0, 40))) fail(`${where}: page does not show the license note: "${para.slice(0, 40)}..."`);

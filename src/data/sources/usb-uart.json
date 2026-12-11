@@ -1,20 +1,23 @@
 {
   "repo": "absmach/synth",
-  "commit": "7939e7b440a1646a924953eaac0a275f2ff64b43",
+  "ref": "main",
   "dir": "qualification/class-b/usb-uart",
   "files": {
-    "kicad/bom.csv": "a31eca59db4cebdace543fac91243b759232a423a18428d544bce109c23ec462",
-    "kicad/sym-lib-table": "560f4dbc1788e47a4fbc3ff04b8199a40dad9f81d8b6d031bfb9829df8438290",
-    "kicad/usb_uart.kicad_dru": "a6fe61619cdf0dbe90fc726dc32f7cc8e9889833d6b1d5aec574d3f1b7b802d9",
+    "README.md": "README.md",
+    "kicad/bom.csv": "fab/bom.csv",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "kicad/usb_uart.kicad_dru": "kicad/usb_uart.kicad_dru",
+    "kicad/usb_uart.kicad_pcb": "kicad/usb_uart.kicad_pcb",
+    "kicad/usb_uart.kicad_pro": "kicad/usb_uart.kicad_pro",
+    "kicad/usb_uart.kicad_sch": "kicad/usb_uart.kicad_sch",
+    "kicad/usb_uart.kicad_sym": "kicad/usb_uart.kicad_sym",
+    "prompt.md": "PROMPT.md",
+    "usb_uart.placement.layout.toml": "usb_uart.placement.layout.toml",
+    "usb_uart.step": "models/usb_uart.step",
+    "usb_uart.synth": "usb_uart.synth"
+  },
+  "derived_from": {
     "kicad/usb_uart.kicad_pcb": "881ae8349543e44cc1b4da7847152cb46610757ee40c5888e1ab259817d8652a",
-    "kicad/usb_uart.kicad_pro": "5bcef18c15ec2565dd9e8eceb02bc36c5c87670ed06fdc2aa6415eb3e3d869b1",
-    "kicad/usb_uart.kicad_sch": "d92e6c11c94f279f0ceafbc81c848d775be112f618914af4caef9cf0b8f96a0f",
-    "kicad/usb_uart.kicad_sym": "2ad6fc5de8f41d962a2eee4043e72c5b3db69d622b00f4c5cfe4618ee0c4dd8c",
-    "reports/release.json": "38f18f79c3c932b37a6dce65cdd63f9599ca2f8a8a81032ad5f3fca53ae5e4db",
-    "reports/usb_uart.drc.json": "466d3692d6022c2e65053555bc220c7cfa4a82b3b04653be906f7a9f2300abb2",
-    "reports/usb_uart.erc.json": "cd5845d0f09bac128afbc6c443be6915f97407d97288a28e150cf8fcab951dde",
-    "reports/usb_uart.routing.json": "8cf965978f0a456237077901144590c923c985c81daeb214e18a91c57c6f744e",
-    "usb_uart.placement.layout.toml": "8e18ab25c177f36d6fe2e38af55cf27bc293096fc212a90893d0cb15336a583d",
-    "usb_uart.synth": "e814e04cbe0e8262da7efc62f0edbd28b3656e76046f1ea1b31f05ef5aa0afde"
+    "kicad/usb_uart.kicad_sch": "947aad2adf7fbc3aeb7e89524113f58b11485141f79d4b13fff5597e0bf23ab7"
   }
 }

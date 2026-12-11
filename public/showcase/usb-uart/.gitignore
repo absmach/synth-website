@@ -1,14 +1,14 @@
-# Fetched from absmach/synth at the pinned commit by scripts/sync-showcase-sources.mjs
-/kicad/bom.csv
-/kicad/sym-lib-table
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
+/usb_uart.synth
+/usb_uart.placement.layout.toml
 /kicad/usb_uart.kicad_dru
 /kicad/usb_uart.kicad_pcb
 /kicad/usb_uart.kicad_pro
 /kicad/usb_uart.kicad_sch
 /kicad/usb_uart.kicad_sym
-/reports/release.json
-/reports/usb_uart.drc.json
-/reports/usb_uart.erc.json
-/reports/usb_uart.routing.json
-/usb_uart.placement.layout.toml
-/usb_uart.synth
+/kicad/sym-lib-table
+/kicad/bom.csv
+/prompt.md
+/usb_uart.step
+/README.md

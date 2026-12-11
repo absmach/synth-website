@@ -1,7 +1,7 @@
-// Fetch the board files that live in the Synth repository, at the pinned commit, instead of keeping copies here.
-// Each src/data/sources/<slug>.json lists the files, their folder in absmach/synth and their SHA-256.
-// A file that is already on disk and matches its hash is left alone. A file that does not match is downloaded again,
-// and the build fails if the download does not match either.
+// Fetch the board files that live in the Synth repository instead of keeping copies here.
+// Each src/data/sources/<slug>.json names the Synth folder and, for every file, where it sits in that folder.
+// The files come from the repository's default branch, so a page always links the board as Synth has it now.
+// After fetching, this script writes each board's SHA256SUMS, because the files are not committed here.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcesDir = join(root, "src/data/sources");
+const showcase = join(root, "public/showcase");
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 
 let fetched = 0;
@@ -16,14 +17,10 @@ let problems = 0;
 const specs = existsSync(sourcesDir) ? readdirSync(sourcesDir).filter((f) => f.endsWith(".json")).sort() : [];
 for (const spec of specs) {
   const slug = spec.replace(/\.json$/, "");
-  const { repo, commit, dir, files } = JSON.parse(readFileSync(join(sourcesDir, spec), "utf8"));
-  for (const [rel, entry] of Object.entries(files)) {
-    // A plain string is the SHA-256 of the file at the same path. An object names a different path in the Synth repository.
-    const want = typeof entry === "string" ? entry : entry.sha256;
-    const from = typeof entry === "string" ? rel : entry.from;
-    const target = join(root, "public/showcase", slug, rel);
-    if (existsSync(target) && sha(readFileSync(target)) === want) continue;
-    const url = `https://raw.githubusercontent.com/${repo}/${commit}/${dir}/${from}`;
+  const { repo, ref, dir, files } = JSON.parse(readFileSync(join(sourcesDir, spec), "utf8"));
+  for (const [rel, from] of Object.entries(files)) {
+    const target = join(showcase, slug, rel);
+    const url = `https://raw.githubusercontent.com/${repo}/${ref}/${dir}/${from}`;
     // GitHub's raw host drops a connection now and then: try each file up to four times.
     let res = { ok: false, status: "not tried" };
     for (let attempt = 1; attempt <= 4 && !res.ok; attempt++) {
@@ -36,15 +33,27 @@ for (const spec of specs) {
       continue;
     }
     const buf = Buffer.from(await res.arrayBuffer());
-    if (sha(buf) !== want) {
-      console.error(`FAIL ${slug}: ${rel} from ${repo}@${commit.slice(0, 9)} does not match its recorded SHA-256`);
-      problems++;
-      continue;
+    if (!existsSync(target) || sha(readFileSync(target)) !== sha(buf)) {
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, buf);
+      fetched++;
     }
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, buf);
-    fetched++;
   }
 }
 if (problems > 0) process.exit(1);
-console.log(`sync ok: ${specs.length} board(s) pinned to Synth, ${fetched} file(s) fetched`);
+
+// SHA256SUMS lists every published file of a board except the zip and itself, as the check expects.
+const walk = (d, pre = "") =>
+  readdirSync(d, { withFileTypes: true })
+    .filter((e) => e.name !== ".gitignore")
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .flatMap((e) => (e.isDirectory() ? walk(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
+for (const spec of specs) {
+  const slug = spec.replace(/\.json$/, "");
+  const dir = join(showcase, slug);
+  const lines = walk(dir)
+    .filter((f) => f !== "SHA256SUMS" && f !== `${slug}-files.zip` && !f.endsWith(".kicad_prl"))
+    .map((f) => `${sha(readFileSync(join(dir, f)))}  ${f}`);
+  writeFileSync(join(dir, "SHA256SUMS"), `${lines.join("\n")}\n`);
+}
+console.log(`sync ok: ${specs.length} board(s) from the Synth default branch, ${fetched} file(s) fetched or updated`);

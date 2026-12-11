@@ -3,6 +3,7 @@
   "ref": "main",
   "dir": "qualification/class-a/i2c-sensor-node",
   "files": {
+    "README.md": "README.md",
     "i2c_sensor_node.placement.layout.toml": "i2c_sensor_node.placement.layout.toml",
     "i2c_sensor_node.step": "models/i2c_sensor_node.step",
     "i2c_sensor_node.synth": "i2c_sensor_node.synth",

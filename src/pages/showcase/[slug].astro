@@ -304,9 +304,10 @@ const written = storyText ? renderStory(storyText, base) : null;
             <p class="sc-lede">Describe what you need and Synth compiles it into a routed board and a KiCad project. Start from this prompt and change what you like.</p>
             <h3>Starter prompt</h3>
             <div class="sc-codebar"><button type="button" class="sc-btn" data-copy data-copy-target="starter-text">Copy prompt</button></div>
-            <pre id="starter-text" class="sc-code sc-brief" tabindex="0" aria-label="A starting prompt for a similar board">{story.starter}</pre>
+            <pre id="starter-text" class="sc-code sc-brief" tabindex="0" aria-label="A starting prompt for a similar board" data-base={story.starter}>{story.starter}</pre>
             <h3>Then ask for a variation</h3>
-            <ul class="sc-variations">{story.variations.map((v) => <li>{v}</li>)}</ul>
+            <p class="sc-variations-hint">Pick one or more. The prompt above changes with them.</p>
+            <ul class="sc-variations">{story.variations.map((v) => <li><button type="button" class="sc-variation" aria-pressed="false" data-variation={v}>{v}</button></li>)}</ul>
             <p class="sc-cta"><a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a></p>
           </div>
         </section>
@@ -344,6 +345,7 @@ const written = storyText ? renderStory(storyText, base) : null;
       import "../../scripts/board-viewer";
       import "../../scripts/figure-tools";
       import "../../scripts/layer-tabs";
+      import "../../scripts/variation-chips";
     </script>
   </body>
 </html>

@@ -9,7 +9,7 @@ import { stories } from "../../data/showcase-stories";
 import { facts as allFacts } from "../../data/showcase-facts";
 import { renderStory } from "../../lib/story-markdown";
 
-const sourceSpecs = import.meta.glob("../../data/sources/*.json", { eager: true, import: "default" }) as Record<string, { repo: string; commit: string; dir: string; files: Record<string, string> }>;
+const sourceSpecs = import.meta.glob("../../data/sources/*.json", { eager: true, import: "default" }) as Record<string, { repo: string; ref: string; dir: string; files: Record<string, string> }>;
 
 export function getStaticPaths() {
   return boards.map((board) => ({ params: { slug: board.slug }, props: { board } }));
@@ -243,7 +243,7 @@ const written = storyText ? renderStory(storyText, base) : null;
         <div class="sc-side"><h2 id="files-title">Files</h2><p>Everything on this page, to open in your own tools.</p></div>
         <div class="sc-body">
           <p class="sc-zip"><a class="button button-primary" href={asset(zipFile)} download>Download everything (.zip) <span aria-hidden="true">↓</span></a></p>
-          {synthSource && <p class="sc-status">The design source, KiCad project and BOM come from <a class="sc-link" href={`https://github.com/${synthSource.repo}/tree/${synthSource.commit}/${synthSource.dir}`} target="_blank" rel="noopener">{synthSource.repo} at {synthSource.commit.slice(0, 7)}</a>.</p>}
+          {synthSource && <p class="sc-status">The design source, KiCad project and BOM come from the Synth repository, <a class="sc-link" href={`https://github.com/${synthSource.repo}/tree/${synthSource.ref}/${synthSource.dir}`} target="_blank" rel="noopener">{synthSource.repo}</a>.</p>}
           {groupFiles(board.files).map((g, i) => (
             <details class="sc-parts-more" open={i === 0}>
               <summary>{g.title} <span>({g.files.length} {g.files.length === 1 ? "file" : "files"})</span></summary>

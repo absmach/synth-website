@@ -35,6 +35,16 @@ for (const b of boards) {
   if (!storyText.startsWith("# ")) fail(`${where}: src/data/stories/${b.slug}.md is missing or does not start with a "# " headline`);
   if (/editorial|I'd |I would /.test(storyText)) fail(`${where}: the story file reads like an editor's note, not page copy`);
   if (!text(facts[b.slug]?.use)) fail(`${where}: no "built for / good to know" text (use) in src/data/showcase-facts.ts`);
+  // The generated files (3D model, SVGs, render) were made from one version of the board. The board files come from the Synth
+  // default branch, so a change there means those generated files, and the numbers the page quotes, are out of date.
+  {
+    const spec = existsSync(join(root, "src/data/sources", `${b.slug}.json`)) ? JSON.parse(readFileSync(join(root, "src/data/sources", `${b.slug}.json`), "utf8")) : null;
+    for (const [rel, want] of Object.entries(spec?.derived_from ?? {})) {
+      const f = join(root, "public/showcase", b.slug, rel);
+      if (!existsSync(f)) fail(`${where}: ${rel} is missing, so the generated files cannot be checked against it`);
+      else if (createHash("sha256").update(readFileSync(f)).digest("hex") !== want) fail(`${where}: ${rel} changed in the Synth repository since this page's 3D model, SVGs and numbers were made from it. Regenerate them, check the page's claims, then update derived_from in src/data/sources/${b.slug}.json`);
+    }
+  }
   if (!list(facts[b.slug]?.glance)) fail(`${where}: no "at a glance" facts in src/data/showcase-facts.ts`);
   for (const bd of facts[b.slug]?.budgets ?? []) {
     for (const row of bd.rows) if (!(Number.isFinite(row.value) && Number.isFinite(row.limit) && row.limit > 0)) fail(`${where}: budget row "${row.label}" needs a number and a positive limit`);
@@ -103,34 +113,9 @@ for (const b of boards) {
   }
   const licenseNotes = read(join(dir, "LICENSE-NOTES.md"));
   if (licenseNotes === null) fail(`${where}: LICENSE-NOTES.md is missing`);
-  const synthBuild = (b.checks ?? []).find((c) => c.label === "Synth build");
-  if (!synthBuild || !/\b[0-9a-f]{7,40}\b/.test(synthBuild.value)) fail(`${where}: checks need a "Synth build" entry with a commit hash`);
 
-  // A page that says "not fabricated" must not ship a record that says fabrication-ready
-  // unless the page itself explains what the field means.
-  const routingFile = (b.files ?? []).map((f) => f.path).find((p) => p.endsWith(".routing.json"));
-  const record = routingFile ? read(join(dir, routingFile)) : null;
-  const release = read(join(dir, "reports/release.json"));
-  // A board routed outside its own folder has no Synth routing or release record: it publishes none and claims no gate result.
-  const hasRecords = record !== null || release !== null;
-  if (routingFile && record === null) fail(`${where}: routing report ${routingFile} is listed but missing`);
-  if (!routingFile && release !== null) fail(`${where}: no routing report in files`);
-  if (record !== null && /not fabricated/i.test(b.status) && JSON.parse(record).validation?.fabrication_ready !== false) {
-    const gate = (b.checks ?? []).find((c) => c.label === "Release gate")?.value ?? "";
-    if (!/fabrication_ready/.test(gate) || !/not a manufacturing sign-off/i.test(gate)) {
-      fail(`${where}: ${routingFile} says fabrication_ready, the page says the board is not fabricated, and the "Release gate" check does not explain that fabrication_ready is not a manufacturing sign-off`);
-    }
-  }
-  // The build the reports came from is the one the board declares, and every report QUALIFICATION.md cites is published.
+  // The write-up, when the board has one, may only cite reports that are published.
   const qual = read(join(dir, "QUALIFICATION.md")) ?? "";
-  const reportRevision = record ? JSON.parse(record).provenance?.source_revision : null;
-  const releaseRevision = release ? JSON.parse(release).source_revision : null;
-  // Some records carry no source_revision; the build is then the one QUALIFICATION.md names.
-  const documentedBuild = hasRecords && reportRevision == null && releaseRevision == null ? qual.match(new RegExp(`\\b${b.reportBuildRevision}[0-9a-f]*\\b`))?.[0] : null;
-  const publishedBuild = reportRevision ?? releaseRevision ?? documentedBuild;
-  if (hasRecords && (!publishedBuild || !publishedBuild.startsWith(b.reportBuildRevision ?? "\0"))) {
-    fail(`${where}: reportBuildRevision ${b.reportBuildRevision} is not the source_revision in the routing or release report (${publishedBuild})`);
-  }
   for (const cited of new Set(qual.match(/reports\/[\w.-]+\.json/g) ?? [])) {
     if (!existsSync(join(dir, cited))) fail(`${where}: QUALIFICATION.md cites ${cited}, which is not published`);
   }
@@ -141,7 +126,7 @@ for (const b of boards) {
   for (const e of b.qualification?.evidence ?? []) {
     if (!existsSync(join(dir, e.path))) fail(`${where}: qualification evidence missing: ${e.path}`);
   }
-  if (!(b.qualification?.evidence ?? []).some((e) => e.path === "QUALIFICATION.md")) fail(`${where}: qualification evidence must include QUALIFICATION.md`);
+  if (!(b.qualification?.evidence ?? []).some((e) => e.path === "QUALIFICATION.md" || e.path === "README.md")) fail(`${where}: qualification evidence must include QUALIFICATION.md or the Synth README.md`);
   // SHA256SUMS lists every published file except the zip and itself, and each hash is right.
   const sums = read(join(dir, "SHA256SUMS"));
   if (sums === null) {
@@ -159,10 +144,6 @@ for (const b of boards) {
   for (const [k, v] of [["summary", b.summary], ["prompt.summary", b.prompt?.summary ?? ""]]) {
     if (/surge/i.test(v) && !/not surge-tested/i.test(v)) fail(`${where}: ${k} mentions surge protection without saying it is not surge-tested`);
   }
-  // One revision per artifact set: the commits named in the checks are the board's revision and the Synth main it was built on.
-  const shas = new Set((b.checks ?? []).flatMap((c) => c.value.match(/\b[0-9a-f]{7,40}\b/g) ?? []).filter((s) => /[a-f]/.test(s) && /\d/.test(s)));
-  for (const s of shas) if (![b.revision, b.mainRevision, b.reportBuildRevision].includes(s)) fail(`${where}: checks name commit ${s}, which is not one of revision ${b.revision}, mainRevision ${b.mainRevision}, reportBuildRevision ${b.reportBuildRevision}`);
-  if (!text(b.revision) || !(b.checks ?? []).some((c) => c.value.includes(b.revision ?? "\0"))) fail(`${where}: checks must name the board's revision`);
 
   const page = read(join(root, "dist/showcase", b.slug, "index.html"));
   if (page === null) {

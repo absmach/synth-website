@@ -52,7 +52,7 @@ export const facts: Record<string, Facts> = {
 - The input is 24 V nominal (+10%, 26.4 V maximum).
 - The input has a PTC fuse, a reverse-block Schottky diode and a TVS diode, but the board is not surge-tested and no thermal or loop-stability result exists.`,
     glance: [
-      ["Board", "71 × 34 mm, 4 layers, 13 nets, all routed"],
+      ["Board", "65 × 25 mm, 4 layers, 13 nets, all routed"],
       ["Input", "24 V nominal (26.4 V maximum)"],
       ["Output", "3.3 V at up to 1 A, with a power-good signal on the output connector"],
       ["Regulator", "Texas Instruments LMR38010 buck converter"],

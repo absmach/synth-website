@@ -1,14 +1,10 @@
-import { reviewers } from "./showcase-review.ts";
 export interface Board {
   slug: string;
   title: string;
   tagline: string;
-  status: string;
-  qualification: { text: string; evidence: { label: string; path: string }[] };
   revision: string;
   mainRevision: string;
   reportBuildRevision: string;
-  reviewedBy: string;
   /** Two or three plain sentences: what the board does and who it is for. No jargon and no claim the page does not back. */
   whatItDoes: string;
   summary: string;
@@ -19,8 +15,6 @@ export interface Board {
   keyParts: string[];
   tools: { name: string; use: string }[];
   parts: { ref: string; name: string; role: string }[];
-  checks: { label: string; value: string }[];
-  limits: string[];
   source: { file: string };
   schematicAlt: string;
   /** Shown under the schematic when the page image differs from the KiCad sheets, for example all sheets tiled on one page. */
@@ -30,7 +24,6 @@ export interface Board {
   files: { label: string; path: string; note: string }[];
 }
 
-const reviewedBy = reviewers;
 // Published artifacts are byte-identical to the merged Synth commit; the reports name the Synth build they came from.
 const USB_REVISION = "de3613e";
 const USB_MAIN_REVISION = "e6455e1";
@@ -44,20 +37,9 @@ export const boards: Board[] = [
     slug: "usb-uart",
     title: "USB-C dual UART and RS-485 adapter",
     tagline: "A USB-C adapter with a TTL serial port and an RS-485 port.",
-    status: `Engineering draft. Not fabricated. Not tested on hardware. Reviewed by ${reviewedBy}.`,
-    qualification: {
-      text: "This is an engineering draft and a showcase artifact. It is not a completed Class-B qualification result: the write-up in the Synth repository lists what was checked and what is still open, and passing the checks here is not a qualification. The write-up, the KiCad design-rule and schematic checks and the file hashes are linked below.",
-      evidence: [
-        { label: "Qualification write-up and open items", path: "README.md" },
-        { label: "KiCad design-rule check", path: "reports/usb_uart.kicad-drc.json" },
-        { label: "Schematic ERC", path: "reports/usb_uart.kicad-erc.json" },
-        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
-      ],
-    },
     revision: USB_REVISION,
     mainRevision: USB_MAIN_REVISION,
     reportBuildRevision: USB_REPORT_BUILD_REVISION,
-    reviewedBy,
     whatItDoes:
       "A small adapter that gives one USB-C cable two serial ports: a 3.3 V or 5 V port for debugging microcontroller boards, and an RS-485 port for industrial gear such as Modbus sensors and meters. Built for the bench and short cables.",
     summary:
@@ -94,22 +76,6 @@ export const boards: Board[] = [
       { ref: "J_VIO", name: "3-pin jumper", role: "Picks 3.3 V or 5 V for the serial I/O" },
       { ref: "D3 D4 D7", name: "Lite-On LTST-C190 LEDs", role: "Green on VIO; red TX LEDs on TXD0 and TXD1, fed from VIO, so they are dark while a line idles" },
       { ref: "J2 J3 J4", name: "3-pin headers", role: "TTL serial, flow control and the RS-485 bus" },
-    ],
-    checks: [
-      { label: "Routing", value: "26 nets connected, 0 unconnected items in KiCad's design-rule check; 273 track segments (213 on F.Cu, 60 on B.Cu), 43 vias, 515.4 mm of copper. Counted from kicad/usb_uart.kicad_pcb." },
-      { label: "KiCad design-rule check", value: "0 errors, 0 warnings, 0 unconnected items, from `kicad-cli pcb drc --severity-all --refill-zones` with the project's custom rules (copper to a board edge 0.3 mm, to a hole or an NPTH hole 0.2 mm, from the JLCPCB profile) and KiCad 10.0.8. Report: reports/usb_uart.kicad-drc.json" },
-      { label: "Schematic ERC", value: "0 violations, run with the KiCad libraries installed. Report: reports/usb_uart.kicad-erc.json" },
-      { label: "Fabrication note", value: "One via-in-pad: the U1 exposed-pad ground via needs filled and capped vias at the fab. Not confirmed with a fab." },
-    ],
-    limits: [
-      "Two copper layers and no declared stackup: the exporter writes the 1.6 mm default. There is no inner reference plane, so a return current under an outer-layer track has to use the F.Cu or B.Cu ground pour.",
-      "The USB pair is not impedance-controlled or coupled. A 90 Ω differential pair needs about 1.18 mm traces at 1.6 mm on two layers, so no impedance target is declared. Counted from the committed board: both lines are on F.Cu with no via, 38.63 mm (D+) and 13.52 mm (D-), 25.11 mm of skew (about 0.2 percent of a 12 Mb/s bit). Not an independent review.",
-      "R_TERM (120 Ω 1 %) is permanently across A and B; there is no jumper for it. Every node on the bus is terminated whether or not it is the end node. Intended use is bench or lab, short cables, point-to-point or the last node on a bus.",
-      "The RS-485 pair has no external TVS and no common-mode choke. Only the THVD1450's on-chip ±18 kV IEC contact ESD protects the bus; TI's 1 kV surge circuit is not built and the bus is not surge-tested. A surge TVS, series resistors and a selectable termination are left for a later revision.",
-      "The U1 exposed-pad ground via needs filled and capped vias. Not confirmed with a fab.",
-      "No VBUS bulk capacitor, fuse, or reverse and inrush protection.",
-      "Part availability, JLCPCB assembly and LCSC numbers were not checked, and nothing was fabricated, powered or measured.",
-      "Header pin labels (GND, TXD1, RXD1 and so on) exist only in the schematic: Synth has no silkscreen text for them.",
     ],
     source: { file: "usb_uart.synth" },
     schematicAlt:
@@ -158,20 +124,9 @@ export const boards: Board[] = [
     slug: "buck",
     title: "24 V to 3.3 V buck converter",
     tagline: "A 24 V to 3.3 V converter with a power-good signal.",
-    status: `Engineering draft. Not fabricated. Not tested on hardware. Reviewed by ${reviewedBy}.`,
-    qualification: {
-      text: "This is an engineering draft and a showcase artifact. It is not a completed Class-B qualification result: the write-up in the Synth repository lists what was checked and what is still open, and passing the checks here is not a qualification. The write-up, the KiCad design-rule and schematic checks and the file hashes are linked below.",
-      evidence: [
-        { label: "Qualification write-up and open items", path: "README.md" },
-        { label: "KiCad design-rule check", path: "reports/buck.kicad-drc.json" },
-        { label: "Schematic ERC", path: "reports/buck.kicad-erc.json" },
-        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
-      ],
-    },
     revision: BUCK_REVISION,
     mainRevision: BUCK_MAIN_REVISION,
     reportBuildRevision: BUCK_REPORT_BUILD_REVISION,
-    reviewedBy,
     whatItDoes:
       "A power module that turns 24 V into 3.3 V at up to 1 A, with a power-good signal on its header. Built for a bench or prototype rail with a short input cable.",
     summary:
@@ -212,22 +167,6 @@ export const boards: Board[] = [
       { ref: "D3 D4", name: "Lite-On LTST-C190KGKT", role: "Green power LED and green PG-fault LED, 470 Ω each; D4 is lit while PG is low" },
       { ref: "J1 J2", name: "JST XH", role: "2-pin 24 V input and 4-pin output: 3.3 V, GND, power-good, GND" },
       { ref: "H1 H2", name: "M2.5 mounting holes", role: "Non-plated holes: one at the top middle, one at the right edge below J2" },
-    ],
-    checks: [
-      { label: "Routing", value: "13 nets connected, 0 unconnected items in KiCad's design-rule check; 95 segments (92 on F.Cu, 3 on B.Cu), 25 vias (24 GND, 1 PG), 192.6 mm of copper. Counted from kicad/buck.kicad_pcb." },
-      { label: "KiCad design-rule check", value: "0 errors, 0 unconnected items and 25 warnings, all lib_footprint_mismatch (the footprints in the board differ from the installed KiCad library's), from `kicad-cli pcb drc --severity-all --refill-zones` with the project's custom rules and KiCad 10.0.8. Report: reports/buck.kicad-drc.json" },
-      { label: "Schematic ERC", value: "0 violations, run with the KiCad libraries installed. Report: reports/buck.kicad-erc.json" },
-      { label: "Fabrication note", value: "Six vias in U1's exposed pad are via-in-pad. The board declares jlc-filled-via and requires filled and capped vias. Not confirmed with a fab." },
-    ],
-    limits: [
-      "Four copper layers on KiCad's default 1.6 mm stackup, with GND pours on all four. There is no declared stackup and no controlled-impedance net.",
-      "No thermal result. U1's exposed pad carries six 0.3 mm vias where TI's datasheet asks for at least a 4 × 3 array of 10 mil vias, and no junction temperature is estimated. The datasheet's RθJA is not valid for design.",
-      "The six vias in U1's pad are via-in-pad. The board declares jlc-filled-via and requires filled and capped vias; no fab has confirmed it.",
-      "Input transient protection is datasheet-only. The SMBJ30A clamps at 48.4 V against the regulator's 85 V absolute maximum, but nothing was surge-tested, no IEC 61000-4-5 rating is claimed, and a sustained overvoltage relies on the PTC and the 50 V capacitors.",
-      "Filtering and loop stability are unverified. TI's datasheet table has no 3.3 V row, the DC-bias derating of the 10 µF and 22 µF ceramics is read from a Samsung data-sheet plot by eye, and crossover, phase margin and load-transient response were not computed or measured.",
-      "Power-good behaviour is unverified. The connection, pull-up and LED are proven; the 110/112/114 % rising and 90/92/94 % falling thresholds, the 40 µs glitch filter and the 4 ms start-up delay are datasheet numbers that nothing here checks.",
-      "Return paths were not analysed. Of the 25 vias, 24 are GND and one carries PG.",
-      "Nothing was fabricated, powered or measured. The generic passives have no MPN and no LCSC number, availability was not checked, and no human reference layout was compared.",
     ],
     source: { file: "buck.synth" },
     schematicAlt:

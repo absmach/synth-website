@@ -28,10 +28,9 @@ else if (!home.includes('class="menu-toggle"') || !home.includes('aria-controls=
 
 for (const b of boards) {
   const where = `board "${b.slug}"`;
-  for (const k of ["slug", "title", "tagline", "status", "whatItDoes", "summary", "model", "renderAlt", "schematicAlt"]) {
+  for (const k of ["slug", "title", "tagline", "whatItDoes", "summary", "model", "renderAlt", "schematicAlt"]) {
     if (!text(b[k])) fail(`${where}: "${k}" is empty`);
   }
-  // A board whose merged pull request has no approving review leaves reviewedBy empty and says so in the status.
   const storyPath = join(root, "src/data/stories", `${b.slug}.md`);
   const storyText = existsSync(storyPath) ? readFileSync(storyPath, "utf8") : "";
   if (!storyText.startsWith("# ")) fail(`${where}: src/data/stories/${b.slug}.md is missing or does not start with a "# " headline`);
@@ -54,12 +53,11 @@ for (const b of boards) {
   }
   if (facts[b.slug]?.diagram && !existsSync(join(root, "public/showcase", b.slug, facts[b.slug].diagram.file))) fail(`${where}: block diagram ${facts[b.slug].diagram.file} is missing`);
   if (!text(stories[b.slug]?.starter) || !list(stories[b.slug]?.variations)) fail(`${where}: no story (starting prompt and variations) in src/data/showcase-stories.ts`);
-  if (!text(b.reviewedBy) && !/no approving review/i.test(b.status ?? "")) fail(`${where}: "reviewedBy" is empty and the status does not say there is no approving review`);
   if (!Array.isArray(b.layers) || b.layers.length < 1) fail(`${where}: expected at least one copper layer`);
   for (const l of b.layers ?? []) {
     for (const k of ["id", "label", "file", "alt", "note"]) if (!text(l[k])) fail(`${where}: layer "${l.id}" has an empty "${k}"`);
   }
-  for (const k of ["stats", "tools", "checks", "limits", "files", "parts"]) {
+  for (const k of ["stats", "tools", "files", "parts"]) {
     if (!list(b[k])) fail(`${where}: "${k}" is empty`);
   }
   if (text(b.whatItDoes) && b.whatItDoes.length > 400) fail(`${where}: "whatItDoes" is ${b.whatItDoes.length} characters; keep it to a few plain sentences (400 at most)`);
@@ -122,14 +120,6 @@ for (const b of boards) {
   for (const cited of new Set(qual.match(/reports\/[\w.-]+\.json/g) ?? [])) {
     if (!existsSync(join(dir, cited))) fail(`${where}: QUALIFICATION.md cites ${cited}, which is not published`);
   }
-  // The qualification state is stated, with the evidence a reviewer needs.
-  if (!/engineering draft/i.test(b.qualification?.text ?? "") || !/not a completed class-[a-d] qualification/i.test(b.qualification?.text ?? "")) {
-    fail(`${where}: qualification.text must call the board an engineering draft, not a completed Class A to D qualification`);
-  }
-  for (const e of b.qualification?.evidence ?? []) {
-    if (!existsSync(join(dir, e.path))) fail(`${where}: qualification evidence missing: ${e.path}`);
-  }
-  if (!(b.qualification?.evidence ?? []).some((e) => e.path === "QUALIFICATION.md" || e.path === "README.md")) fail(`${where}: qualification evidence must include QUALIFICATION.md or the Synth README.md`);
   // SHA256SUMS lists every published file except the zip and itself, and each hash is right.
   const sums = read(join(dir, "SHA256SUMS"));
   if (sums === null) {

@@ -1,0 +1,14 @@
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
+/usb_uart.synth
+/usb_uart.placement.layout.toml
+/kicad/usb_uart.kicad_dru
+/kicad/usb_uart.kicad_pcb
+/kicad/usb_uart.kicad_pro
+/kicad/usb_uart.kicad_sch
+/kicad/usb_uart.kicad_sym
+/kicad/sym-lib-table
+/kicad/bom.csv
+/prompt.md
+/usb_uart.step
+/README.md

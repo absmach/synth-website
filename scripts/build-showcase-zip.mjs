@@ -12,6 +12,7 @@ const DOS_DATE = (30 << 9) | (1 << 5) | 1; // 2010-01-01
 
 const walk = (dir, prefix = "") =>
   readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.name !== ".gitignore")
     .sort((a, b) => a.name.localeCompare(b.name))
     .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name), `${prefix}${e.name}/`) : [`${prefix}${e.name}`]));
 

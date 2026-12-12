@@ -1168,3 +1168,9 @@ html:has(dialog[open]) {
 @media (max-width: 700px) {
   .sc-status-lists { grid-template-columns: 1fr; }
 }
+
+/* The four Synth classes, explained above the board cards. */
+.sc-classes { margin: 0 0 1.25rem; font-size: 0.95rem; }
+.sc-classes p { margin: 0 0 0.5rem; }
+.sc-classes ul { margin: 0; padding-left: 1.1rem; }
+.sc-classes li { margin: 0 0 0.25rem; }

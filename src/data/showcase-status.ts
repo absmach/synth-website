@@ -1,6 +1,8 @@
 // What each board's page says about where it stands, in plain words: a status, what was checked and what is still open.
 // Every line comes from the board's README in the Synth repository. Keep internal labels (case numbers, ticket numbers) out of this file.
 export interface BoardStatus {
+  /** Synth qualification class of the board. */
+  cls: "A" | "B" | "C" | "D";
   /** Short label for the home page card. */
   label: string;
   /** One or two sentences on the board's page: where the board stands and what review it has had. */
@@ -11,9 +13,10 @@ export interface BoardStatus {
 
 export const statuses: Record<string, BoardStatus> = {
   "usb-uart": {
-    label: "Class B engineering draft",
+    cls: "B",
+    label: "Synth Class B engineering draft",
     status:
-      "A routed design that passes the KiCad checks. It has not been built, powered or measured, and Class B qualification is not claimed as complete.",
+      "A routed design that passes the KiCad checks. It has not been built, powered or measured, and Synth Class B qualification is not claimed as complete.",
     checked: [
       "KiCad design-rule check: 0 errors, 0 warnings, all 26 nets connected.",
       "KiCad schematic check: 0 violations.",
@@ -25,9 +28,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   buck: {
-    label: "Class B engineering draft",
+    cls: "B",
+    label: "Synth Class B engineering draft",
     status:
-      "A routed design that passes the KiCad checks. It has not been built, powered or measured, and Class B qualification is not claimed as complete.",
+      "A routed design that passes the KiCad checks. It has not been built, powered or measured, and Synth Class B qualification is not claimed as complete.",
     checked: [
       "KiCad design-rule check: 0 errors and all 13 nets connected. The 25 warnings are library footprint differences.",
       "KiCad schematic check: 0 violations.",
@@ -39,9 +43,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   "irrigation-controller": {
-    label: "Class A engineering draft",
+    cls: "A",
+    label: "Synth Class A engineering draft",
     status:
-      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. It has not been built or measured, and Class A qualification is not claimed as complete. Its export is marked not for fabrication until a person reviews two library parts.",
+      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. It has not been built or measured, and Synth Class A qualification is not claimed as complete. Its export is marked not for fabrication until a person reviews two library parts.",
     checked: [
       "KiCad design-rule check: 0 errors, 0 unconnected items, 6 silkscreen warnings.",
       "KiCad schematic check: 0 violations.",
@@ -54,9 +59,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   "protected-power-entry": {
-    label: "Class A engineering draft",
+    cls: "A",
+    label: "Synth Class A engineering draft",
     status:
-      "A routed design that passes the KiCad checks. It has not been built or measured, and Class A qualification is not claimed as complete. The board's README records the PCB review sign-off; the merged pull request has no formal GitHub approval.",
+      "A routed design that passes the KiCad checks. It has not been built or measured, and Synth Class A qualification is not claimed as complete. The board's README records the PCB review sign-off; the merged pull request has no formal GitHub approval.",
     checked: [
       "KiCad design-rule check: 0 errors, all 34 nets connected. The 80 warnings are library footprint differences.",
       "KiCad schematic check: 0 errors, 2 warnings.",
@@ -68,9 +74,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   "i2c-sensor-node": {
-    label: "Class A design qualified",
+    cls: "A",
+    label: "Synth Class A design qualified",
     status:
-      "Passed Class A design qualification: routing, design-rule and schematic checks, fabrication and assembly checks, sourcing, PCB review and mechanical review. It has not been built or tested on hardware.",
+      "Passed Synth Class A design qualification: routing, design-rule and schematic checks, fabrication and assembly checks, sourcing, PCB review and mechanical review. It has not been built or tested on hardware.",
     checked: [
       "KiCad design-rule check: 0 errors, 0 unconnected items, 57 warnings that the README accepts one by one.",
       "KiCad schematic check: 0 errors, 1 warning (an intentional address strap).",
@@ -83,9 +90,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   "multirail-compute-node": {
-    label: "Class C engineering draft",
+    cls: "C",
+    label: "Synth Class C engineering draft",
     status:
-      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Class C qualification is not complete: the JLCPCB design check was not run, and the README records no independent PCB expert sign-off.",
+      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Synth Class C qualification is not complete: the JLCPCB design check was not run, and the README records no independent PCB expert sign-off.",
     checked: [
       "KiCad design-rule check: 0 errors, 7 warnings, 0 unconnected items.",
       "KiCad schematic check: 0 errors, 2 warnings.",
@@ -98,9 +106,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   "ice40-bga-node": {
-    label: "Class C engineering draft",
+    cls: "C",
+    label: "Synth Class C engineering draft",
     status:
-      "A routed design that passes the KiCad checks. The author reviewed it and Rodney Osodo approved the merged change. Class C qualification was not achieved: the README records no independent expert sign-off on the interface claims.",
+      "A routed design that passes the KiCad checks. The author reviewed it and Rodney Osodo approved the merged change. Synth Class C qualification was not achieved: the README records no independent expert sign-off on the interface claims.",
     checked: [
       "KiCad design-rule check: 0 errors, 2 silkscreen warnings, with the project's rules file beside the board.",
       "KiCad schematic check: 0 errors, 13 library warnings.",
@@ -113,9 +122,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   "ice40-sdram-node": {
-    label: "Class C engineering draft",
+    cls: "C",
+    label: "Synth Class C engineering draft",
     status:
-      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Class C qualification was not achieved: no controller has run on the board, and the README records no independent expert sign-off on the memory interface.",
+      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Synth Class C qualification was not achieved: no controller has run on the board, and the README records no independent expert sign-off on the memory interface.",
     checked: [
       "KiCad design-rule check: 0 errors, 1 warning, 0 unconnected items.",
       "KiCad schematic check: 0 errors, 18 library warnings.",
@@ -128,9 +138,10 @@ export const statuses: Record<string, BoardStatus> = {
     ],
   },
   "ice40-hdmi-node": {
-    label: "Class C engineering draft",
+    cls: "C",
+    label: "Synth Class C engineering draft",
     status:
-      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Class C qualification was not achieved: only the skew budget is met, and no HDMI compliance is claimed.",
+      "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Synth Class C qualification was not achieved: only the skew budget is met, and no HDMI compliance is claimed.",
     checked: [
       "KiCad design-rule check: 0 errors, 0 unconnected items, 5 silkscreen warnings.",
       "KiCad schematic check: 0 errors, 26 library warnings.",

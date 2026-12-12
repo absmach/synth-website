@@ -3,6 +3,7 @@ import { groupParts, groupFiles } from "../../lib/part-groups";
 import { extras as allExtras } from "../../data/showcase-extras";
 import { reviewers } from "../../data/showcase-review";
 import { statuses } from "../../data/showcase-status";
+import { classes } from "../../data/showcase-classes";
 import "../../../styles.css";
 import "../../styles/showcase.css";
 import { boards } from "../../data/showcase";
@@ -187,6 +188,7 @@ const written = storyText ? renderStory(storyText, base) : null;
               <caption class="sr-only">{board.title}: key facts</caption>
               <tbody>
                 {facts.glance.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+                <tr><th scope="row">Synth class</th><td>{status ? `Class ${status.cls}. ${classes[status.cls]} These are Synth's own classes, not IPC classes.` : ""}</td></tr>
                 <tr><th scope="row">Status</th><td>{status?.status}</td></tr>
                 <tr><th scope="row">Reviewed by</th><td>{reviewers}</td></tr>
               </tbody>

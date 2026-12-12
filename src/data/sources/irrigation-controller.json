@@ -29,6 +29,7 @@
   },
   "derived_from": {
     "kicad/irrigation_controller.kicad_pcb": "3365d77f7a945f6722895bf798e63900f9937572849dd47dde57200f8957c4e8",
-    "kicad/irrigation_controller.kicad_sch": "62017f61927b212a71c7e43c60e28b27360701648d4044c84e5fcce46f4a57c7"
+    "kicad/irrigation_controller.kicad_sch": "62017f61927b212a71c7e43c60e28b27360701648d4044c84e5fcce46f4a57c7",
+    "kicad/bom.csv": "807a346532ea5c0a03eb3f9ce341dabe043870bc08545f1f7312b46266f14062"
   }
 }

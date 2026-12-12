@@ -1,0 +1,358 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T16:17:20",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR4875 [VIN_RAW]",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 29.21
+                            },
+                            "uuid": "390f8ddd-e56a-5090-b544-a61f05c53cb3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7344 [VIN_RAW]",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 29.21
+                            },
+                            "uuid": "644f4af6-f90e-5e37-a294-b903c8d01e48"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR9798 [VIN_RAW]",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 29.21
+                            },
+                            "uuid": "b8d99892-7158-5000-8a7f-d1d326ee0836"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR6607 [VIN_RAW]",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 29.21
+                            },
+                            "uuid": "f879a228-10ce-5b41-81b8-5aff6106aa7f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR6824 [VIN_RAW]",
+                            "pos": {
+                                "x": 111.76,
+                                "y": 54.61
+                            },
+                            "uuid": "de8ed721-252f-52c0-b946-104a188ad518"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol D6 [tpd1e10b06]",
+                            "pos": {
+                                "x": 196.85,
+                                "y": 54.61
+                            },
+                            "uuid": "4a8e59e5-cf97-5509-80fb-862ccaea73b5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol D7 [tpd1e10b06]",
+                            "pos": {
+                                "x": 245.11,
+                                "y": 54.61
+                            },
+                            "uuid": "dd9fbe47-441d-5a5f-947b-0d81d61c1bd7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR3681 [+5V_REG]",
+                            "pos": {
+                                "x": 27.94,
+                                "y": 38.1
+                            },
+                            "uuid": "0c786f4e-308d-5f68-a289-d9c3c3ea6f01"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7019 [+5V_REG]",
+                            "pos": {
+                                "x": 48.26,
+                                "y": 29.21
+                            },
+                            "uuid": "c4a46ccf-4953-5855-82f7-cebb6c75c693"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR1412 [+5V_REG]",
+                            "pos": {
+                                "x": 48.26,
+                                "y": 38.1
+                            },
+                            "uuid": "e0ad43ce-e046-55d3-acac-f7a9dc92feac"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol 'AP7361C-33E' doesn't match copy in library 'Regulator_Linear'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [AP7361C-33E]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 29.21
+                            },
+                            "uuid": "27617339-bd10-5a3f-b282-6f1fcc2c4389"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR8234 [+5V_REG]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 22.86
+                            },
+                            "uuid": "cca1854f-9595-5407-a33e-23ebb6a7e082"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7433 [VCCPLL]",
+                            "pos": {
+                                "x": 54.61,
+                                "y": 505.46
+                            },
+                            "uuid": "cbe8d6d1-24d5-5abd-b763-0c1a35aa2bc9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7644 [VCCPLL]",
+                            "pos": {
+                                "x": 57.15,
+                                "y": 505.46
+                            },
+                            "uuid": "bdd051d4-614f-548f-9277-a87b0d080edc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR4021 [VCCPLL]",
+                            "pos": {
+                                "x": 499.11,
+                                "y": 224.79
+                            },
+                            "uuid": "fd15bd83-4dfb-586f-82c4-0729a1b48ccd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR2637 [VCCPLL]",
+                            "pos": {
+                                "x": 621.03,
+                                "y": 212.09
+                            },
+                            "uuid": "33cb159d-bca7-5d4d-9cb2-23ced3562b05"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR8473 [VCCPLL]",
+                            "pos": {
+                                "x": 661.67,
+                                "y": 212.09
+                            },
+                            "uuid": "213ece8b-6c08-5f86-8eca-223bb4ff2d29"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR2782 [VCCPLL]",
+                            "pos": {
+                                "x": 702.31,
+                                "y": 212.09
+                            },
+                            "uuid": "bff464ac-fe54-5e62-900c-002275e0eea6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        },
+        {
+            "path": "/FPGA CLOCK/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/9bc257de-bf05-58fd-bc23-7fb70f9c32fb",
+            "violations": []
+        },
+        {
+            "path": "/3V3 RAIL/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/5ae927d9-d3dc-58a7-94c8-adf0537a586e",
+            "violations": []
+        },
+        {
+            "path": "/1V2 CORE RAIL/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/e03dc864-48b6-5f5b-b5ee-f12f3773ef6f",
+            "violations": []
+        },
+        {
+            "path": "/FPGA/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/9a6d78ef-a4dd-54f4-9062-bd2dc6088542",
+            "violations": []
+        },
+        {
+            "path": "/SDRAM/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/f7597fb0-f16c-5741-9f19-52d7b9883624",
+            "violations": []
+        },
+        {
+            "path": "/SERIES TERMINATION/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/484667aa-54c4-51ab-aecb-e0a749e46785",
+            "violations": []
+        },
+        {
+            "path": "/CONFIGURATION/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/6b23e96e-fc87-5dbc-a270-653fe0ed28d2",
+            "violations": []
+        },
+        {
+            "path": "/STATUS LEDS/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/e96ea4dc-f9c1-587c-831e-ddc11f46167f",
+            "violations": []
+        },
+        {
+            "path": "/TEST POINTS/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/866ce529-7ff0-5cfd-a76f-4a30598a0213",
+            "violations": []
+        },
+        {
+            "path": "/MECHANICAL/",
+            "uuid_path": "/64b52a5a-e602-53d0-9993-23deccd4fed0/19779903-d12d-5ef0-b146-9b4dd4123505",
+            "violations": []
+        }
+    ],
+    "source": "ice40_sdram_node.kicad_sch"
+}

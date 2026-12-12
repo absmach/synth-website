@@ -1,0 +1,27 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-c/multirail-compute-node",
+  "files": {
+    "fab/bom.csv": "fab/bom.csv",
+    "fab/cpl.csv": "fab/cpl.csv",
+    "kicad/multirail_compute_node.kicad_dru": "kicad/multirail_compute_node.kicad_dru",
+    "kicad/multirail_compute_node.kicad_pcb": "kicad/multirail_compute_node.kicad_pcb",
+    "kicad/multirail_compute_node.kicad_pro": "kicad/multirail_compute_node.kicad_pro",
+    "kicad/multirail_compute_node.kicad_sch": "kicad/multirail_compute_node.kicad_sch",
+    "kicad/multirail_compute_node.kicad_sym": "kicad/multirail_compute_node.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/Fuse_1812_4532Metric.step": "models/Fuse_1812_4532Metric.step",
+    "models/TestPoint_Pad_D1.5mm.step": "models/TestPoint_Pad_D1.5mm.step",
+    "models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step": "models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step",
+    "models/multirail_compute_node.step": "models/multirail_compute_node.step",
+    "multirail_compute_node.placement.layout.toml": "multirail_compute_node.placement.layout.toml",
+    "multirail_compute_node.synth": "multirail_compute_node.synth",
+    "prompt.md": "PROMPT.md"
+  },
+  "derived_from": {
+    "kicad/multirail_compute_node.kicad_pcb": "3aed6731433ce7a98dd57905ac4f937d189c084b40898af470fcdafa71088016",
+    "kicad/multirail_compute_node.kicad_sch": "c993ac97054c319a5700d0e81417d731d2a1d11b3dc0ed3a82c5e4b5cc973a93",
+    "fab/bom.csv": "c87765f8fdcb30f9bc0f19290379e038da86ad4ee7d3d112f6c6165121f3a5fd"
+  }
+}

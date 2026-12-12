@@ -234,20 +234,9 @@ export const boards: Board[] = [
     slug: "protected-power-entry",
     title: "Protected 12 V power hub",
     tagline: "A 12 V input with 5 V, switched 5 V and 3.3 V outputs.",
-    status: "Engineering draft. Not fabricated. Not tested on hardware. No approving review: the merged pull request has none, and its last review comments asked for changes.",
-    qualification: {
-      text: "This is an engineering draft and a showcase artifact. It is not a completed Class-A qualification result, and the merged pull request has no approving review: its reviewer asked for changes and the author's own sign-off is not an independent review. The write-up in the Synth repository lists what was checked and what is not verified; it, the KiCad checks and the file hashes are linked below.",
-      evidence: [
-        { label: "Qualification write-up and what is not verified", path: "README.md" },
-        { label: "KiCad design-rule check", path: "reports/protected_power_entry.kicad-drc.json" },
-        { label: "Schematic ERC", path: "reports/protected_power_entry.kicad-erc.json" },
-        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
-      ],
-    },
     revision: PPE_REVISION,
     mainRevision: PPE_MAIN_REVISION,
     reportBuildRevision: PPE_REPORT_BUILD_REVISION,
-    reviewedBy: "",
     whatItDoes:
       "A power-entry board that takes 12 V and protects what is behind it with a fuse, a surge clamp and reverse-polarity protection. It supplies 5 V, a switchable 5 V output and 3.3 V on three connectors, with LEDs for the rails.",
     summary:
@@ -288,26 +277,6 @@ export const boards: Board[] = [
       { ref: "D2 to D7", name: "Six LEDs with resistors", role: "White raw input, blue 12 V, green 5 V, green switched 5 V, amber 3.3 V, red when F1 has tripped" },
       { ref: "TP1 to TP10", name: "1.5 mm test pads", role: "Probe points on the main nodes" },
       { ref: "H1 to H4", name: "M2.5 mounting holes", role: "One in each corner" },
-    ],
-    checks: [
-      { label: "Routing", value: "34 nets connected, 0 unconnected items in KiCad's design-rule check; 288 track segments (268 on F.Cu, 20 on B.Cu), 44 vias, 873.4 mm of track. Counted from kicad/protected_power_entry.kicad_pcb." },
-      { label: "KiCad design-rule check", value: "0 errors, 0 unconnected items and 80 warnings, all lib_footprint_mismatch (the footprints in the board differ from the installed KiCad library's). KiCad 10.0.6 with the library tables configured. Report: reports/protected_power_entry.kicad-drc.json" },
-      { label: "Schematic ERC", value: "0 errors, 2 warnings: the Q1 symbol is not in KiCad's Transistor_FET library, so the exporter draws its own; and a BUCK_EN label sits on a wire of its own net. Report: reports/protected_power_entry.kicad-erc.json" },
-      { label: "Input protection", value: "On paper only: the SMAJ13A has a 13.0 V standoff against the 12.6 V maximum input and clamps at 21.5 V at 18.6 A, under the MP2307's 23 V recommended input, its 26 V absolute maximum and Q1's 30 V drain-source rating. Nothing was surge-tested." },
-      { label: "Review state", value: "The merged pull request has no approving review. The reviewer asked for changes, the author replied with new commits, and no later review is recorded. The README carries the author's own sign-off, which is not an independent review." },
-    ],
-    limits: [
-      "Two copper layers, 1.6 mm board thickness, with a GND pour on each layer. No stackup or impedance analysis was done.",
-      "No thermal result. The AMS1117 envelope (0.35 A, 0.60 W, 71 °C ambient at the 125 °C junction limit) is arithmetic from the datasheet's 90 °C/W, and no buck or inductor temperature was estimated.",
-      "Input protection is datasheet-only. The qualified input is 12.6 V maximum and a surge of at most 18.6 A (10/1000 µs); a source that can exceed either is outside it. No surge test was run and no IEC 61000-4-5 rating is claimed.",
-      "The buck's loop stability, ripple and load transient were not computed or measured; the compensation values are the board's own, not checked against a model.",
-      "The return-path advisory on +12V_PROT is accepted by the author in the README with a 5.4 nH, 1.6 mV estimate; that is arithmetic, not a measurement.",
-      "The design is a layout the router found: it is not deterministic. Three exports gave different routed files (identical once random ids are masked) and the same Gerber content.",
-      "No independent review. The merged pull request has no approving review, and the only PCB sign-off in the package is the author's own.",
-      "The TPS22918 was exported from a board-local registry copy that uses the TPS22917DBV symbol and types the CT pin as passive. The current Synth registry entry differs: it names no KiCad symbol (the exporter draws one) and types CT as output. The board was not re-exported with it.",
-      "The package's JLCPCB DFM run (0 Danger items) and assembly quote ($139.01, no order placed) are from 2026-11-04 and were not re-run. Three radial electrolytics and the 8-pin header are fitted by hand, and JLCPCB matched 66 of 70 BOM lines.",
-      "The DRC and ERC reports were produced with KiCad 10.0.6 by the package and were not re-run for this page.",
-      "Nothing was fabricated, powered or measured, and the generic passives have no manufacturer part number.",
     ],
     source: { file: "protected_power_entry.synth" },
     schematicAlt:

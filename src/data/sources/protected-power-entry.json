@@ -17,6 +17,7 @@
   },
   "derived_from": {
     "kicad/protected_power_entry.kicad_pcb": "d3ffa2c550d450ad4d74a994710fb78560bb3a3b8deae8cf336a875833688a81",
-    "kicad/protected_power_entry.kicad_sch": "e9926cfcedaac0ef9c73cfc4bd3aa1fec7d6ea48d3c3ef250eaf2e9671f16e4a"
+    "kicad/protected_power_entry.kicad_sch": "e9926cfcedaac0ef9c73cfc4bd3aa1fec7d6ea48d3c3ef250eaf2e9671f16e4a",
+    "README.md": "5154d67cbea4b22eef1b02261661a8d3b0eed5a8748be820b131779cafabce59"
   }
 }

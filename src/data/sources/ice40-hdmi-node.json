@@ -9,7 +9,6 @@
     "ice40_hdmi_node.synth": "ice40_hdmi_node.synth",
     "kicad/bom.csv": "fab/bom.csv",
     "kicad/ice40_hdmi_node.kicad_pcb": "kicad/ice40_hdmi_node.kicad_pcb",
-    "kicad/ice40_hdmi_node.kicad_prl": "kicad/ice40_hdmi_node.kicad_prl",
     "kicad/ice40_hdmi_node.kicad_pro": "kicad/ice40_hdmi_node.kicad_pro",
     "kicad/ice40_hdmi_node.kicad_sch": "kicad/ice40_hdmi_node.kicad_sch",
     "kicad/ice40_hdmi_node_CONFIG_FLASH.kicad_sch": "kicad/ice40_hdmi_node_CONFIG_FLASH.kicad_sch",
@@ -25,6 +24,8 @@
   },
   "derived_from": {
     "kicad/ice40_hdmi_node.kicad_pcb": "6735c373cd37c612e9ab631dcfdac7d5a1f0429c6b0e172ee59fd9b61039ea7e",
-    "kicad/ice40_hdmi_node.kicad_sch": "de9a66340aa9fa2b87bc89d2d3f42a68f0619c238bc7784dc5a9ca4c4bc9d3b2"
+    "kicad/ice40_hdmi_node.kicad_sch": "de9a66340aa9fa2b87bc89d2d3f42a68f0619c238bc7784dc5a9ca4c4bc9d3b2",
+    "fab/bom.csv": "d86bdaf7337ee38d60165cd172f4565348ea3f305bfb207fe23d6c6211fddf0a",
+    "kicad/bom.csv": "d86bdaf7337ee38d60165cd172f4565348ea3f305bfb207fe23d6c6211fddf0a"
   }
 }

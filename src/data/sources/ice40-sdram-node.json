@@ -7,7 +7,6 @@
     "ice40_sdram_node.placement.layout.toml": "ice40_sdram_node.placement.layout.toml",
     "ice40_sdram_node.synth": "ice40_sdram_node.synth",
     "kicad/ice40_sdram_node.kicad_pcb": "kicad/ice40_sdram_node.kicad_pcb",
-    "kicad/ice40_sdram_node.kicad_prl": "kicad/ice40_sdram_node.kicad_prl",
     "kicad/ice40_sdram_node.kicad_pro": "kicad/ice40_sdram_node.kicad_pro",
     "kicad/ice40_sdram_node.kicad_sch": "kicad/ice40_sdram_node.kicad_sch",
     "kicad/ice40_sdram_node_1V2_CORE_RAIL.kicad_sch": "kicad/ice40_sdram_node_1V2_CORE_RAIL.kicad_sch",
@@ -45,6 +44,7 @@
   },
   "derived_from": {
     "kicad/ice40_sdram_node.kicad_pcb": "a5ea0fcb1915d8a623507c352eb5e38993bb81593be965cf2bab724b7f5debcf",
-    "kicad/ice40_sdram_node.kicad_sch": "c5928c42449ceff4058abd38411e4c7d9ada920855bbb203e512ce638d139abd"
+    "kicad/ice40_sdram_node.kicad_sch": "c5928c42449ceff4058abd38411e4c7d9ada920855bbb203e512ce638d139abd",
+    "bom.csv": "5e18aebfd3f766287ec4f7d6861007d7d7f8d44f0d2152e37288cd3626448989"
   }
 }

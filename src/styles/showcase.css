@@ -1152,3 +1152,19 @@ html:has(dialog[open]) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Where the board stands: checked and open items under the At a glance table. */
+.sc-status-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 1.25rem 0 0;
+}
+.sc-status-lists h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.sc-status-lists ul { margin: 0; padding-left: 1.1rem; }
+.sc-status-lists li { margin: 0 0 0.35rem; }
+.sc-status-lists .sc-status-more { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; opacity: 0.8; }
+.sc-card-status { margin: 0.4rem 0 0; font-size: 0.85rem; font-weight: 600; }
+@media (max-width: 700px) {
+  .sc-status-lists { grid-template-columns: 1fr; }
+}

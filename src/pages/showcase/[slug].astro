@@ -2,6 +2,7 @@
 import { groupParts, groupFiles } from "../../lib/part-groups";
 import { extras as allExtras } from "../../data/showcase-extras";
 import { reviewers } from "../../data/showcase-review";
+import { statuses } from "../../data/showcase-status";
 import "../../../styles.css";
 import "../../styles/showcase.css";
 import { boards } from "../../data/showcase";
@@ -65,6 +66,7 @@ const others = [1, 2]
   .filter((o, i, all) => o.slug !== board.slug && all.findIndex((x) => x.slug === o.slug) === i);
 const story = stories[board.slug];
 const facts = allFacts[board.slug];
+const status = statuses[board.slug];
 const synthSource = sourceSpecs[`../../data/sources/${board.slug}.json`];
 const useHtml = facts?.use ? renderStory(facts.use, base).html : null;
 // Where the files come from: kept with the files, not in a checks section.
@@ -185,9 +187,17 @@ const written = storyText ? renderStory(storyText, base) : null;
               <caption class="sr-only">{board.title}: key facts</caption>
               <tbody>
                 {facts.glance.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+                <tr><th scope="row">Status</th><td>{status?.status}</td></tr>
                 <tr><th scope="row">Reviewed by</th><td>{reviewers}</td></tr>
               </tbody>
             </table>
+            {status && (
+              <div class="sc-status-lists">
+                <div><h3>Checked</h3><ul>{status.checked.map((t) => <li>{t}</li>)}</ul></div>
+                <div><h3>Still open</h3><ul>{status.open.map((t) => <li>{t}</li>)}</ul></div>
+                <p class="sc-status-more">The board's README in the download lists every check and every open item.</p>
+              </div>
+            )}
             {facts.rails && (
               <>
                 <h3>Power rails</h3>

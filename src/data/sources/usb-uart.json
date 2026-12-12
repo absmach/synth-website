@@ -18,6 +18,8 @@
   },
   "derived_from": {
     "kicad/usb_uart.kicad_pcb": "881ae8349543e44cc1b4da7847152cb46610757ee40c5888e1ab259817d8652a",
-    "kicad/usb_uart.kicad_sch": "947aad2adf7fbc3aeb7e89524113f58b11485141f79d4b13fff5597e0bf23ab7"
+    "kicad/usb_uart.kicad_sch": "947aad2adf7fbc3aeb7e89524113f58b11485141f79d4b13fff5597e0bf23ab7",
+    "README.md": "ef9fff8461104be787e10399a6d3ef4d451bc1f309425c290c209dfb3aeb59be",
+    "kicad/bom.csv": "a31eca59db4cebdace543fac91243b759232a423a18428d544bce109c23ec462"
   }
 }

@@ -3,6 +3,7 @@ import "../../styles.css";
 import "../styles/showcase.css";
 import { boards } from "../data/showcase";
 import { extras, categories } from "../data/showcase-extras";
+import { statuses } from "../data/showcase-status";
 import SiteHeader from "../components/SiteHeader.astro";
 
 const base = import.meta.env.BASE_URL;
@@ -98,7 +99,7 @@ const faqs = [
         <div class="sc-cards" data-cards>
           {boards.map(board => <a class="sc-card" data-category={extras[board.slug]?.category ?? ""} href={`${base}showcase/${board.slug}/`}>
             <div class="sc-card-image"><img src={`${base}showcase/${board.slug}/${board.assets.render}`} alt={board.renderAlt} width="1600" height="1100" loading="lazy" /></div>
-            <div class="sc-card-copy">{extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}<h3>{board.title}</h3><p>{board.tagline}</p><p class="sc-card-facts">{board.stats.filter(s => s.label === "Overall size" || s.label === "Layers").map(s => `${s.label} ${s.value}`).join(" · ")}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
+            <div class="sc-card-copy">{extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}<h3>{board.title}</h3><p>{board.tagline}</p>{statuses[board.slug] && <p class="sc-card-status">{statuses[board.slug].label}</p>}<p class="sc-card-facts">{board.stats.filter(s => s.label === "Overall size" || s.label === "Layers").map(s => `${s.label} ${s.value}`).join(" · ")}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
           </a>)}
         </div>
       </section>

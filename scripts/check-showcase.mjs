@@ -11,6 +11,7 @@ const fail = (msg) => failures.push(msg);
 const { stories } = await import(join(root, "src/data/showcase-stories.ts")).catch(() => ({ stories: {} }));
 const { facts } = await import(join(root, "src/data/showcase-facts.ts")).catch(() => ({ facts: {} }));
 const { extras } = await import(join(root, "src/data/showcase-extras.ts")).catch(() => ({ extras: {} }));
+const { statuses } = await import(join(root, "src/data/showcase-status.ts")).catch(() => ({ statuses: {} }));
 const { boards } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
   fail(`src/data/showcase.ts could not be loaded: ${e.code ?? e.message}`);
   return { boards: [] };
@@ -165,6 +166,16 @@ for (const b of boards) {
     if (!page.includes(b.assets?.glb ?? "\0")) fail(`${where}: page does not reference the GLB`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the prompt`);
+    {
+      const st = statuses[b.slug];
+      if (!st) fail(`${where}: no status in src/data/showcase-status.ts`);
+      else {
+        if (!page.includes(st.status.slice(0, 40))) fail(`${where}: page does not show the board status`);
+        for (const t of [...st.checked, ...st.open]) if (!page.includes(t.slice(0, 30))) fail(`${where}: page does not show "${t.slice(0, 30)}..."`);
+        if (st.open.length < 1 || st.checked.length < 1) fail(`${where}: status needs checked and open items`);
+        for (const t of [st.label, st.status, ...st.checked, ...st.open]) if (/\bcase[- ]?\d|#\d{2,}/i.test(t)) fail(`${where}: status text carries an internal label: "${t.slice(0, 40)}"`);
+      }
+    }
     if (!page.includes("Sammy Oina and Rodney Osodo")) fail(`${where}: page does not name the reviewers`);
     if (!/What we asked Synth/.test(page)) fail(`${where}: page has no "What we asked Synth" block`);
     if (!/The source behind one box of the schematic/.test(page)) fail(`${where}: page has no source excerpt (check the group name in src/data/showcase-extras.ts)`);

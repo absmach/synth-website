@@ -1,0 +1,20 @@
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
+/ice40_hdmi_node.synth
+/ice40_hdmi_node.placement.layout.toml
+/fab/cpl.csv
+/fab/bom.csv
+/models/SiT8008_QFN_5032_4pins.stp
+/models/Fuse_1812_4532Metric.step
+/models/ice40_hdmi_node.step
+/models/TestPoint_Pad_D1.5mm.step
+/kicad/ice40_hdmi_node.kicad_pcb
+/kicad/ice40_hdmi_node.kicad_pro
+/kicad/ice40_hdmi_node_FPGA.kicad_sch
+/kicad/ice40_hdmi_node_HDMI.kicad_sch
+/kicad/ice40_hdmi_node_STATUS.kicad_sch
+/kicad/ice40_hdmi_node.kicad_sch
+/kicad/ice40_hdmi_node_CONFIG_FLASH.kicad_sch
+/kicad/ice40_hdmi_node_RAILS.kicad_sch
+/kicad/bom.csv
+/prompt.md

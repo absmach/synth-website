@@ -1,0 +1,16 @@
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
+/buck.synth
+/buck.placement.layout.toml
+/buck_neg_fb_sw.synth
+/kicad/buck.kicad_dru
+/kicad/buck.kicad_pcb
+/kicad/buck.kicad_pro
+/kicad/buck.kicad_sch
+/kicad/buck.kicad_sym
+/kicad/sym-lib-table
+/kicad/bom.csv
+/prompt.md
+/buck.step
+/models/Fuse_1812_4532Metric.step
+/README.md

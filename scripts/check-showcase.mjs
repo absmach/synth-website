@@ -168,10 +168,11 @@ for (const b of boards) {
     if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the prompt`);
     {
       const st = statuses[b.slug];
+      const shown = page.replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&amp;|&#38;/g, "&");
       if (!st) fail(`${where}: no status in src/data/showcase-status.ts`);
       else {
-        if (!page.includes(st.status.slice(0, 40))) fail(`${where}: page does not show the board status`);
-        for (const t of [...st.checked, ...st.open]) if (!page.includes(t.slice(0, 30))) fail(`${where}: page does not show "${t.slice(0, 30)}..."`);
+        if (!shown.includes(st.status.slice(0, 40))) fail(`${where}: page does not show the board status`);
+        for (const t of [...st.checked, ...st.open]) if (!shown.includes(t.slice(0, 30))) fail(`${where}: page does not show "${t.slice(0, 30)}..."`);
         if (st.open.length < 1 || st.checked.length < 1) fail(`${where}: status needs checked and open items`);
         for (const t of [st.label, st.status, ...st.checked, ...st.open]) if (/\bcase[- ]?\d|#\d{2,}/i.test(t)) fail(`${where}: status text carries an internal label: "${t.slice(0, 40)}"`);
       }

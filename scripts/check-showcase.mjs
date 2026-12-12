@@ -173,6 +173,7 @@ for (const b of boards) {
       else {
         if (!shown.includes(st.status.slice(0, 40))) fail(`${where}: page does not show the board status`);
         for (const t of [...st.checked, ...st.open]) if (!shown.includes(t.slice(0, 30))) fail(`${where}: page does not show "${t.slice(0, 30)}..."`);
+        if (!page.includes(`Class ${st.cls}.`)) fail(`${where}: page does not show the board's Synth class`);
         if (st.open.length < 1 || st.checked.length < 1) fail(`${where}: status needs checked and open items`);
         for (const t of [st.label, st.status, ...st.checked, ...st.open]) if (/\bcase[- ]?\d|#\d{2,}/i.test(t)) fail(`${where}: status text carries an internal label: "${t.slice(0, 40)}"`);
       }

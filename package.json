@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "node scripts/build-showcase-zip.mjs && astro build",
+    "dev": "node scripts/sync-showcase-sources.mjs && astro dev",
+    "build": "node scripts/sync-showcase-sources.mjs && node scripts/build-showcase-zip.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:showcase": "node scripts/check-showcase.mjs"
+    "check:showcase": "node scripts/sync-showcase-sources.mjs && node scripts/check-showcase.mjs",
+    "sync:showcase": "node scripts/sync-showcase-sources.mjs"
   },
   "packageManager": "pnpm@11.5.2",
   "dependencies": {

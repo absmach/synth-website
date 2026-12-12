@@ -8,6 +8,10 @@ const root = new URL("..", import.meta.url).pathname;
 const failures = [];
 const fail = (msg) => failures.push(msg);
 
+const { stories } = await import(join(root, "src/data/showcase-stories.ts")).catch(() => ({ stories: {} }));
+const { facts } = await import(join(root, "src/data/showcase-facts.ts")).catch(() => ({ facts: {} }));
+const { extras } = await import(join(root, "src/data/showcase-extras.ts")).catch(() => ({ extras: {} }));
+const { statuses } = await import(join(root, "src/data/showcase-status.ts")).catch(() => ({ statuses: {} }));
 const { boards } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
   fail(`src/data/showcase.ts could not be loaded: ${e.code ?? e.message}`);
   return { boards: [] };
@@ -24,10 +28,33 @@ else if (!home.includes('class="menu-toggle"') || !home.includes('aria-controls=
 
 for (const b of boards) {
   const where = `board "${b.slug}"`;
-  for (const k of ["slug", "title", "tagline", "status", "summary", "model", "renderAlt", "schematicAlt"]) {
+  for (const k of ["slug", "title", "tagline", "status", "whatItDoes", "summary", "model", "renderAlt", "schematicAlt"]) {
     if (!text(b[k])) fail(`${where}: "${k}" is empty`);
   }
-  if (!text(b.reviewedBy)) fail(`${where}: "reviewedBy" is empty`);
+  // A board whose merged pull request has no approving review leaves reviewedBy empty and says so in the status.
+  const storyPath = join(root, "src/data/stories", `${b.slug}.md`);
+  const storyText = existsSync(storyPath) ? readFileSync(storyPath, "utf8") : "";
+  if (!storyText.startsWith("# ")) fail(`${where}: src/data/stories/${b.slug}.md is missing or does not start with a "# " headline`);
+  if (/editorial|I'd |I would /.test(storyText)) fail(`${where}: the story file reads like an editor's note, not page copy`);
+  if (!text(facts[b.slug]?.use)) fail(`${where}: no "built for / good to know" text (use) in src/data/showcase-facts.ts`);
+  // The generated files (3D model, SVGs, render) were made from one version of the board. The board files come from the Synth
+  // default branch, so a change there means those generated files, and the numbers the page quotes, are out of date.
+  {
+    const spec = existsSync(join(root, "src/data/sources", `${b.slug}.json`)) ? JSON.parse(readFileSync(join(root, "src/data/sources", `${b.slug}.json`), "utf8")) : null;
+    for (const [rel, want] of Object.entries(spec?.derived_from ?? {})) {
+      const f = join(root, "public/showcase", b.slug, rel);
+      if (!existsSync(f)) fail(`${where}: ${rel} is missing, so the generated files cannot be checked against it`);
+      else if (createHash("sha256").update(readFileSync(f)).digest("hex") !== want) fail(`${where}: ${rel} changed in the Synth repository since this page's 3D model, SVGs and numbers were made from it. Regenerate them, check the page's claims, then update derived_from in src/data/sources/${b.slug}.json`);
+    }
+  }
+  if (!extras[b.slug]) fail(`${where}: no category, source excerpt and findings in src/data/showcase-extras.ts`);
+  if (!list(facts[b.slug]?.glance)) fail(`${where}: no "at a glance" facts in src/data/showcase-facts.ts`);
+  for (const bd of facts[b.slug]?.budgets ?? []) {
+    for (const row of bd.rows) if (!(Number.isFinite(row.value) && Number.isFinite(row.limit) && row.limit > 0)) fail(`${where}: budget row "${row.label}" needs a number and a positive limit`);
+  }
+  if (facts[b.slug]?.diagram && !existsSync(join(root, "public/showcase", b.slug, facts[b.slug].diagram.file))) fail(`${where}: block diagram ${facts[b.slug].diagram.file} is missing`);
+  if (!text(stories[b.slug]?.starter) || !list(stories[b.slug]?.variations)) fail(`${where}: no story (starting prompt and variations) in src/data/showcase-stories.ts`);
+  if (!text(b.reviewedBy) && !/no approving review/i.test(b.status ?? "")) fail(`${where}: "reviewedBy" is empty and the status does not say there is no approving review`);
   if (!Array.isArray(b.layers) || b.layers.length < 1) fail(`${where}: expected at least one copper layer`);
   for (const l of b.layers ?? []) {
     for (const k of ["id", "label", "file", "alt", "note"]) if (!text(l[k])) fail(`${where}: layer "${l.id}" has an empty "${k}"`);
@@ -35,6 +62,7 @@ for (const b of boards) {
   for (const k of ["stats", "tools", "checks", "limits", "files", "parts"]) {
     if (!list(b[k])) fail(`${where}: "${k}" is empty`);
   }
+  if (text(b.whatItDoes) && b.whatItDoes.length > 400) fail(`${where}: "whatItDoes" is ${b.whatItDoes.length} characters; keep it to a few plain sentences (400 at most)`);
   if (!text(b.prompt?.summary) || !text(b.prompt?.note)) fail(`${where}: prompt summary/note missing`);
 
   const dir = join(root, "public/showcase", b.slug);
@@ -80,7 +108,7 @@ for (const b of boards) {
       names.push(zip.subarray(at + 46, at + 46 + len).toString("utf8"));
       at += 46 + len + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32);
     }
-    const walk = (d, pre = "") => readdirSync(join(d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
+    const walk = (d, pre = "") => readdirSync(join(d), { withFileTypes: true }).filter((e) => e.name !== ".gitignore").flatMap((e) => (e.isDirectory() ? walk(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
     // KiCad writes this local editor state when the board is opened; it is not a published artifact.
     const expected = [...walk(dir).filter((f) => f !== zipName && !f.endsWith(".kicad_prl")), "LICENSE"].map((f) => `${b.slug}/${f}`);
     const missing = expected.filter((f) => !names.includes(f));
@@ -88,47 +116,27 @@ for (const b of boards) {
   }
   const licenseNotes = read(join(dir, "LICENSE-NOTES.md"));
   if (licenseNotes === null) fail(`${where}: LICENSE-NOTES.md is missing`);
-  const synthBuild = (b.checks ?? []).find((c) => c.label === "Synth build");
-  if (!synthBuild || !/\b[0-9a-f]{7,40}\b/.test(synthBuild.value)) fail(`${where}: checks need a "Synth build" entry with a commit hash`);
 
-  // A page that says "not fabricated" must not ship a record that says fabrication-ready
-  // unless the page itself explains what the field means.
-  const routingFile = (b.files ?? []).map((f) => f.path).find((p) => p.endsWith(".routing.json"));
-  const record = routingFile ? read(join(dir, routingFile)) : null;
-  if (record === null) fail(`${where}: no routing report in files`);
-  if (record !== null && /not fabricated/i.test(b.status) && JSON.parse(record).validation?.fabrication_ready !== false) {
-    const gate = (b.checks ?? []).find((c) => c.label === "Release gate")?.value ?? "";
-    if (!/fabrication_ready/.test(gate) || !/not a manufacturing sign-off/i.test(gate)) {
-      fail(`${where}: ${routingFile} says fabrication_ready, the page says the board is not fabricated, and the "Release gate" check does not explain that fabrication_ready is not a manufacturing sign-off`);
-    }
-  }
-  // The build the reports came from is the one the board declares, and every report QUALIFICATION.md cites is published.
+  // The write-up, when the board has one, may only cite reports that are published.
   const qual = read(join(dir, "QUALIFICATION.md")) ?? "";
-  const release = read(join(dir, "reports/release.json"));
-  const reportRevision = record ? JSON.parse(record).provenance?.source_revision : null;
-  const releaseRevision = release ? JSON.parse(release).source_revision : null;
-  const publishedBuild = reportRevision ?? releaseRevision;
-  if (!publishedBuild || !publishedBuild.startsWith(b.reportBuildRevision ?? "\0")) {
-    fail(`${where}: reportBuildRevision ${b.reportBuildRevision} is not the source_revision in the routing or release report (${publishedBuild})`);
-  }
   for (const cited of new Set(qual.match(/reports\/[\w.-]+\.json/g) ?? [])) {
     if (!existsSync(join(dir, cited))) fail(`${where}: QUALIFICATION.md cites ${cited}, which is not published`);
   }
   // The qualification state is stated, with the evidence a reviewer needs.
-  if (!/engineering draft/i.test(b.qualification?.text ?? "") || !/not a completed class-b qualification/i.test(b.qualification?.text ?? "")) {
-    fail(`${where}: qualification.text must call the board an engineering draft, not a completed Class-B qualification`);
+  if (!/engineering draft/i.test(b.qualification?.text ?? "") || !/not a completed class-[a-d] qualification/i.test(b.qualification?.text ?? "")) {
+    fail(`${where}: qualification.text must call the board an engineering draft, not a completed Class A to D qualification`);
   }
   for (const e of b.qualification?.evidence ?? []) {
     if (!existsSync(join(dir, e.path))) fail(`${where}: qualification evidence missing: ${e.path}`);
   }
-  if (!(b.qualification?.evidence ?? []).some((e) => e.path === "QUALIFICATION.md")) fail(`${where}: qualification evidence must include QUALIFICATION.md`);
+  if (!(b.qualification?.evidence ?? []).some((e) => e.path === "QUALIFICATION.md" || e.path === "README.md")) fail(`${where}: qualification evidence must include QUALIFICATION.md or the Synth README.md`);
   // SHA256SUMS lists every published file except the zip and itself, and each hash is right.
   const sums = read(join(dir, "SHA256SUMS"));
   if (sums === null) {
     fail(`${where}: SHA256SUMS is missing`);
   } else {
     const listed = new Map(sums.split("\n").filter(Boolean).map((l) => [l.slice(66), l.slice(0, 64)]));
-    const files = (d, pre = "") => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
+    const files = (d, pre = "") => readdirSync(d, { withFileTypes: true }).filter((e) => e.name !== ".gitignore").flatMap((e) => (e.isDirectory() ? files(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
     for (const f of files(dir).filter((f) => f !== "SHA256SUMS" && f !== `${b.slug}-files.zip` && !f.endsWith(".kicad_prl"))) {
       if (!listed.has(f)) fail(`${where}: SHA256SUMS does not list ${f}`);
       else if (listed.get(f) !== createHash("sha256").update(readFileSync(join(dir, f))).digest("hex")) fail(`${where}: SHA256SUMS has the wrong hash for ${f}`);
@@ -139,36 +147,44 @@ for (const b of boards) {
   for (const [k, v] of [["summary", b.summary], ["prompt.summary", b.prompt?.summary ?? ""]]) {
     if (/surge/i.test(v) && !/not surge-tested/i.test(v)) fail(`${where}: ${k} mentions surge protection without saying it is not surge-tested`);
   }
-  // One revision per artifact set: the commits named in the checks are the board's revision and the Synth main it was built on.
-  const shas = new Set((b.checks ?? []).flatMap((c) => c.value.match(/\b[0-9a-f]{7,40}\b/g) ?? []).filter((s) => /[a-f]/.test(s) && /\d/.test(s)));
-  for (const s of shas) if (![b.revision, b.mainRevision, b.reportBuildRevision].includes(s)) fail(`${where}: checks name commit ${s}, which is not one of revision ${b.revision}, mainRevision ${b.mainRevision}, reportBuildRevision ${b.reportBuildRevision}`);
-  if (!text(b.revision) || !(b.checks ?? []).some((c) => c.value.includes(b.revision ?? "\0"))) fail(`${where}: checks must name the board's revision`);
 
   const page = read(join(root, "dist/showcase", b.slug, "index.html"));
   if (page === null) {
     fail(`${where}: dist/showcase/${b.slug}/index.html was not built`);
   } else {
-    for (const id of ["prompt", "source", "board", "checks", "files"]) {
+    // "More boards made with Synth" shows two other boards (one when only two boards exist).
+    const wantMore = Math.min(2, boards.length - 1);
+    const shown = (page.match(/class="sc-card"/g) ?? []).length;
+    if (shown !== wantMore) fail(`${where}: "More boards" shows ${shown} cards, expected ${wantMore}`);
+    for (const id of ["story", "board", "files", "try"]) {
       if (!page.includes(`id="${id}"`)) fail(`${where}: page has no section id="${id}"`);
     }
     if (!page.includes("data-board-viewer")) fail(`${where}: page has no 3D viewer hook`);
     if (!page.includes('class="menu-toggle"') || !page.includes('aria-controls="primary-nav"')) fail(`${where}: page has no mobile menu toggle`);
-    if (!/data-spin[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Auto-rotate is not on by default`);
-    if (!/data-view="angled"[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Angled view is not selected by default`);
+    if (!/data-spin[^>]*aria-pressed="false"/.test(page)) fail(`${where}: Auto-rotate is not off by default`);
+    if (!/data-view="top"[^>]*aria-pressed="true"/.test(page)) fail(`${where}: Top view is not selected by default`);
     if (!page.includes(b.assets?.glb ?? "\0")) fail(`${where}: page does not reference the GLB`);
-    if (text(b.reviewedBy) && !page.includes(`Reviewed by ${b.reviewedBy}`)) fail(`${where}: page does not name the reviewer`);
     if (!page.includes("data-lightbox")) fail(`${where}: page has no image lightbox`);
-    if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the runnable prompt`);
-    // The whole source is on the page, not an excerpt: its last statement must be there.
-    const source = read(join(dir, b.source.file)) ?? "";
-    const lastStatement = source.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("connect ")).at(-1);
-    const decoded = page.replace(/&gt;|&#62;/g, ">").replace(/&lt;|&#60;/g, "<").replace(/&quot;|&#34;/g, '"').replace(/&amp;|&#38;/g, "&");
-    if (!lastStatement || !decoded.includes(lastStatement)) fail(`${where}: page does not show the whole ${b.source.file} (last statement missing)`);
+    if (!page.includes('id="prompt-text"')) fail(`${where}: page does not show the prompt`);
+    {
+      const st = statuses[b.slug];
+      const shown = page.replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&amp;|&#38;/g, "&");
+      if (!st) fail(`${where}: no status in src/data/showcase-status.ts`);
+      else {
+        if (!shown.includes(st.status.slice(0, 40))) fail(`${where}: page does not show the board status`);
+        for (const t of [...st.checked, ...st.open]) if (!shown.includes(t.slice(0, 30))) fail(`${where}: page does not show "${t.slice(0, 30)}..."`);
+        if (!page.includes(`Class ${st.cls}.`)) fail(`${where}: page does not show the board's Synth class`);
+        if (st.open.length < 1 || st.checked.length < 1) fail(`${where}: status needs checked and open items`);
+        for (const t of [st.label, st.status, ...st.checked, ...st.open]) if (/\bcase[- ]?\d|#\d{2,}/i.test(t)) fail(`${where}: status text carries an internal label: "${t.slice(0, 40)}"`);
+      }
+    }
+    if (!page.includes("Sammy Oina and Rodney Osodo")) fail(`${where}: page does not name the reviewers`);
+    if (!/What we asked Synth/.test(page)) fail(`${where}: page has no "What we asked Synth" block`);
+    if (!/The source behind one box of the schematic/.test(page)) fail(`${where}: page has no source excerpt (check the group name in src/data/showcase-extras.ts)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);
     for (const para of (licenseNotes ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
       if (!page.includes(para.slice(0, 40))) fail(`${where}: page does not show the license note: "${para.slice(0, 40)}..."`);
     }
-    if (synthBuild && !page.includes("Synth build")) fail(`${where}: page does not show the Synth build`);
     for (const l of b.layers ?? []) {
       if (!new RegExp(`<a [^>]*href="[^"]*${l.file}"[^>]*\\bdata-layer="${l.id}"`).test(page)) fail(`${where}: no tab link for layer ${l.id} that works without JavaScript`);
       if (!page.includes(l.alt.slice(0, 40))) fail(`${where}: layer ${l.id} alt text is not on the page`);

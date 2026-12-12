@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="980" height="330" viewBox="0 0 980 330" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#314296"/></marker></defs>
+<rect width="980" height="330" fill="#ffffff"/>
+<rect x="20" y="140" width="110" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="75.0" y="162" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">12 V input</text>
+<text x="75.0" y="180" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">J1</text>
+<rect x="165" y="122" width="205" height="92" rx="8" fill="#eef2ff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="267.5" y="144" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Input protection</text>
+<text x="267.5" y="162" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">F1 resettable fuse</text>
+<text x="267.5" y="177" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">D1 TVS diode</text>
+<text x="267.5" y="192" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">Q1 reverse-polarity PFET</text>
+<rect x="400" y="140" width="120" height="56" rx="8" fill="#eef2ff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="460.0" y="162" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">5 V buck</text>
+<text x="460.0" y="180" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">MP2307</text>
+<rect x="590" y="84" width="130" height="48" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="655.0" y="106" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Control header</text>
+<text x="655.0" y="124" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">J2: LOAD_EN, sense</text>
+<rect x="590" y="140" width="130" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="655.0" y="162" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Load switch</text>
+<text x="655.0" y="180" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">TPS22918</text>
+<rect x="590" y="240" width="130" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="655.0" y="262" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">3.3 V regulator</text>
+<text x="655.0" y="280" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">AMS1117</text>
+<rect x="760" y="40" width="190" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="855.0" y="62" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">5 V output</text>
+<text x="855.0" y="80" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">J3</text>
+<rect x="760" y="140" width="190" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="855.0" y="162" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Switched 5 V output</text>
+<text x="855.0" y="180" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">J4</text>
+<rect x="760" y="240" width="190" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="855.0" y="262" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">3.3 V output</text>
+<text x="855.0" y="280" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">J5</text>
+<path d="M130 168 L165 168" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M370 168 L400 168" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="372" y="160" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">12 V</text>
+<path d="M520 168 L545 168" fill="none" stroke="#314296" stroke-width="1.6"/>
+<path d="M545 68 L545 268" fill="none" stroke="#314296" stroke-width="1.6"/>
+<path d="M545 68 L760 68" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="640" y="60" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">5 V</text>
+<path d="M545 168 L590 168" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M545 268 L590 268" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M655 132 L655 140" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M720 168 L760 168" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M720 268 L760 268" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="728" y="260" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">3.3 V</text>
+</svg>

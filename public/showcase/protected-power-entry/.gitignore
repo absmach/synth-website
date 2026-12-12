@@ -1,0 +1,13 @@
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
+/README.md
+/kicad/protected_power_entry.kicad_dru
+/kicad/protected_power_entry.kicad_pcb
+/kicad/protected_power_entry.kicad_pro
+/kicad/protected_power_entry.kicad_sch
+/kicad/protected_power_entry.kicad_sym
+/kicad/sym-lib-table
+/prompt.md
+/protected_power_entry.placement.layout.toml
+/protected_power_entry.step
+/protected_power_entry.synth

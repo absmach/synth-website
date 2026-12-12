@@ -1,0 +1,23 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-a/protected-power-entry",
+  "files": {
+    "README.md": "README.md",
+    "kicad/protected_power_entry.kicad_dru": "kicad/protected_power_entry.kicad_dru",
+    "kicad/protected_power_entry.kicad_pcb": "kicad/protected_power_entry.kicad_pcb",
+    "kicad/protected_power_entry.kicad_pro": "kicad/protected_power_entry.kicad_pro",
+    "kicad/protected_power_entry.kicad_sch": "kicad/protected_power_entry.kicad_sch",
+    "kicad/protected_power_entry.kicad_sym": "kicad/protected_power_entry.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "prompt.md": "PROMPT.md",
+    "protected_power_entry.placement.layout.toml": "protected_power_entry.placement.layout.toml",
+    "protected_power_entry.step": "models/protected_power_entry.step",
+    "protected_power_entry.synth": "protected_power_entry.synth"
+  },
+  "derived_from": {
+    "kicad/protected_power_entry.kicad_pcb": "d3ffa2c550d450ad4d74a994710fb78560bb3a3b8deae8cf336a875833688a81",
+    "kicad/protected_power_entry.kicad_sch": "e9926cfcedaac0ef9c73cfc4bd3aa1fec7d6ea48d3c3ef250eaf2e9671f16e4a",
+    "README.md": "5154d67cbea4b22eef1b02261661a8d3b0eed5a8748be820b131779cafabce59"
+  }
+}

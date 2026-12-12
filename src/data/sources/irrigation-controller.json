@@ -1,0 +1,35 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-a/irrigation-controller",
+  "files": {
+    "irrigation_controller.placement.layout.toml": "irrigation_controller.placement.layout.toml",
+    "irrigation_controller.step": "models/irrigation_controller.step",
+    "irrigation_controller.synth": "irrigation_controller.synth",
+    "kicad/bom.csv": "fab/bom.csv",
+    "kicad/irrigation_controller.kicad_dru": "kicad/irrigation_controller.kicad_dru",
+    "kicad/irrigation_controller.kicad_pcb": "kicad/irrigation_controller.kicad_pcb",
+    "kicad/irrigation_controller.kicad_pro": "kicad/irrigation_controller.kicad_pro",
+    "kicad/irrigation_controller.kicad_sch": "kicad/irrigation_controller.kicad_sch",
+    "kicad/irrigation_controller.kicad_sym": "kicad/irrigation_controller.kicad_sym",
+    "kicad/irrigation_controller_BUCK_3V3.kicad_sch": "kicad/irrigation_controller_BUCK_3V3.kicad_sch",
+    "kicad/irrigation_controller_FLOW.kicad_sch": "kicad/irrigation_controller_FLOW.kicad_sch",
+    "kicad/irrigation_controller_I2C_SENSORS.kicad_sch": "kicad/irrigation_controller_I2C_SENSORS.kicad_sch",
+    "kicad/irrigation_controller_LEDS.kicad_sch": "kicad/irrigation_controller_LEDS.kicad_sch",
+    "kicad/irrigation_controller_MCU.kicad_sch": "kicad/irrigation_controller_MCU.kicad_sch",
+    "kicad/irrigation_controller_SOIL_1.kicad_sch": "kicad/irrigation_controller_SOIL_1.kicad_sch",
+    "kicad/irrigation_controller_SOIL_2.kicad_sch": "kicad/irrigation_controller_SOIL_2.kicad_sch",
+    "kicad/irrigation_controller_TEST_POINTS_AND_MOUNTING.kicad_sch": "kicad/irrigation_controller_TEST_POINTS_AND_MOUNTING.kicad_sch",
+    "kicad/irrigation_controller_VALVE_1.kicad_sch": "kicad/irrigation_controller_VALVE_1.kicad_sch",
+    "kicad/irrigation_controller_VALVE_2.kicad_sch": "kicad/irrigation_controller_VALVE_2.kicad_sch",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/Fuse_1812_4532Metric.step": "models/Fuse_1812_4532Metric.step",
+    "models/TestPoint_Pad_D1.5mm.step": "models/TestPoint_Pad_D1.5mm.step",
+    "prompt.md": "PROMPT.md"
+  },
+  "derived_from": {
+    "kicad/irrigation_controller.kicad_pcb": "3365d77f7a945f6722895bf798e63900f9937572849dd47dde57200f8957c4e8",
+    "kicad/irrigation_controller.kicad_sch": "62017f61927b212a71c7e43c60e28b27360701648d4044c84e5fcce46f4a57c7",
+    "kicad/bom.csv": "807a346532ea5c0a03eb3f9ce341dabe043870bc08545f1f7312b46266f14062"
+  }
+}

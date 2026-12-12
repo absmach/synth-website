@@ -1,0 +1,27 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-b/buck",
+  "files": {
+    "README.md": "README.md",
+    "buck.placement.layout.toml": "buck.placement.layout.toml",
+    "buck.step": "models/buck.step",
+    "buck.synth": "buck.synth",
+    "buck_neg_fb_sw.synth": "buck_neg_fb_sw.synth",
+    "kicad/bom.csv": "fab/bom.csv",
+    "kicad/buck.kicad_dru": "kicad/buck.kicad_dru",
+    "kicad/buck.kicad_pcb": "kicad/buck.kicad_pcb",
+    "kicad/buck.kicad_pro": "kicad/buck.kicad_pro",
+    "kicad/buck.kicad_sch": "kicad/buck.kicad_sch",
+    "kicad/buck.kicad_sym": "kicad/buck.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/Fuse_1812_4532Metric.step": "models/Fuse_1812_4532Metric.step",
+    "prompt.md": "PROMPT.md"
+  },
+  "derived_from": {
+    "kicad/buck.kicad_pcb": "669f204d379aae07209c20e01624d34c130eaa50a8ce41dc30a05618adf71b70",
+    "kicad/buck.kicad_sch": "078fb98137d1d2de70e459ae6eab2fd7c4025e97345a3db2e79aa44a9f9a6c9e",
+    "README.md": "389fccf8235c5c5036ffb2d809890cae4df0658500e3371420be9ca7748fb4a3",
+    "kicad/bom.csv": "41b77b5c34930618e888d7f02bb1633abd911ed2011d965bd58cbb71a9c2eda2"
+  }
+}

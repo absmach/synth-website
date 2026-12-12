@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1020" height="380" viewBox="0 0 1020 380" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#314296"/></marker></defs>
+<rect width="1020" height="380" fill="#ffffff"/>
+<rect x="20" y="170" width="110" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="75.0" y="192" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">12 V input</text>
+<text x="75.0" y="210" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">J1</text>
+<rect x="160" y="152" width="190" height="92" rx="8" fill="#eef2ff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="255.0" y="174" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Input protection</text>
+<text x="255.0" y="192" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">resettable fuse</text>
+<text x="255.0" y="207" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">TVS diode</text>
+<text x="255.0" y="222" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">reverse-polarity stage</text>
+<path d="M350 198 L385 198" fill="none" stroke="#314296" stroke-width="1.6"/>
+<path d="M385 70 L385 328" fill="none" stroke="#314296" stroke-width="1.6"/>
+<rect x="430" y="40" width="200" height="60" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="530.0" y="62" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Valve switches ×2</text>
+<text x="530.0" y="80" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">self-protected, low side</text>
+<rect x="690" y="40" width="200" height="60" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="790.0" y="62" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Valve outputs</text>
+<text x="790.0" y="80" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">J_VALVE1, J_VALVE2</text>
+<rect x="430" y="300" width="200" height="56" rx="8" fill="#eef2ff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="530.0" y="322" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Buck converter</text>
+<text x="530.0" y="340" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">AP63203 · 12 V to 3.3 V</text>
+<rect x="600" y="170" width="170" height="86" rx="8" fill="#eef2ff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="685.0" y="192" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Microcontroller</text>
+<text x="685.0" y="210" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">STM32G030</text>
+<rect x="810" y="100" width="190" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="905.0" y="122" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Soil probes ×2</text>
+<text x="905.0" y="140" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">alternating polarity</text>
+<rect x="810" y="176" width="190" height="44" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="905.0" y="198" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Flow meter input</text>
+<text x="905.0" y="216" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">pulses</text>
+<rect x="810" y="250" width="190" height="64" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="905.0" y="272" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">I2C header</text>
+<text x="905.0" y="290" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">light sensor · EEPROM</text>
+<text x="905.0" y="305" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">current-limited 3.3 V out</text>
+<path d="M130 198 L160 198" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M385 70 L430 70" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="392" y="62" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">12 V</text>
+<path d="M630 70 L690 70" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M385 328 L430 328" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M630 328 L685 328 L685 256" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="640" y="320" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">3.3 V</text>
+<path d="M600 200 L530 200 L530 100" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="538" y="160" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">control</text>
+<path d="M810 128 L790 128 L790 185 L770 185" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M810 198 L770 198" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M810 282 L790 282 L790 240 L770 240" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

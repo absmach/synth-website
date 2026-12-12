@@ -17,6 +17,7 @@
   },
   "derived_from": {
     "kicad/i2c_sensor_node.kicad_pcb": "5e5d1ea62d2388fef970a428d8f53616d85e6f3d7e79dd3eb4dd5b96345af2bd",
-    "kicad/i2c_sensor_node.kicad_sch": "4376392c7e29c8fedd068c8009371e41810a84a4867af10177c2e835d7472fc5"
+    "kicad/i2c_sensor_node.kicad_sch": "4376392c7e29c8fedd068c8009371e41810a84a4867af10177c2e835d7472fc5",
+    "README.md": "6b6e3e233bf5c841e318bcd42cb26a6c33db3ed8c26bf1f7495f179926c37cc4"
   }
 }

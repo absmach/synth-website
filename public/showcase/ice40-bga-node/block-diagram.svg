@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1070" height="345" viewBox="0 0 1070 345" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#314296"/></marker></defs>
+<rect width="1070" height="345" fill="#ffffff"/>
+<rect x="20" y="60" width="120" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="80.0" y="82" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">USB-C input</text>
+<text x="80.0" y="100" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">5 V power only</text>
+<rect x="170" y="42" width="170" height="92" rx="8" fill="#eef2ff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="255.0" y="64" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Input protection</text>
+<text x="255.0" y="82" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">resettable fuse</text>
+<text x="255.0" y="97" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">TVS diode</text>
+<rect x="380" y="26" width="150" height="50" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="455.0" y="48" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">3.3 V regulator</text>
+<rect x="380" y="106" width="150" height="50" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="455.0" y="128" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">1.2 V regulator</text>
+<rect x="580" y="100" width="250" height="130" rx="8" fill="#eef2ff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="705.0" y="122" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">FPGA</text>
+<text x="705.0" y="140" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">Lattice iCE40HX4K</text>
+<text x="705.0" y="155" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">121-ball BGA, 0.8 mm pitch</text>
+<text x="705.0" y="170" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">18 filled vias under the BGA</text>
+<rect x="580" y="270" width="120" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="640.0" y="292" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Oscillator</text>
+<text x="640.0" y="310" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">25 MHz</text>
+<rect x="730" y="270" width="130" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="795.0" y="292" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">SPI flash</text>
+<text x="795.0" y="310" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">128 Mbit</text>
+<rect x="900" y="270" width="150" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="975.0" y="292" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Programming header</text>
+<text x="975.0" y="310" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">6 pins</text>
+<rect x="880" y="130" width="170" height="60" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="965.0" y="152" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">I/O header</text>
+<text x="965.0" y="170" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">12 pins, four FPGA I/O</text>
+<rect x="880" y="36" width="170" height="56" rx="8" fill="#ffffff" stroke="#9fb0cf" stroke-width="1.4"/>
+<text x="965.0" y="58" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#18253a">Status LEDs</text>
+<text x="965.0" y="76" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="11.5" fill="#4a5a72">4: power and status</text>
+<path d="M140 88 L170 88" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M340 88 L360 88" fill="none" stroke="#314296" stroke-width="1.6"/>
+<path d="M360 51 L360 131" fill="none" stroke="#314296" stroke-width="1.6"/>
+<path d="M360 51 L380 51" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M360 131 L380 131" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M530 51 L555 51 L555 120 L580 120" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="534" y="43" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">3.3 V</text>
+<path d="M530 131 L580 131" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="534" y="148" font-family="DM Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#314296">1.2 V</text>
+<path d="M640 270 L640 230" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M795 270 L795 230" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M900 298 L860 298" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M830 160 L880 160" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M810 100 L810 64 L880 64" fill="none" stroke="#314296" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

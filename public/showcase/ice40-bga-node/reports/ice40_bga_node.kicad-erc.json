@@ -1,0 +1,233 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T13:21:23",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/33ae73f8-73d1-5241-a3cf-dcf46a652423",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol D8 [tpd1e10b06]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 176.53
+                            },
+                            "uuid": "49eba8a2-ed0d-54a7-8b10-ba2cac649f95"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol D9 [tpd1e10b06]",
+                            "pos": {
+                                "x": 261.62,
+                                "y": 176.53
+                            },
+                            "uuid": "2deb70d5-581b-5cda-a869-d7434ff53a3e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol 'ICE40HX4K-BG121' doesn't match copy in library 'FPGA_Lattice'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [ICE40HX4K-BG121]",
+                            "pos": {
+                                "x": 372.11,
+                                "y": 213.36
+                            },
+                            "uuid": "360e8fb8-6688-5cbb-9d39-9b141e3fa320"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'ICE40HX4K-BG121' doesn't match copy in library 'FPGA_Lattice'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [ICE40HX4K-BG121]",
+                            "pos": {
+                                "x": 372.11,
+                                "y": 289.56
+                            },
+                            "uuid": "590cffad-7f94-50ef-a47d-6c8ee3978fc3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'ICE40HX4K-BG121' doesn't match copy in library 'FPGA_Lattice'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [ICE40HX4K-BG121]",
+                            "pos": {
+                                "x": 372.11,
+                                "y": 358.14
+                            },
+                            "uuid": "99998c9e-539c-5a91-b650-9e4483afd013"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'ICE40HX4K-BG121' doesn't match copy in library 'FPGA_Lattice'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [ICE40HX4K-BG121]",
+                            "pos": {
+                                "x": 372.11,
+                                "y": 434.34
+                            },
+                            "uuid": "fe2f2ceb-79c4-5b14-91b9-ab5a97be68a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'ICE40HX4K-BG121' doesn't match copy in library 'FPGA_Lattice'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [ICE40HX4K-BG121]",
+                            "pos": {
+                                "x": 372.11,
+                                "y": 492.76
+                            },
+                            "uuid": "f46f0cb6-53b4-5f90-a71c-b275f1574e86"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR7404 [VCCPLL]",
+                            "pos": {
+                                "x": 389.89,
+                                "y": 485.14
+                            },
+                            "uuid": "ef54b431-1124-59ef-bf5f-3daeaecab7ec"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR2636 [VCCPLL]",
+                            "pos": {
+                                "x": 389.89,
+                                "y": 495.3
+                            },
+                            "uuid": "dfba85f4-f5d1-5b4c-991c-d9c03abd9814"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR5330 [VCCPLL]",
+                            "pos": {
+                                "x": 605.79,
+                                "y": 255.27
+                            },
+                            "uuid": "51c4553f-8501-5bc9-806a-6aec3efdf67a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR9737 [VCCPLL]",
+                            "pos": {
+                                "x": 676.91,
+                                "y": 242.57
+                            },
+                            "uuid": "cec10d1f-f611-589f-b7a5-b8c9c3bf25c1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR1727 [VCCPLL]",
+                            "pos": {
+                                "x": 744.22,
+                                "y": 242.57
+                            },
+                            "uuid": "53ec52a7-4099-5066-9230-60e420f3a61f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'synth'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR6595 [VCCPLL]",
+                            "pos": {
+                                "x": 811.53,
+                                "y": 242.57
+                            },
+                            "uuid": "dbc2ccbd-4293-56fa-887b-93acb1ea753b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "ice40_bga_node.kicad_sch"
+}

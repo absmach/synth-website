@@ -2,12 +2,11 @@ export interface Board {
   slug: string;
   title: string;
   tagline: string;
-  status: string;
-  qualification: { text: string; evidence: { label: string; path: string }[] };
   revision: string;
   mainRevision: string;
   reportBuildRevision: string;
-  reviewedBy: string;
+  /** Two or three plain sentences: what the board does and who it is for. No jargon and no claim the page does not back. */
+  whatItDoes: string;
   summary: string;
   renderAlt: string;
   stats: { label: string; value: string }[];
@@ -16,16 +15,15 @@ export interface Board {
   keyParts: string[];
   tools: { name: string; use: string }[];
   parts: { ref: string; name: string; role: string }[];
-  checks: { label: string; value: string }[];
-  limits: string[];
   source: { file: string };
   schematicAlt: string;
+  /** Shown under the schematic when the page image differs from the KiCad sheets, for example all sheets tiled on one page. */
+  schematicNote?: string;
   layers: { id: string; label: string; file: string; alt: string; note: string }[];
   assets: { glb: string; render: string; schematic: string };
   files: { label: string; path: string; note: string }[];
 }
 
-const reviewedBy = "Steve Munene";
 // Published artifacts are byte-identical to the merged Synth commit; the reports name the Synth build they came from.
 const USB_REVISION = "de3613e";
 const USB_MAIN_REVISION = "e6455e1";
@@ -33,25 +31,19 @@ const USB_REPORT_BUILD_REVISION = "e6455e1";
 const BUCK_REVISION = "f1d3947";
 const BUCK_MAIN_REVISION = "a79570c";
 const BUCK_REPORT_BUILD_REVISION = "a79570c";
+const BGA_REVISION = "33ccd77";
+const BGA_MAIN_REVISION = "c7a5c0c";
 
 export const boards: Board[] = [
   {
     slug: "usb-uart",
     title: "USB-C dual UART and RS-485 adapter",
-    tagline: "One USB-C cable. Two serial ports.",
-    status: `Engineering draft. Not fabricated. Not tested on hardware. Reviewed by ${reviewedBy}.`,
-    qualification: {
-      text: "This is an engineering draft and a showcase artifact. It is not a completed Class-B qualification result: the qualification matrix is published and its Section B lists the analysis that is still open, and Synth's release gate passing is not a qualification. The matrix, the gate result and the file hashes are linked below.",
-      evidence: [
-        { label: "Qualification matrix and open items", path: "QUALIFICATION.md" },
-        { label: "Release gate result", path: "reports/release.json" },
-        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
-      ],
-    },
+    tagline: "A USB-C adapter with a TTL serial port and an RS-485 port.",
     revision: USB_REVISION,
     mainRevision: USB_MAIN_REVISION,
     reportBuildRevision: USB_REPORT_BUILD_REVISION,
-    reviewedBy,
+    whatItDoes:
+      "A small adapter that gives one USB-C cable two serial ports: a 3.3 V or 5 V port for debugging microcontroller boards, and an RS-485 port for industrial gear such as Modbus sensors and meters. Built for the bench and short cables.",
     summary:
       "Intended use: a bench or lab adapter, with short cables, point-to-point or as the last node on an RS-485 bus. It is not for industrial installs, long cable runs or a node in the middle of a multidrop bus. Port 1 is TTL serial for debugging microcontroller boards: console, flashing, logs. Port 2 is RS-485 for industrial gear such as Modbus sensors, meters and motor drives, and its direction switches by itself from the bridge's DTR0/TNOW0 pin. Power comes from USB, and a jumper picks 3.3 V or 5 V I/O. Protection is on the USB side: a PRTR5V0U2X ESD array on D+ and D-, and PTVS6V0S1UR TVS diodes on VBUS, CC1 and CC2. The RS-485 pair has no external TVS or common-mode choke, and the 120 Ω termination is always in circuit. The two TX LEDs take their current from VIO and sink it into the TX lines, so they are dark while a line idles.",
     renderAlt:
@@ -65,7 +57,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A real USB-C to dual-UART and RS-485 adapter, with USB ESD and TVS protection, where every claim must be true and measured.",
-      note: "There is no single prompt: the board came from a long chat plus agent briefs. The prompt below is a cleaned, self-contained version of that brief, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and it describes the published board (the merged absmach/synth#103). A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "Claude Sonnet 5.5 (claude-sonnet-5-5), run in Claude Code",
     keyParts: ["CH342F", "THVD1450"],
@@ -81,36 +73,11 @@ export const boards: Board[] = [
       { ref: "D2 D5 D6", name: "Nexperia PTVS6V0S1UR", role: "TVS diodes on VBUS, CC1 and CC2" },
       { ref: "R_TERM", name: "120 Ω resistor", role: "Bus termination, permanently across A and B; there is no jumper" },
       { ref: "U2", name: "TI LP5907", role: "3.3 V low-noise regulator" },
-      { ref: "J1", name: "USB-C receptacle", role: "HRO TYPE-C-31-M-12: power and data in. KiCad's 3D model is not installed, so the viewer shows only its outline" },
+      { ref: "J1", name: "USB-C receptacle", role: "HRO TYPE-C-31-M-12: power and data in" },
       { ref: "H1 to H4", name: "M2.5 mounting holes", role: "Four 2.5 mm holes, two in the top corners and two at the sides" },
       { ref: "J_VIO", name: "3-pin jumper", role: "Picks 3.3 V or 5 V for the serial I/O" },
       { ref: "D3 D4 D7", name: "Lite-On LTST-C190 LEDs", role: "Green on VIO; red TX LEDs on TXD0 and TXD1, fed from VIO, so they are dark while a line idles" },
       { ref: "J2 J3 J4", name: "3-pin headers", role: "TTL serial, flow control and the RS-485 bus" },
-    ],
-    checks: [
-      { label: "Routing", value: "26 nets connected, 0 open" },
-      { label: "KiCad design-rule check", value: "0 errors, 0 warnings, 0 unconnected items, from `kicad-cli pcb drc --severity-all --refill-zones` with the project's custom rules (copper to a board edge 0.3 mm, to a hole or an NPTH hole 0.2 mm, from the JLCPCB profile). The ground pour is one connected cluster. Report: reports/usb_uart.drc.json" },
-      { label: "Schematic ERC", value: "0 errors, 1 warning (a MODEM_IDLE label on more than one wire of the same net), run with the KiCad libraries installed. Report: reports/usb_uart.erc.json" },
-      { label: "Release gate", value: "Passed: release_ready and fabrication_ready are true in Synth's records. That means Synth's own checks passed (routed, 0 open nets, KiCad DRC clean). It is not a manufacturing sign-off: nothing was fabricated or tested, and the fabrication note below applies. Records: reports/usb_uart.routing.json, reports/release.json" },
-      { label: "Fabrication note", value: "One via-in-pad: the U1 exposed-pad ground via at (23.8, 17.3) mm needs filled and capped vias at the fab. Not confirmed with JLCPCB for this board." },
-      { label: "Copper", value: "273 track segments, 43 vias, 515.4 mm. 213 segments on F.Cu and 60 on B.Cu; every via is a through via between the two copper layers." },
-      { label: "Signal integrity", value: "23 warnings, none blocking: every one is a layer change with no ground return via within 1.53 mm, so the return current has to jump between the F.Cu and B.Cu pours. None is on the USB pair, which stays on F.Cu with no via. Nobody has judged them." },
-      { label: "Time to route", value: "211 s, from the route record. The router is sensitive to placement: J3 at x 27.0 mm and J4 at x 36.1 mm split the ground pour and left DTR1 unrouted, and 0.5 mm shifts left other nets open. Three exports of the committed inputs gave a byte-identical board on one machine; another machine or FreeRouting version was not tried." },
-      { label: "Router", value: "FreeRouting 2.4.1. Record: reports/usb_uart.routing.json" },
-      { label: "Published files", value: `Board, schematic, source, layout and report files are byte-identical to absmach/synth#103 as merged, commit ${USB_REVISION} (qualification/class-b/usb-uart/). The 3D model, copper-layer SVGs, schematic SVG and the render are made from that board by KiCad 10.0.7 with the ground pours refilled.` },
-      { label: "Synth build", value: `The routing and release reports were produced on Synth ${USB_REPORT_BUILD_REVISION}, the source_revision recorded in reports/release.json.` },
-    ],
-    limits: [
-      "Two copper layers and no declared stackup: the exporter writes the 1.6 mm default. There is no inner reference plane, so a return current under an outer-layer track has to use the F.Cu or B.Cu ground pour.",
-      "The USB pair is not impedance-controlled or coupled. A 90 Ω differential pair needs about 1.18 mm traces at 1.6 mm on two layers, so no impedance target is declared. Measured by the author on the committed board: both lines are on F.Cu with no via, 38.63 mm (D+) and 13.52 mm (D-), 25.11 mm of skew (about 0.2 percent of a 12 Mb/s bit), 91.4 percent of the length over solid B.Cu ground fill. Not an independent review.",
-      "The signal-integrity pass reports 23 layer changes with no ground return via within 1.53 mm (V3, LED_TX1, RXD0, +3V3, CTS0_LOW, RXD1, TNOW0, MODEM_IDLE, DTR1 and VBUS). None is on the USB pair. Nobody has judged them.",
-      "FreeRouting's escape analysis flags J1 and U1 (0.5 mm pitch): neither a minimum via nor a minimum track fits between adjacent pads, and it suggests 4 layers. The route completes, with the only via-in-pad at U1 pin 25.",
-      "R_TERM (120 Ω 1 %) is permanently across A and B; the registry part for a 2-pin jumper (header_1x2) is not on this board. Every node on the bus is terminated whether or not it is the end node. Intended use is bench or lab, short cables, point-to-point or the last node on a bus.",
-      "The RS-485 pair has no external TVS and no common-mode choke. Only the THVD1450's on-chip ±18 kV IEC contact ESD protects the bus; TI's 1 kV surge circuit is not built and the bus is not surge-tested. A surge TVS, series resistors and a selectable termination are left for a later revision.",
-      "The U1 exposed-pad via needs filled and capped vias. JLCPCB has not been asked about this via. Its quote flow accepted the previous revision of the board on 2026-10-27 and the Gerbers were regenerated for this one, but the quote, BOM matching and DFM findings were not redone.",
-      "No VBUS bulk capacitor, fuse, or reverse and inrush protection.",
-      "J1 courtyard to the top board edge is 0.01 mm: the shell face sits 0.50 mm inside Edge.Cuts, and the enclosure cutout fit is not checked. The J1 connector datasheet was not read. The Lite-On LED numbers are second-hand. The CH342F exposed pad is 2.6 mm in the KiCad footprint and 2.4 mm in the supplier drawing. Part availability, JLCPCB assembly and the registry LCSC numbers were not checked.",
-      "Header pin labels (GND, TXD1, RXD1 and so on) exist only in the schematic: Synth has no silkscreen text for them. Only the reference labels D7, J4, J_VIO and U1 are placed by hand in the sidecar.",
     ],
     source: { file: "usb_uart.synth" },
     schematicAlt:
@@ -146,48 +113,38 @@ export const boards: Board[] = [
       { label: "KiCad custom rules", path: "kicad/usb_uart.kicad_dru", note: "Copper to a board edge 0.3 mm, to a hole or NPTH hole 0.2 mm, from the manufacturer profile" },
       { label: "Bill of materials", path: "kicad/bom.csv", note: "Reference, value, description" },
       { label: "3D model", path: "usb-uart.glb", note: "Binary glTF, as shown in the viewer" },
-      { label: "3D model (STEP)", path: "usb_uart.step", note: "The board and component models as a STEP assembly, for CAD and enclosure work. The connector has no installed model, so only its pads appear" },
-      { label: "Route record", path: "reports/usb_uart.routing.json", note: "Synth's routing run: router, settings, nets, segments, vias" },
-      { label: "Design-rule check", path: "reports/usb_uart.drc.json", note: "KiCad 10 DRC report for the routed board" },
-      { label: "Schematic ERC", path: "reports/usb_uart.erc.json", note: "KiCad 10.0.7 ERC report for the generated schematic" },
-      { label: "Qualification matrix", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open" },
+      { label: "USB-C receptacle 3D model", path: "models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step", note: "HRO TYPE-C-31-M-12 receptacle model from the absmach/synth#446 package; used for the 3D model and render only" },
+      { label: "3D model (STEP)", path: "usb_uart.step", note: "The board and component models as a STEP assembly, for CAD and enclosure work" },
+      { label: "Design-rule check", path: "reports/usb_uart.kicad-drc.json", note: "KiCad 10.0.8 DRC report for the routed board, zones refilled" },
+      { label: "Schematic ERC", path: "reports/usb_uart.kicad-erc.json", note: "KiCad 10.0.8 ERC report for the generated schematic" },
+      { label: "Qualification write-up", path: "README.md", note: "What was checked, what was not, and what is open, from the Synth repository" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
-      { label: "Release gate result", path: "reports/release.json", note: "Synth's release gate record" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
   {
     slug: "buck",
     title: "24 V to 3.3 V buck converter",
-    tagline: "24 V in. 3.3 V out. Power-good on the header.",
-    status: `Engineering draft. Not fabricated. Not tested on hardware. Reviewed by ${reviewedBy}.`,
-    qualification: {
-      text: "This is an engineering draft and a showcase artifact. It is not a completed Class-B qualification result: the qualification matrix is published and its Section B lists the analysis that is still open, and Synth's release gate passing is not a qualification. The matrix, the gate results, the reviewer state and the file hashes are linked below.",
-      evidence: [
-        { label: "Qualification matrix and open items", path: "QUALIFICATION.md" },
-        { label: "Release gate result", path: "reports/release.json" },
-        { label: "Manufacturing-package gate result", path: "reports/release-fab.json" },
-        { label: "SHA-256 of every published file", path: "SHA256SUMS" },
-      ],
-    },
+    tagline: "A 24 V to 3.3 V converter with a power-good signal.",
     revision: BUCK_REVISION,
     mainRevision: BUCK_MAIN_REVISION,
     reportBuildRevision: BUCK_REPORT_BUILD_REVISION,
-    reviewedBy,
+    whatItDoes:
+      "A power module that turns 24 V into 3.3 V at up to 1 A, with a power-good signal on its header. Built for a bench or prototype rail with a short input cable.",
     summary:
       "Intended use: a bench or prototype 24 V rail, with a 1 A load and a short input cable. It is not for automotive, industrial or mains-derived 24 V systems, and it is not a general-purpose module: the input has a PTC, a reverse-block Schottky and a TVS, but the board is not surge-tested and no thermal or loop-stability result exists. 24 V nominal (+10%, 26.4 V maximum) comes in on J1, and 3.3 V at 1 A comes out on J2, with power-good on pin 3. The converter is a TI LMR38010 at 800 kHz, with a 6.8 µH inductor and three 22 µF output capacitors. Feedback is taken from the output node, never from the switch node; the published negative twin takes it from SW, and the rule rejects it. Power-good is open drain with a 100 kΩ pull-up, and a green LED lights while PG is low. A second green LED shows the 3.3 V rail. A UVLO divider starts the converter at about 18.4 V and stops it at about 16.2 V.",
     renderAlt:
       "Ray-traced 3D view of a long green four-layer circuit board with a cylindrical electrolytic capacitor and a 2-pin connector on the left, an 8-pin regulator and a shielded inductor in the middle, and a 4-pin connector at the right edge",
     stats: [
-      { label: "Overall size", value: "70.99 × 33.99 mm" },
+      { label: "Overall size", value: "64.99 × 24.99 mm" },
       { label: "Layers", value: "4" },
       { label: "Nets routed", value: "13 of 13" },
-      { label: "KiCad DRC", value: "0 errors, 0 warnings" },
+      { label: "KiCad DRC", value: "0 errors, 25 library warnings" },
     ],
     prompt: {
       summary:
         "A 24 V to 3.3 V, 1 A buck converter with a PTC, reverse-block Schottky and TVS on the input, power-good and thermal vias in the regulator pad, where every claim must be true and measured.",
-      note: "There is no single prompt: the board came from an agent session plus hand review. The prompt below is a cleaned, self-contained version of that brief, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and it describes the published board (the merged absmach/synth#110). A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "Claude Sonnet 5.5 (claude-sonnet-5-5), run in Claude Code",
     keyParts: ["LMR38010", "SMBJ30A"],
@@ -203,41 +160,15 @@ export const boards: Board[] = [
       { ref: "D2", name: "Vishay SMBJ30A", role: "600 W transient suppressor on the VIN node, 48.4 V clamp" },
       { ref: "F1", name: "Bourns MF-MSMF110/33X", role: "Resettable PTC, 1.1 A hold, 33 V maximum" },
       { ref: "C1", name: "Honor Elec 47 µF", role: "Input bulk electrolytic, 50 V" },
-      { ref: "C2 C3", name: "10 µF and 220 nF", role: "50 V X7R ceramics at the VIN pin" },
-      { ref: "C5 C6 C9", name: "3 × 22 µF", role: "25 V X7R output ceramics" },
+      { ref: "C2 C10 C11 C3", name: "3 × 10 µF and 220 nF", role: "50 V X7R ceramics at the VIN pin" },
+      { ref: "C5 C6 C9", name: "3 × 22 µF", role: "25 V X5R output ceramics" },
       { ref: "R_UV_T R_UV_B", name: "1.37 MΩ and 100 kΩ", role: "UVLO divider: 18.4 V start, 16.2 V stop, typical" },
       { ref: "R_FB_T R_FB_B C7", name: "100 kΩ, 43.2 kΩ and 56 pF", role: "Feedback divider from the output node, 3.315 V typical" },
       { ref: "R_RT", name: "33 kΩ", role: "Sets the switching frequency to 800 kHz" },
       { ref: "R_PG", name: "100 kΩ", role: "Open-drain power-good pull-up to 3.3 V" },
       { ref: "D3 D4", name: "Lite-On LTST-C190KGKT", role: "Green power LED and green PG-fault LED, 470 Ω each; D4 is lit while PG is low" },
       { ref: "J1 J2", name: "JST XH", role: "2-pin 24 V input and 4-pin output: 3.3 V, GND, power-good, GND" },
-      { ref: "H1 H2", name: "M2.5 mounting holes", role: "Non-plated holes in opposite corners" },
-    ],
-    checks: [
-      { label: "Routing", value: "13 nets connected, 0 open; 97 segments, 21 vias, 200.08 mm of copper. Every segment is on F.Cu and all 21 vias are GND, six of them in U1's pad. Record: reports/buck.routing.json" },
-      { label: "KiCad design-rule check", value: "0 errors, 0 warnings, 0 unconnected items, from `kicad-cli pcb drc --severity-all --refill-zones` with the project's custom rules (copper to a board edge 0.3 mm, to a hole or an NPTH hole 0.2 mm, from the JLCPCB profile). The ground pour is stored filled. Report: reports/buck.kicad-drc.json" },
-      { label: "Schematic ERC", value: "0 violations, run with the KiCad libraries installed. Report: reports/buck.kicad-erc.json" },
-      { label: "Release gate", value: "Passed: release_ready and fabrication_ready are true in Synth's records. That means Synth's own checks passed (routed, 0 open nets, KiCad DRC clean). It is not a manufacturing sign-off: nothing was fabricated or tested, and the fabrication note below applies. Records: reports/release.json, reports/release-fab.json, reports/buck.routing.json" },
-      { label: "Fabrication note", value: "Six vias in U1's exposed pad are via-in-pad. The board declares jlc-filled-via and requires filled and capped vias. Not confirmed with a fab." },
-      { label: "Manufacturing gate disagreement", value: "`synth check --fab` does not agree: that stage routes with KiCadRoutingTools, whose copper leaves 11 signal vias without a ground return via within 0.64 mm, so it fails manufacturing. The published board was routed with FreeRouting and has no W-SYNTH-DRC-016 finding. The qualification matrix keeps expect_fab = fail for that reason." },
-      { label: "Part reviews", value: "Eight of the board's nine registry parts are covered by `synth registry qualify`, and all eight qualify (record: reports/registry-qualify.txt). LMR38010 and LTST-C190KGKT were reviewed on 2026-10-29, the rest of the reviewed parts on 2026-10-28. The generic passives and the mounting holes have no MPN or review record." },
-      { label: "Published files", value: `Board, schematic, source, layout and report files are copied from absmach/synth#110 as merged, revision ${BUCK_REVISION} (qualification/class-b/buck/). The LMR38010 and LTST-C190KGKT reviewer-status paragraphs in QUALIFICATION.md are corrected to match the registry; the same fix is in absmach/synth#404. The 3D model, copper-layer SVGs, schematic SVG and the render are made from that board by KiCad 10.0.7 with the ground pours refilled.` },
-      { label: "Synth build", value: `The routing and release reports were produced on Synth ${BUCK_REPORT_BUILD_REVISION}, the source_revision recorded in reports/buck.routing.json.` },
-    ],
-    limits: [
-      "Four copper layers on KiCad's default 1.6 mm stackup, with GND pours on all four. There is no declared stackup and no controlled-impedance net.",
-      "No thermal result. Synth's thermal-relief analysis is unsupported (the relief gap and spoke width are export defaults), U1's exposed pad carries six 0.3 mm vias where TI's datasheet asks for at least a 4 × 3 array of 10 mil vias, and no junction temperature is estimated. The datasheet's RθJA is not valid for design.",
-      "The six vias in U1's pad are via-in-pad. The board declares jlc-filled-via and requires filled and capped vias; no fab has confirmed it.",
-      "Input transient protection is datasheet-only. The SMBJ30A clamps at 48.4 V against the regulator's 85 V absolute maximum, but nothing was surge-tested, no IEC 61000-4-5 rating is claimed, and a sustained overvoltage relies on the PTC and the 50 V capacitors.",
-      "Filtering and loop stability are unverified. TI's datasheet table has no 3.3 V row, the DC-bias derating of C2, C5, C6 and C9 is unknown, and crossover, phase margin and load-transient response were not computed or measured.",
-      "Power-good behaviour is unverified. The connection, pull-up and LED are proven; the 110/112/114 % rising and 90/92/94 % falling thresholds, the 40 µs glitch filter and the 4 ms start-up delay are datasheet numbers that nothing here checks.",
-      "Return-path analysis is a proximity test only. Every layer change is a GND via (all 21 vias are GND), and W-SYNTH-DRC-016 finds none within 0.64 mm, but Synth's capability descriptor still declares return-path analysis unsupported.",
-      "The placement is hand-pinned and not scored. C3 is 0.82 mm and C2 1.46 mm from U1's VIN pad, and C5/C6/C9 are 0.83/2.29/0.70 mm from L1's output pad; R_PG is 22.63 mm from the PG pin and R_FB_B's ground is 11.31 mm from U1 GND, both left as they are.",
-      "Synth's two gates disagree. `synth check --fab` (KiCadRoutingTools) fails manufacturing with 11 signal vias without a ground return via within 0.64 mm, while the published FreeRouting board has none; the matrix row keeps expect_fab = fail.",
-      "Schematic readability is scored, not tidy: 0 overlapping text pairs, 7 texts with a wire through them and 1 wire crossing.",
-      "The comment block in buck.synth still says there are no vias in U1's pad. The placement sidecar adds six, and the exported PCB and connectivity report list them.",
-      "Nothing was fabricated, powered or measured. The generic passives have no MPN and no LCSC number, availability was not checked, and no human reference layout was compared.",
-      "Earlier outlines were 58.0 × 32.6, 70.99 × 31.1 and 60.75 × 31.9 mm. The current 70.99 × 33.99 mm follows the pinned parts and corner holes, and the cause of the final size was not isolated.",
+      { ref: "H1 H2", name: "M2.5 mounting holes", role: "Non-plated holes: one at the top middle, one at the right edge below J2" },
     ],
     source: { file: "buck.synth" },
     schematicAlt:
@@ -248,7 +179,7 @@ export const boards: Board[] = [
         label: "Top",
         file: "layer-top.svg",
         alt: "Top copper layer with silkscreen: the input protection and connector on the left, the regulator and inductor in the middle, the output capacitors and connector on the right, over a ground pour",
-        note: "Top copper (F.Cu) with silkscreen. 97 track segments, six thermal vias in U1's pad and a ground pour.",
+        note: "Top copper (F.Cu) with silkscreen. 92 track segments, six GND vias in U1's pad and a ground pour.",
       },
       {
         id: "inner1",
@@ -269,7 +200,7 @@ export const boards: Board[] = [
         label: "Bottom",
         file: "layer-bottom.svg",
         alt: "Bottom copper layer seen from below: a ground plane with the through-hole connector pads",
-        note: "Bottom copper (B.Cu), seen from below, so it is mirrored. A GND pour.",
+        note: "Bottom copper (B.Cu), seen from below, so it is mirrored. 3 track segments and a GND pour.",
       },
     ],
     assets: {
@@ -289,17 +220,98 @@ export const boards: Board[] = [
       { label: "Bill of materials", path: "kicad/bom.csv", note: "Reference, value, description" },
       { label: "Symbol library table", path: "kicad/sym-lib-table", note: "The symbol libraries the generated schematic uses" },
       { label: "3D model", path: "buck.glb", note: "Binary glTF, as shown in the viewer" },
+      { label: "Fuse 3D model", path: "models/Fuse_1812_4532Metric.step", note: "Simplified 1812 fuse body that KiCad's library lacks; used for the 3D model and render only" },
       { label: "3D model (STEP)", path: "buck.step", note: "The board and component models as a STEP assembly, for CAD and enclosure work" },
-      { label: "Route record", path: "reports/buck.routing.json", note: "Synth's routing run: router, settings, nets, segments, vias" },
-      { label: "Connectivity report", path: "reports/buck.connectivity.json", note: "Net-by-net connectivity and the via-in-pad list" },
-      { label: "Registry qualification", path: "reports/registry-qualify.txt", note: "synth registry qualify output for the eight parts it covers" },
-      { label: "Design-rule check", path: "reports/buck.kicad-drc.json", note: "KiCad 10 DRC report for the routed board" },
-      { label: "Schematic ERC", path: "reports/buck.kicad-erc.json", note: "KiCad 10.0.7 ERC report for the generated schematic" },
-      { label: "Release gate result", path: "reports/release.json", note: "Synth's source and DRC release record" },
-      { label: "Manufacturing-package gate result", path: "reports/release-fab.json", note: "Synth's record for the Gerber, drill and pick-and-place package" },
-      { label: "Qualification matrix", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open. Published as merged; its reproduce section and the Gerber, drill, pick-and-place and pad-gap files live in absmach/synth#110" },
-      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip. Regenerated for this folder; the matrix's hash paragraph describes the Synth repository copy" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Design-rule check", path: "reports/buck.kicad-drc.json", note: "KiCad 10.0.8 DRC report for the routed board, zones refilled" },
+      { label: "Schematic ERC", path: "reports/buck.kicad-erc.json", note: "KiCad 10.0.8 ERC report for the generated schematic" },
+      { label: "Qualification write-up", path: "README.md", note: "What was checked, what was not, and what is open, from the Synth repository" },
+      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
+    ],
+  },
+  {
+    slug: "ice40-bga-node",
+    title: "iCE40HX4K BGA node with USB-C power",
+    tagline: "A 0.8 mm BGA FPGA, escaped under the pads on six layers.",
+    revision: BGA_REVISION,
+    mainRevision: BGA_MAIN_REVISION,
+    reportBuildRevision: BGA_MAIN_REVISION,
+    whatItDoes:
+      "An FPGA board built around a 121-ball, 0.8 mm-pitch BGA, a package that is hard to route by hand. It has USB-C power, an SPI boot flash, a 12-pin header and four LEDs, and Synth routed all of its nets.",
+    summary:
+      "Intended use: a bench node for learning to escape and route a fine-pitch BGA, programmed through an external programmer. It carries no firmware and no USB data path, so it is not a USB device. A Lattice iCE40HX4K in a 121-ball, 0.8 mm pitch BGA is escaped with filled and capped via-in-pad vias under the pads, with a decoupling capacitor on every supply ball. A USB-C receptacle supplies power only: 5.1 kΩ CC pull-downs, TPD1E10B06 TVS diodes on CC1 and CC2, a 0.5 A resettable fuse and a PTVS6V0S1UR TVS on VBUS. An AMS1117-3.3 makes 3.3 V and a TLV70012 makes the 1.2 V core, and a ferrite bead filters the PLL supply. A 25 MHz oscillator drives the global buffer GBIN1, a W25Q128JVSIQ SPI flash holds the bitstream, and a 6-pin header lets an external programmer write the flash. A 12-pin header carries 3.3 V, ground and four FPGA I/O through 100 Ω resistors, with no protection device. The board has four status LEDs, five bottom-side test points and two M2.5 mounting holes.",
+    renderAlt:
+      "Ray-traced 3D view of a green circuit board with a large square BGA chip in the middle, a 12-pin header along the top edge, an 8-pin flash chip on the right, a USB-C receptacle at the bottom left corner, a 6-pin header and several small regulators at the bottom, and two mounting holes",
+    stats: [
+      { label: "Overall size", value: "59.9 × 43.5 mm" },
+      { label: "Layers", value: "6" },
+      { label: "Nets routed", value: "31 of 31" },
+      { label: "KiCad DRC", value: "0 errors, 2 warnings" },
+    ],
+    prompt: {
+      summary:
+        "A six-layer iCE40HX4K BGA node with a power-only USB-C input, an SPI boot flash and a programming header, where every claim must be true and measured.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
+    },
+    model: "Not recorded: the board README says an AI agent drove `synth mcp`, and the model is not named in the package",
+    keyParts: ["iCE40HX4K", "AMS1117"],
+    tools: [
+      { name: "Synth MCP", use: "design, validation and export of the board through `synth mcp`" },
+      { name: "Manufacturer datasheets", use: "Lattice, Winbond, TI, Nexperia and AMS1117 datasheets, cited in the board README" },
+      { name: "Command line", use: "kicad-cli DRC, ERC, 3D render and GLB export, and the SVG exports for this page. These did not go through MCP." },
+    ],
+    parts: [
+      { ref: "U1", name: "Lattice iCE40HX4K-BG121", role: "FPGA, 121-ball 0.8 mm BGA, escaped under the pads; every supply ball decoupled; VPP_FAST unconnected" },
+      { ref: "U2", name: "Winbond W25Q128JVSIQ", role: "128 Mbit SPI boot flash, SOIC-8 208 mil; holds the 135,183 byte bitstream" },
+      { ref: "U3", name: "AMS1117-3.3", role: "3.3 V linear regulator from the 5 V rail, with four 10 µF capacitors" },
+      { ref: "U4", name: "TI TLV70012DDCR", role: "1.2 V core regulator, TSOT-23-5" },
+      { ref: "FB1", name: "Murata BLM18AG601SN1D", role: "Ferrite bead on the PLL supply VCCPLL" },
+      { ref: "X1", name: "25 MHz oscillator", role: "On global buffer input GBIN1; the iCE40HX has no internal oscillator" },
+      { ref: "J1", name: "TYPE-C-31-M-12", role: "Power-only USB-C receptacle, 5 V from VBUS, on the left edge" },
+      { ref: "R_CC1 R_CC2", name: "5.1 kΩ resistors", role: "CC pull-downs" },
+      { ref: "D8 D9", name: "TI TPD1E10B06", role: "Bidirectional TVS diodes on CC1 and CC2, with no rail connection" },
+      { ref: "F1", name: "Bourns MF-NSMF050-2", role: "Resettable fuse, 0.5 A hold, 1 A trip, 13.2 V" },
+      { ref: "D1", name: "Nexperia PTVS6V0S1UR", role: "TVS on VBUS: 6.0 V standoff, 10.3 V clamp" },
+      { ref: "J2", name: "6-pin header", role: "Programming header: CFG_SS_B, CFG_SCK, CFG_SDI, CFG_SDO, CRESET_B, ground. It has no 3.3 V pin" },
+      { ref: "J3", name: "12-pin header", role: "3.3 V, ground and four FPGA I/O through 100 Ω series resistors; no protection device" },
+      { ref: "Q2 and four LEDs", name: "AO3400A and 0603 LEDs", role: "CDONE drives its LED through Q2, so the open-drain net sees only a gate; four LEDs in one row" },
+      { ref: "TP1 to TP5", name: "Test points", role: "5 V, 3.3 V, 1.2 V, CDONE and CRESET_B, all on the bottom side" },
+      { ref: "H1 H2", name: "M2.5 mounting holes", role: "Opposite corners, each 4.0 mm from its two board edges" },
+    ],
+    source: { file: "ice40_bga_node.synth" },
+    schematicAlt:
+      "Schematic of the board: USB-C power entry and protection, the 3.3 V and 1.2 V regulators, the iCE40HX4K FPGA with its decoupling, the SPI flash and programming header, the clock and the status LEDs",
+    layers: [
+      { id: "top", label: "Top", file: "layer-top.svg", alt: "Top copper layer F.Cu: a ground pour, tracks and pads around the BGA FPGA, the flash, the regulators, the USB-C receptacle and the headers, with the board outline", note: "Top copper (F.Cu) and the board outline." },
+      { id: "inner1", label: "Inner 1", file: "layer-inner1.svg", alt: "Inner copper layer 1: a +3V3 zone with openings around the vias", note: "Inner layer 1 (In1.Cu): a +3V3 zone." },
+      { id: "inner2", label: "Inner 2", file: "layer-inner2.svg", alt: "Inner copper layer 2: a +3V3 zone with openings around the vias", note: "Inner layer 2 (In2.Cu): a +3V3 zone." },
+      { id: "inner3", label: "Inner 3", file: "layer-inner3.svg", alt: "Inner copper layer 3: a +3V3 zone with openings around the vias", note: "Inner layer 3 (In3.Cu): a +3V3 zone." },
+      { id: "inner4", label: "Inner 4", file: "layer-inner4.svg", alt: "Inner copper layer 4: a +3V3 zone with openings around the vias", note: "Inner layer 4 (In4.Cu): a +3V3 zone." },
+      { id: "bottom", label: "Bottom", file: "layer-bottom.svg", alt: "Bottom copper layer B.Cu seen from below: a ground pour, tracks, the test points and the through-hole header pads", note: "Bottom copper (B.Cu), seen from below, so it is mirrored." },
+    ],
+    assets: {
+      glb: "ice40-bga-node.glb",
+      render: "render-3d.png",
+      schematic: "schematic.svg",
+    },
+    files: [
+      { label: "Design source", path: "ice40_bga_node.synth", note: "The .synth file Synth compiles" },
+      { label: "Placement layout", path: "ice40_bga_node.placement.layout.toml", note: "Where each part sits on the board, in board millimetres" },
+      { label: "KiCad PCB", path: "kicad/ice40_bga_node.kicad_pcb", note: "Routed board" },
+      { label: "KiCad schematic", path: "kicad/ice40_bga_node.kicad_sch", note: "Generated sheet" },
+      { label: "KiCad project", path: "kicad/ice40_bga_node.kicad_pro", note: "Project settings" },
+      { label: "KiCad custom rules", path: "kicad/ice40_bga_node.kicad_dru", note: "Lowers the via and annular-ring floors for vias inside the courtyard of U1 only" },
+      { label: "Bill of materials", path: "fab/bom.csv", note: "Reference, value, footprint, manufacturer, MPN, rating, order number and sourcing status" },
+      { label: "Pick-and-place", path: "fab/cpl.csv", note: "Part positions for assembly" },
+      { label: "Gerbers", path: "fab/gerbers.zip", note: "The committed Gerber and drill package" },
+      { label: "3D model", path: "ice40-bga-node.glb", note: "Binary glTF, as shown in the viewer" },
+      { label: "3D model (STEP)", path: "models/ice40_bga_node.step", note: "The board as a STEP assembly, for CAD and enclosure work. Part models that KiCad's library has are not included" },
+      { label: "Extra 3D models", path: "models/TYPE-C-31-M-12.step", note: "The J1 model the KiCad library lacks; models/ also holds the X1 oscillator and test-point models" },
+      { label: "Design-rule check", path: "reports/ice40_bga_node.kicad-drc.json", note: "KiCad 10.0.8 DRC report for the board" },
+      { label: "Schematic ERC", path: "reports/ice40_bga_node.kicad-erc.json", note: "KiCad 10.0.8 ERC report for the schematic" },
+      { label: "Qualification status", path: "QUALIFICATION.md", note: "What was checked, what was not, and the review state" },
+      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

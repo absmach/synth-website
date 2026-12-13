@@ -1160,7 +1160,7 @@ html:has(dialog[open]) {
   gap: 1rem 2rem;
   margin: 1.25rem 0 0;
 }
-.sc-status-lists h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.sc-status-lists h3 { margin: 0 0 0.4rem; font-size: 1rem; font-weight: 600; }
 .sc-status-lists ul { margin: 0; padding-left: 1.1rem; }
 .sc-status-lists li { margin: 0 0 0.35rem; }
 .sc-status-lists .sc-status-more { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; opacity: 0.8; }
@@ -1170,7 +1170,8 @@ html:has(dialog[open]) {
 }
 
 /* The four Synth classes, explained above the board cards. */
-.sc-classes { margin: 0 0 1.25rem; font-size: 0.95rem; }
+.sc-classes { margin: 0 0 1.5rem; padding: 1rem 1.25rem; font-size: 0.95rem; border: 1px solid var(--line, rgba(127, 127, 127, 0.3)); border-left-width: 3px; border-radius: 8px; }
+.sc-classes strong { font-weight: 600; }
 .sc-classes p { margin: 0 0 0.5rem; }
 .sc-classes ul { margin: 0; padding-left: 1.1rem; }
 .sc-classes li { margin: 0 0 0.25rem; }

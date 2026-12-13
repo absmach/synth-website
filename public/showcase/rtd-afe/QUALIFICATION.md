@@ -239,7 +239,7 @@ warnings. They are not part of the DRC acceptance bar, but they are not hidden:
 JLCDFM on the Gerbers of this board (2026-11-04) reports:
 
 - **Slot width check, 4 danger items.** These are the four shield slots of J1 (TYPE-C-31-M-12, LCSC C165948), drilled 0.60 x 1.70 mm (two) and 0.60 x 1.20 mm (two) with 0.90 mm pads. The Korean Hroparts datasheet "Recommended P.C.B. layout (component side)" shows the same 0.60 mm slot, 0.90 mm pad and 1.70 mm drill length, with a layout tolerance of +/- 0.05 mm. The KiCad library footprint matches the datasheet, so the slots are left at 0.60 mm. JLCDFM's danger threshold for slot width is below 0.61 mm; the flag is a generic fabrication limit and is accepted here. If JLCPCB engineering queries the slots, the answer is this datasheet dimension.
-- **Trace width, 72 warnings (0.13 mm).** These are the router's default 0.127 mm (5 mil) signal width, which JLCDFM rates as a warning below 0.13 mm. JLCPCB's stated minimum trace width for this stackup is lower, so the board is manufacturable; the warnings are not changed.
+- **Trace width, 72 warnings (0.13 mm).** These are the router's default 0.127 mm (5 mil) signal width, which JLCDFM rates as a warning below 0.13 mm. JLCPCB's stated minimum trace width for this stackup is lower, so these warnings alone do not stop manufacture; the warnings are not changed. No fab house has reviewed the Gerbers, BOM or placement files, and the fine-pitch parts need a capability check.
 
 ## Per-part datasheet review
 
@@ -377,8 +377,8 @@ Nothing below is signed off. The list is deliberately blunt.
   `images/` now use the GrabCAD HRO TYPE-C-31-M-12 model in `../models/` (offset and
   source in `../models/README.md`), rendered from a scratch copy of the board. Still
   open: the committed `kicad_pcb` names the old placeholder path at
-  `/usr/share/kicad/...` (the exporter has no custom-model path), and the website PR
-  has no USB-C body at all. The placeholder block in `agent-run/step-models/` is
+  `/usr/share/kicad/...` (the exporter has no custom-model path). The website's
+  render, GLB and STEP show the USB-C body from the GrabCAD model, made on that scratch copy. The placeholder block in `agent-run/step-models/` is
   historical.
 - **C_DVB reference label was cut by the board edge (review comment, fixed)**:
   the label now sits at (+1.5, -2.2) mm from C_DVB, set by `[labels.C_DVB]` in

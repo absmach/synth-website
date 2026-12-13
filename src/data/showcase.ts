@@ -234,7 +234,7 @@ export const boards: Board[] = [
   {
     slug: "rtd-afe",
     title: "PT100 4-wire RTD front end",
-    tagline: "A 24-bit thermometer input on one ground plane.",
+    tagline: "A PT100 front end with a 24-bit ADC on one ground plane.",
     status: `Engineering draft. Not fabricated, not powered, not tested on hardware. Reviewed by ${reviewedBy} at the part level; the SI/PI/RF review is open.`,
     qualification: {
       text: "This is an engineering draft and a showcase artifact, not a completed Class-B qualification. The routing, the KiCad checks and the qualification-matrix row are published, but the analog accuracy, the SI/PI/RF review, EMC, thermal and fabrication checks are open. Synth's release gate passing is not a qualification.",
@@ -262,7 +262,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A 4-wire PT100 front end with a 24-bit ADS124S08, a REF5025 absolute reference and an RP2350A USB-C readout on one GND plane, where every claim must be true and measured.",
-      note: "There is no single prompt: the board was built by agents in stages, with hand review and routing rounds. The prompt below is a cleaned, self-contained version of those briefs, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and it describes the published board: the briefs asked for a split ground, but the published board uses one GND plane because the split left isolated pours on the router. A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "opencode with DeepSeek, in staged sessions, with hand review",
     keyParts: ["ADS124S08", "REF5025", "RP2350"],
@@ -374,7 +374,7 @@ export const boards: Board[] = [
       { label: "Release gate result", path: "reports/release.json", note: "Synth's source and routing release record" },
       { label: "Qualification matrix", path: "QUALIFICATION.md", note: "What was checked, what was not, and what is open. Published as merged; the Gerber, drill, pick-and-place and image files live in absmach/synth#573" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip. Regenerated for this folder; the matrix's hash paragraph describes the Synth repository copy" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

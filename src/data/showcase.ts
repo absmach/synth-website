@@ -263,7 +263,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A six-layer Raspberry Pi CM4 carrier with a 200-pin module interface, GbE, a four-port USB 2.0 hub, HDMI0, microSD, two FFC connectors, a 40-pin GPIO header, an RTC and a 12 V to 5 V and 3.3 V power chain, where every claim must be true and measured.",
-      note: "There is no single prompt: the board was built in agent sessions and then changed by review rounds, including a placement rework, removal of the 1.8 V stage and moving the test points to the back. The prompt below is a cleaned, self-contained version of that brief, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and a different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
     },
     model: "Synth MCP agent sessions (model not recorded in the board folder), with hand review",
     keyParts: ["CM4", "USB2514B", "TPS2553", "LMR33640", "LMR38010"],
@@ -395,7 +395,7 @@ export const boards: Board[] = [
       { label: "3D model (STEP)", path: "cm4_carrier.step", note: "The whole board with the custom models embedded, for CAD and enclosure work" },
       { label: "Model sources and terms", path: "models/README.md", note: "Where the five custom 3D models came from and how they are aligned" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip. Regenerated for this folder" },
-      { label: "Prompt", path: "prompt.md", note: "A cleaned version you can run yourself" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],
   },
 ];

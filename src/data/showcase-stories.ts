@@ -51,4 +51,9 @@ export const stories: Record<string, Story> = {
       "Design an FPGA board that drives four TMDS-style pairs to an HDMI Type-A connector on six layers, with DDC level shifting, a hot-plug-detect divider and an SPI boot flash. The interface is DVI-style, not HDMI-compliant.",
     variations: ["Add a header for spare I/O", "Add an SD card slot", "Add a second status LED bank"],
   },
+  "rtd-afe": {
+    starter:
+      "Design a four-wire PT100 temperature front end: a 24-bit delta-sigma ADC with a precision 2.5 V reference, read out by an RP2350 over USB-C. Use four layers and one ground plane, and give me the KiCad project.",
+    variations: ["Add a second RTD channel", "Add a thermocouple input", "Fit the board into 35 x 40 mm"],
+  },
 };

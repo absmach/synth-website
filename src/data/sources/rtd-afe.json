@@ -1,0 +1,25 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-b/rtd-afe",
+  "files": {
+    "README.md": "README.md",
+    "kicad/bom.csv": "fab/bom.csv",
+    "kicad/rtd_afe.kicad_dru": "kicad/rtd_afe.kicad_dru",
+    "kicad/rtd_afe.kicad_pcb": "kicad/rtd_afe.kicad_pcb",
+    "kicad/rtd_afe.kicad_pro": "kicad/rtd_afe.kicad_pro",
+    "kicad/rtd_afe.kicad_sch": "kicad/rtd_afe.kicad_sch",
+    "kicad/rtd_afe.kicad_sym": "kicad/rtd_afe.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "prompt.md": "PROMPT.md",
+    "rtd_afe.placement.layout.toml": "rtd_afe.placement.layout.toml",
+    "rtd_afe.step": "models/rtd_afe.step",
+    "rtd_afe.synth": "rtd_afe.synth"
+  },
+  "derived_from": {
+    "kicad/rtd_afe.kicad_pcb": "4abfa9ef1bfad4e9be0c44d73c4641518a14e48c91e088a01dc8a549362dd3a5",
+    "kicad/rtd_afe.kicad_sch": "4b141a8d25403fd972d9f8ecbf11a0098fa81dde9c7a3fec9c34153fcff6efc2",
+    "README.md": "03794373b37b5b0f5268c72e7997d6c795bae39f1632fa5763df4b59f181ef5d",
+    "kicad/bom.csv": "b71ac3bc21cf717a9d85217f426df111cc216cbda6c64c1397066a5ad0d23fd9"
+  }
+}

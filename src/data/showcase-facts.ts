@@ -271,4 +271,26 @@ export const facts: Record<string, Facts> = {
       },
     ],
   },
+  "rtd-afe": {
+    use: `**Built for the bench or lab.** A four-wire PT100 front end with a USB readout.
+
+**Not built for** use as an instrument, a product or a safety function.
+
+**Good to know**
+
+- There is no calibration and no error budget, so the board's measurement accuracy is not established.
+- The USB input has no fuse, TVS or reverse-polarity protection, and the connector shield is tied to ground.
+- One ground plane runs on all four layers. The analog parts sit on one side and the digital parts on the other.`,
+    glance: [
+      ["Board", "40.0 × 44.2 mm, 4 layers, 40 nets, all routed"],
+      ["Input", "USB-C, 5 V from the host"],
+      ["Sensor", "A four-wire PT100 on a 4-pin header (F+, S+, S-, F-)"],
+      ["Main parts", "TI ADS124S08 24-bit ADC, TI REF5025 2.5 V reference, RP2350A microcontroller, W25Q128 flash, LP5907 3.3 V regulator"],
+      ["Ground", "One GND plane on all four layers"],
+    ],
+    rails: [
+      { rail: "3.3 V", madeBy: "LP5907 regulator from VBUS", feeds: "The microcontroller, flash and the analog supply" },
+      { rail: "Analog 3.3 V", madeBy: "3.3 V through a ferrite bead", feeds: "The ADC and the 2.5 V reference" },
+    ],
+  },
 };

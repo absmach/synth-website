@@ -153,4 +153,19 @@ export const statuses: Record<string, BoardStatus> = {
       "A powered display can back-power the FPGA while the board is off.",
     ],
   },
+  "rtd-afe": {
+    cls: "B",
+    label: "Synth Class B engineering draft",
+    status:
+      "A routed design that passes the KiCad checks. It has not been built, calibrated or measured, and Synth Class B qualification is not claimed as complete: the analog review is open.",
+    checked: [
+      "KiCad design-rule check: 0 errors, 0 warnings, all 40 nets connected.",
+      "KiCad schematic check: 0 errors, 1 library warning (the REF5025 symbol).",
+    ],
+    open: [
+      "No calibration or error budget, so measurement accuracy is not established.",
+      "The USB input has no fuse, TVS or reverse-polarity protection.",
+      "No fab house has reviewed the Gerbers, BOM or placement files.",
+    ],
+  },
 };

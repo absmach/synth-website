@@ -1,0 +1,14 @@
+# Fetched from absmach/synth by scripts/sync-showcase-sources.mjs
+/SHA256SUMS
+/README.md
+/kicad/bom.csv
+/kicad/rtd_afe.kicad_dru
+/kicad/rtd_afe.kicad_pcb
+/kicad/rtd_afe.kicad_pro
+/kicad/rtd_afe.kicad_sch
+/kicad/rtd_afe.kicad_sym
+/kicad/sym-lib-table
+/prompt.md
+/rtd_afe.placement.layout.toml
+/rtd_afe.step
+/rtd_afe.synth

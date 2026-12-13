@@ -74,4 +74,9 @@ export const extras: Record<string, Extras> = {
       "An export without `requires via_in_pad` leaves +3V3 open at U3 pin 131 and does not release (absmach/synth#512), so the source declares it.",
     ],
   },
+  "rtd-afe": {
+    category: "Sensing and control",
+    excerpt: { file: "rtd_afe.synth", group: "ADC" },
+    found: [],
+  },
 };

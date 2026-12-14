@@ -1,0 +1,32 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-d/estop-negative",
+  "files": {
+    "prompt.md": "PROMPT.md",
+    "README.md": "README.md",
+    "estop_baseline.placement.layout.toml": "estop_baseline.placement.layout.toml",
+    "estop_baseline.synth": "estop_baseline.synth",
+    "fab/bom.csv": "fab/bom.csv",
+    "fab/cpl.csv": "fab/cpl.csv",
+    "fab/gerbers.zip": "fab/gerbers.zip",
+    "kicad/estop_baseline.kicad_dru": "kicad/estop_baseline.kicad_dru",
+    "kicad/estop_baseline.kicad_pcb": "kicad/estop_baseline.kicad_pcb",
+    "kicad/estop_baseline.kicad_pro": "kicad/estop_baseline.kicad_pro",
+    "kicad/estop_baseline.kicad_sch": "kicad/estop_baseline.kicad_sch",
+    "kicad/estop_baseline.kicad_sym": "kicad/estop_baseline.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/estop_baseline.step": "models/estop_baseline.step",
+    "schematic.svg": "images/schematic.svg",
+    "render-3d.png": "images/top.png",
+    "estop-negative.glb": "models/estop_baseline.glb",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg"
+  },
+  "derived_from": {
+    "kicad/estop_baseline.kicad_pcb": "61cd7c9b6640c6a8667ac73e04219e798780eef1f645513bf6f15d68a90ea756",
+    "kicad/estop_baseline.kicad_sch": "de72242cb7a30387c314b032d5bfe65c0620333b860ae6f3743a0c7206144a91",
+    "README.md": "4d36214ed516653b16908a7a2d7751085e42c3224830d82cb0499c289609721a",
+    "fab/bom.csv": "8cf08b12bbd0e6330ea41df76a5908513df6742a48616181d8e1fedad66e0465"
+  }
+}

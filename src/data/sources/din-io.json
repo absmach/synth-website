@@ -1,0 +1,34 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-d/din-io",
+  "files": {
+    "prompt.md": "PROMPT.md",
+    "README.md": "README.md",
+    "din_io.placement.layout.toml": "din_io.placement.layout.toml",
+    "din_io.synth": "din_io.synth",
+    "fab/bom.csv": "fab/bom.csv",
+    "fab/cpl.csv": "fab/cpl.csv",
+    "fab/gerbers.zip": "fab/gerbers.zip",
+    "kicad/din_io.kicad_dru": "kicad/din_io.kicad_dru",
+    "kicad/din_io.kicad_pcb": "kicad/din_io.kicad_pcb",
+    "kicad/din_io.kicad_pro": "kicad/din_io.kicad_pro",
+    "kicad/din_io.kicad_sch": "kicad/din_io.kicad_sch",
+    "kicad/din_io.kicad_sym": "kicad/din_io.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/din_io.step": "models/din_io.step",
+    "schematic.svg": "images/schematic.svg",
+    "render-3d.png": "images/top.png",
+    "din-io.glb": "models/din_io.glb",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg"
+  },
+  "derived_from": {
+    "kicad/din_io.kicad_pcb": "1a802d7c71a0abc1a665e91ff230b2d3ed315cc854bdc08d629b970dfaa51dd6",
+    "kicad/din_io.kicad_sch": "16bcd13ef70385f9c4bd43e704fb51a0d790ede595f384f9c89f8412365e2ce5",
+    "README.md": "6737be347a9807c9509818b736e7c10188182957f973cdbbfb7d92c5997721ca",
+    "fab/bom.csv": "8ca2b3b3f905210380f6a03a96531aa0095ccf01c335446bac045dd7f12c43f7"
+  }
+}

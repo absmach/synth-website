@@ -169,7 +169,7 @@ for (const b of boards) {
     }
     if (!page.includes("Sammy Oina and Rodney Osodo")) fail(`${where}: page does not name the reviewers`);
     if (!/What we asked Synth/.test(page)) fail(`${where}: page has no "What we asked Synth" block`);
-    if (!/The source behind one box of the schematic/.test(page)) fail(`${where}: page has no source excerpt (check the group name in src/data/showcase-extras.ts)`);
+    if (/^\s*group "/m.test(read(join(dir, b.source.file)) ?? "") && !/The source behind one box of the schematic/.test(page)) fail(`${where}: page has no source excerpt (check the group name in src/data/showcase-extras.ts)`);
     if (!new RegExp(`<a [^>]*href="[^"]*${b.slug}-files\\.zip"[^>]*\\bdownload\\b`).test(page)) fail(`${where}: no download link for the zip`);
     for (const para of (licenseNotes ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
       if (!page.includes(para.slice(0, 40))) fail(`${where}: page does not show the license note: "${para.slice(0, 40)}..."`);

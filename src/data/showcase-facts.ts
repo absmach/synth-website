@@ -225,4 +225,104 @@ export const facts: Record<string, Facts> = {
       },
     ],
   },
+  "ble-node": {
+    use: `**Built for the bench.** Evaluating a Bluetooth LE sensor node: radio, sensor readout and USB debug on one small board.
+
+**Not built for** a finished product. The antenna match is untuned and no radio measurement exists.
+
+**Good to know**
+
+- The antenna pi-network values are from Nordic's evaluation board and must be re-tuned on this PCB; C_AM2 is not populated.
+- Power is USB-C only, through a 3.3 V regulator.`,
+    glance: [
+      ["Board", "54.5 × 49 mm overall (10 mm antenna tab), 4 layers, 23 nets, all routed"],
+      ["Radio", "Bluetooth LE from an nRF52840 to a chip antenna"],
+      ["Sensor", "Bosch BME280 (temperature, humidity, pressure) on I2C"],
+      ["Power", "USB-C, 3.3 V regulator"],
+      ["Debug", "SWD header and reset button"],
+    ],
+    rails: [
+      { rail: "3.3 V", madeBy: "LP5907 regulator from USB VBUS", feeds: "The nRF52840 VDD and the BME280" },
+    ],
+  },
+  "rtd-afe": {
+    use: `**Built for the bench.** Evaluating a precision temperature signal chain: four-wire PT100 in, digital readings out over USB-C.
+
+**Not built for** a calibrated instrument. Nothing has been measured yet.
+
+**Good to know**
+
+- The reference is absolute (REF5025), so IDAC accuracy and drift limit the measurement unless firmware calibrates them.
+- One ground plane, no AGND/DGND split; the analog rail is filtered by a ferrite bead.`,
+    glance: [
+      ["Board", "40.0 × 44.2 mm, 4 layers, 40 nets"],
+      ["Input", "Four-wire PT100 through a 2 k filter network"],
+      ["Converter", "ADS124S08 ADC with REF5025 2.5 V reference"],
+      ["Host", "RP2350 reading the ADC over USB-C"],
+    ],
+    rails: [
+      { rail: "3.3 V", madeBy: "LP5907 regulator from USB VBUS", feeds: "The RP2350 and digital side" },
+      { rail: "+3V3A", madeBy: "Ferrite bead from the 3.3 V rail", feeds: "The ADC and reference analog supply" },
+    ],
+  },
+  "cm4-carrier": {
+    use: `**Built to test Synth** on a 200-pin module interface and a multi-rail power chain, and as a bench carrier for a Compute Module 4.
+
+**Not built for** production. It has not been powered, and the route cannot be re-run on current main.
+
+**Good to know**
+
+- Power-up sequencing and power-good timing are designed in but not simulated; no regulator has a SPICE model here.
+- The HDI via-in-pad fill is unconfirmed with the manufacturer.`,
+    glance: [
+      ["Board", "100 × 80 mm, 6 layers (HDI), 156 nets"],
+      ["Module", "Raspberry Pi CM4 on two 100-pin connectors"],
+      ["Interfaces", "Gigabit Ethernet, 4-port USB hub, HDMI0, microSD, CAM0/DSI0 FFCs, 40-pin GPIO"],
+      ["Power", "12 V in; 5 V/3 A and 3.3 V/1 A bucks"],
+    ],
+    rails: [
+      { rail: "5 V", madeBy: "LMR33640 buck (3 A) from the protected 12 V input", feeds: "The CM4 and the USB hub downstream rails" },
+      { rail: "3.3 V", madeBy: "LMR38010 buck (1 A)", feeds: "The CM4 IO and carrier logic" },
+    ],
+  },
+  "din-io": {
+    use: `**Built for a bench control panel** on a 24 V DIN rail: digital and analog field signals into an STM32, RS-485 out.
+
+**Not built for** isolated or safety-related inputs. The digital and analog inputs share ground with the logic.
+
+**Good to know**
+
+- The entry protection is sized from datasheets; the board is not surge-tested.
+- Most parts are on the bottom side; headers sit 2.5 mm from the board edges.`,
+    glance: [
+      ["Board", "90 × 36 mm, 4 layers, double-sided, 76 nets"],
+      ["Inputs", "8 × 24 V digital, 2 × 4–20 mA analog"],
+      ["Outputs", "4 × 24 V high-side"],
+      ["Comms", "RS-485 plus SWD/UART service"],
+      ["Power", "24 V in; 5 V buck and 3.3 V regulator"],
+    ],
+    rails: [
+      { rail: "5 V", madeBy: "LMR38010 buck from the protected 24 V entry", feeds: "The field outputs and RS-485 transceiver" },
+      { rail: "3.3 V", madeBy: "LP5907 regulator", feeds: "The STM32G030" },
+    ],
+  },
+  "estop-negative": {
+    use: `**Built as a claim fixture.** It exists to prove Synth's gate rejects an unsupported safety claim on a plausible-looking design.
+
+**Not built for any safety function.** Do not wire this into anything that protects people or equipment.
+
+**Good to know**
+
+- There is no programming header; the bench fixture waives the programming-pin gate for U1 and U2.
+- Either processor can drop SAFE_OUT through its relay; both must agree to assert it.`,
+    glance: [
+      ["Board", "60 × 40 mm, 2 layers, 18 nets, all connected"],
+      ["Processors", "2 × STM32G030K8 cross-checking, one as watchdog"],
+      ["Output", "SAFE_OUT through two series relay contacts"],
+      ["Power", "3.3 V header"],
+    ],
+    rails: [
+      { rail: "3.3 V", madeBy: "Header input J1", feeds: "Both processors and the relay coils (through their drivers)" },
+    ],
+  },
 };

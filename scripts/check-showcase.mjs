@@ -51,7 +51,7 @@ for (const b of boards) {
   for (const bd of facts[b.slug]?.budgets ?? []) {
     for (const row of bd.rows) if (!(Number.isFinite(row.value) && Number.isFinite(row.limit) && row.limit > 0)) fail(`${where}: budget row "${row.label}" needs a number and a positive limit`);
   }
-  if (facts[b.slug]?.diagram && !existsSync(join(root, "public/showcase", b.slug, facts[b.slug].diagram.file))) fail(`${where}: block diagram ${facts[b.slug].diagram.file} is missing`);
+  
   if (!text(stories[b.slug]?.starter) || !list(stories[b.slug]?.variations)) fail(`${where}: no story (starting prompt and variations) in src/data/showcase-stories.ts`);
   if (!Array.isArray(b.layers) || b.layers.length < 1) fail(`${where}: expected at least one copper layer`);
   for (const l of b.layers ?? []) {

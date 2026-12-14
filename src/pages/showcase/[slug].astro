@@ -54,7 +54,6 @@ const zipFile = `${board.slug}-files.zip`;
 const lineage = [
   { id: "story", label: "The story" },
   { id: "glance", label: "At a glance" },
-  ...(allFacts[board.slug]?.diagram ? [{ id: "fits", label: "How it fits together" }] : []),
   { id: "schematic", label: "Schematic" },
   { id: "board", label: "Board" },
   { id: "files", label: "Files" },
@@ -232,18 +231,6 @@ const written = storyText ? renderStory(storyText, base) : null;
                 <p class="sc-budget-note">{bd.note}</p>
               </>
             ))}
-          </div>
-        </section>
-      )}
-
-      {facts?.diagram && (
-        <section id="fits" class="sc-section wrap" aria-labelledby="fits-title">
-          <div class="sc-side"><h2 id="fits-title">How it fits together</h2><p>The main blocks and how power and signals move.</p></div>
-          <div class="sc-body">
-            <figure class="sc-figure sc-diagram">
-              <img src={asset(facts.diagram.file)} alt={facts.diagram.alt} loading="lazy" />
-            </figure>
-            <p class="sc-status">Simplified from the design source. The <a class="sc-link" href="#schematic">schematic</a> has every connection.</p>
           </div>
         </section>
       )}

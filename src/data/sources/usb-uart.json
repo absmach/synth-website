@@ -1,6 +1,6 @@
 {
   "repo": "absmach/synth",
-  "ref": "showcase-board-assets",
+  "ref": "main",
   "dir": "qualification/class-b/usb-uart",
   "files": {
     "README.md": "README.md",

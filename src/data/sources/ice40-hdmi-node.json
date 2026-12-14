@@ -1,6 +1,6 @@
 {
   "repo": "absmach/synth",
-  "ref": "showcase-board-assets",
+  "ref": "main",
   "dir": "qualification/class-c/ice40-hdmi-node",
   "files": {
     "fab/bom.csv": "fab/bom.csv",

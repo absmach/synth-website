@@ -43,7 +43,7 @@ const faqs = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Synth is conversational PCB design for embedded teams. Describe a board, inspect the design, review engineering checks, and continue in KiCad." />
-    <meta name="theme-color" content="#fafbfe" />
+    <meta name="theme-color" content="#fafaf6" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <link rel="preload" href={`${base}fonts/dm-sans.ttf`} as="font" type="font/ttf" crossorigin />
@@ -108,7 +108,7 @@ const faqs = [
         <div class="sc-cards" data-cards>
           {boards.map(board => <a class="sc-card" data-category={extras[board.slug]?.category ?? ""} href={`${base}showcase/${board.slug}/`}>
             <div class="sc-card-image"><img src={`${base}showcase/${board.slug}/${board.assets.render}`} alt={board.renderAlt} width="1600" height="1100" loading="lazy" /></div>
-            <div class="sc-card-copy">{extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}<h3>{board.title}</h3><p>{board.tagline}</p>{statuses[board.slug] && <p class="sc-card-status">{statuses[board.slug].label}</p>}<p class="sc-card-facts">{board.stats.filter(s => s.label === "Overall size" || s.label === "Layers").map(s => `${s.label} ${s.value}`).join(" · ")}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
+            <div class="sc-card-copy">{extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}<h3>{board.title}</h3><p>{board.tagline}</p>{statuses[board.slug] && <p class="sc-card-status">{statuses[board.slug].label}</p>}<p class="sc-card-facts">{board.stats.filter(s => s.label === "Overall size" || s.label === "Layers").map(s => <span>{s.label} {s.value}</span>)}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
           </a>)}
         </div>
       </section>
@@ -140,7 +140,7 @@ const faqs = [
         <div class="wrap">
           <div class="section-heading split-heading"><div><p class="eyebrow">OPEN ENGINEERING UNDERNEATH</p><h2>A simple beginning.<br />A solid foundation.</h2></div><p class="heading-aside">The conversational experience builds on Synth’s open compiler and agent tools. The engineering is there to inspect, run, and make your own.</p></div>
           <div class="foundation-grid">
-            <article><span class="foundation-symbol" aria-hidden="true">{ }</span><h3>Readable circuit source.</h3><p>Parts, connections, and constraints live in .synth files. Inspect a design, review a diff, or keep it in Git.</p><a href={`${githubUrl}/tree/main/examples`}>Explore the examples <span aria-hidden="true">↗</span></a></article>
+            <article><span class="foundation-symbol" aria-hidden="true">{"{ }"}</span><h3>Readable circuit source.</h3><p>Parts, connections, and constraints live in .synth files. Inspect a design, review a diff, or keep it in Git.</p><a href={`${githubUrl}/tree/main/examples`}>Explore the examples <span aria-hidden="true">↗</span></a></article>
             <article><span class="foundation-symbol" aria-hidden="true">⌁</span><h3>Checks with useful answers.</h3><p>The compiler reports structured diagnostics that an engineer or agent can act on. Missing evidence stays visible.</p><a href={docsUrl}>Meet the compiler <span aria-hidden="true">↗</span></a></article>
             <article><span class="foundation-symbol" aria-hidden="true">↗</span><h3>A path into KiCad.</h3><p>The compiler exports native schematics, PCB layouts, and BOMs for inspection and downstream work.</p><a href={docsUrl}>Explore KiCad output <span aria-hidden="true">↗</span></a></article>
           </div>

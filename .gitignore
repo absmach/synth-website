@@ -2,5 +2,6 @@ node_modules/
 dist/
 .astro/
 .DS_Store
-public/showcase/*/*-files.zip
-public/showcase/*/kicad/*.kicad_prl
+# Showcase board files are fetched from Synth at build time by scripts/sync-showcase-sources.mjs
+# (website-only assets live in showcase-assets/ and are copied in by the sync).
+public/showcase/

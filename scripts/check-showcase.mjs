@@ -101,7 +101,7 @@ for (const b of boards) {
   // A board routed outside its own folder has no Synth routing or release record: it publishes none and claims no gate result.
   const hasRecords = record !== null || release !== null;
   if (routingFile && record === null) fail(`${where}: routing report ${routingFile} is listed but missing`);
-  if (!routingFile && release !== null) fail(`${where}: no routing report in files`);
+  if (!routingFile && release !== null) fail(`${where}: reports/release.json is published but no routing report is listed in files`);
   if (record !== null && /not fabricated/i.test(b.status) && JSON.parse(record).validation?.fabrication_ready !== false) {
     const gate = (b.checks ?? []).find((c) => c.label === "Release gate")?.value ?? "";
     if (!/fabrication_ready/.test(gate) || !/not a manufacturing sign-off/i.test(gate)) {
@@ -113,10 +113,15 @@ for (const b of boards) {
   const reportRevision = record ? JSON.parse(record).provenance?.source_revision : null;
   const releaseRevision = release ? JSON.parse(release).source_revision : null;
   // Some records carry no source_revision; the build is then the one QUALIFICATION.md names.
-  const documentedBuild = hasRecords && reportRevision == null && releaseRevision == null ? qual.match(new RegExp(`\\b${b.reportBuildRevision}[0-9a-f]*\\b`))?.[0] : null;
+  // Only look when a build revision is declared, and match a whole hex token so a prefix is not read out of a longer hash.
+  const declaredBuild = text(b.reportBuildRevision) ? b.reportBuildRevision : null;
+  const documentedBuild =
+    hasRecords && reportRevision == null && releaseRevision == null && declaredBuild
+      ? (qual.match(/\b[0-9a-f]{7,40}\b/g) ?? []).find((h) => h.startsWith(declaredBuild)) ?? null
+      : null;
   const publishedBuild = reportRevision ?? releaseRevision ?? documentedBuild;
-  if (hasRecords && (!publishedBuild || !publishedBuild.startsWith(b.reportBuildRevision ?? "\0"))) {
-    fail(`${where}: reportBuildRevision ${b.reportBuildRevision} is not the source_revision in the routing or release report (${publishedBuild})`);
+  if (hasRecords && !(declaredBuild && publishedBuild?.startsWith(declaredBuild))) {
+    fail(`${where}: reportBuildRevision ${b.reportBuildRevision ?? "(missing)"} is not the source_revision in the routing or release report (${publishedBuild ?? "none"})`);
   }
   for (const cited of new Set(qual.match(/reports\/[\w.-]+\.json/g) ?? [])) {
     if (!existsSync(join(dir, cited))) fail(`${where}: QUALIFICATION.md cites ${cited}, which is not published`);

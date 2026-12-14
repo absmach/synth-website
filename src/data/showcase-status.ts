@@ -79,7 +79,7 @@ export const statuses: Record<string, BoardStatus> = {
     status:
       "Passed Synth Class A design qualification: routing, design-rule and schematic checks, fabrication and assembly checks, sourcing, PCB review and mechanical review. It has not been built or tested on hardware.",
     checked: [
-      "KiCad design-rule check: 0 errors, 0 unconnected items, 57 warnings that the README accepts one by one.",
+      "KiCad design-rule check: 0 errors, 0 unconnected items, 0 warnings.",
       "KiCad schematic check: 0 errors, 1 warning (an intentional address strap).",
       "JLCPCB design check: 0 danger findings. 54 of 55 placed parts matched by part number; no order placed.",
     ],

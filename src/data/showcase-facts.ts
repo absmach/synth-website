@@ -271,4 +271,27 @@ export const facts: Record<string, Facts> = {
       },
     ],
   },
+  "cm4-carrier": {
+    use: `**Built for** interface and layout experiments around a Compute Module 4's 200-pin connector.
+
+**Not built for** use as a product. No module was fitted, and the board was not powered.
+
+**Good to know**
+
+- The input is 12 V only.
+- There is no signal-integrity, EMC or thermal measurement.
+- The route cannot be reproduced on current Synth: its router rejects the module connector's escape.`,
+    glance: [
+      ["Board", "100.0 × 80.0 mm, 6 layers, 156 nets, all routed"],
+      ["Module", "Raspberry Pi CM4 on two Hirose DF40C-100DS-0.4V(51) receptacles"],
+      ["Input", "12 V on a 2-pin JST XH, through a 2.6 A resettable fuse, a reverse-polarity P-FET and a TVS diode"],
+      ["Ports", "Gigabit Ethernet, four USB 2.0 ports on two stacked USB-A receptacles, HDMI, microSD, CAM0 and DSI0 connectors, a 40-pin GPIO header"],
+      ["Power", "An LMR33640 5 V buck (3 A) and an LMR38010 3.3 V buck (1 A), with power-good sequencing"],
+      ["Also on the board", "A PCF85063ATL real-time clock with a CR2032 holder, a fan header and ten test pads on the back"],
+    ],
+    rails: [
+      { rail: "5 V", madeBy: "LMR33640 buck from the 12 V input", feeds: "The module and the 5 V ports" },
+      { rail: "3.3 V", madeBy: "LMR38010 buck, after the 5 V stage is good", feeds: "The 3.3 V devices on the board" },
+    ],
+  },
 };

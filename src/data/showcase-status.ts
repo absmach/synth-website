@@ -153,4 +153,20 @@ export const statuses: Record<string, BoardStatus> = {
       "A powered display can back-power the FPGA while the board is off.",
     ],
   },
+  "cm4-carrier": {
+    cls: "D",
+    label: "Synth Class D engineering draft",
+    status:
+      "An experimental carrier, routed and clean in the KiCad design-rule check. It has not been built, powered or tested, and no module was fitted. Synth Class D qualification is not claimed: the simulation, signal-integrity, EMC, thermal, mechanical and fabrication reviews are open.",
+    checked: [
+      "KiCad design-rule check: 0 errors, 0 warnings, 0 unconnected items, all 156 nets connected.",
+      "KiCad schematic check: 0 errors, 2 warnings.",
+      "Regulator enable and feedback networks simulated: 5 pass, 0 fail.",
+    ],
+    open: [
+      "No signal-integrity, EMC or thermal result, and no module was fitted.",
+      "Synth's fabrication check is incomplete, and the route cannot be reproduced on current Synth.",
+      "Sourcing is incomplete: 33 BOM lines have no LCSC number.",
+    ],
+  },
 };

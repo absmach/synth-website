@@ -74,4 +74,11 @@ export const extras: Record<string, Extras> = {
       "An export without `requires via_in_pad` leaves +3V3 open at U3 pin 131 and does not release (absmach/synth#512), so the source declares it.",
     ],
   },
+  "cm4-carrier": {
+    category: "Compute",
+    excerpt: { file: "cm4_carrier.synth", group: "USB HUB" },
+    found: [
+      "`synth check --fab` is incomplete: the router rejects the U4 grid-array escape, so the committed route is one successful earlier run that current Synth cannot reproduce.",
+    ],
+  },
 };

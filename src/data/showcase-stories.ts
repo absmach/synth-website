@@ -51,4 +51,9 @@ export const stories: Record<string, Story> = {
       "Design an FPGA board that drives four TMDS-style pairs to an HDMI Type-A connector on six layers, with DDC level shifting, a hot-plug-detect divider and an SPI boot flash. The interface is DVI-style, not HDMI-compliant.",
     variations: ["Add a header for spare I/O", "Add an SD card slot", "Add a second status LED bank"],
   },
+  "cm4-carrier": {
+    starter:
+      "Design a carrier board for a Raspberry Pi Compute Module 4: Gigabit Ethernet, four USB 2.0 ports, HDMI, a microSD socket, camera and display connectors and a 40-pin GPIO header, powered from 12 V. Use six layers and give me the KiCad project.",
+    variations: ["Drop the camera and display connectors", "Use a 24 V input", "Add a second Ethernet port"],
+  },
 };

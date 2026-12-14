@@ -18,7 +18,8 @@
     "usb-uart.glb": "models/usb-uart.glb",
     "schematic.svg": "images/schematic.svg",
     "layer-top.svg": "images/layer-top.svg",
-    "layer-bottom.svg": "images/layer-bottom.svg"
+    "layer-bottom.svg": "images/layer-bottom.svg",
+    "render-3d.png": "images/top.png"
   },
   "derived_from": {
     "kicad/usb_uart.kicad_pcb": "881ae8349543e44cc1b4da7847152cb46610757ee40c5888e1ab259817d8652a",

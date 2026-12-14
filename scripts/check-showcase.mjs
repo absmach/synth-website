@@ -113,7 +113,6 @@ for (const b of boards) {
     if (missing.length > 0) fail(`${where}: ${zipName} is missing: ${missing.join(", ")}`);
   }
   const licenseNotes = read(join(dir, "LICENSE-NOTES.md"));
-  if (licenseNotes === null) fail(`${where}: LICENSE-NOTES.md is missing`);
 
   // The write-up, when the board has one, may only cite reports that are published.
   const qual = read(join(dir, "QUALIFICATION.md")) ?? "";

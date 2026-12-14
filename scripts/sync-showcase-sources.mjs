@@ -3,7 +3,7 @@
 // The files come from the repository's default branch, so a page always links the board as Synth has it now.
 // After fetching, this script writes each board's SHA256SUMS, because the files are not committed here.
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,23 +47,6 @@ for (const spec of specs) {
 }
 if (problems > 0) process.exit(1);
 
-// Website-only assets (renders, re-run KiCad reports, license notes) are committed under
-// showcase-assets/<slug>/ and copied into the staging folder, so public/showcase stays untracked.
-const assetsDir = join(root, "showcase-assets");
-let copied = 0;
-if (existsSync(assetsDir)) {
-  const walkAssets = (d, pre = "") =>
-    readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAssets(join(d, e.name), `${pre}${e.name}/`) : [`${pre}${e.name}`]));
-  for (const slug of readdirSync(assetsDir).filter((n) => !n.startsWith("."))) {
-    for (const rel of walkAssets(join(assetsDir, slug))) {
-      const target = join(showcase, slug, rel);
-      mkdirSync(dirname(target), { recursive: true });
-      copyFileSync(join(assetsDir, slug, rel), target);
-      copied++;
-    }
-  }
-}
-
 // SHA256SUMS lists every published file of a board except the zip and itself, as the check expects.
 const walk = (d, pre = "") =>
   readdirSync(d, { withFileTypes: true })
@@ -78,4 +61,4 @@ for (const spec of specs) {
     .map((f) => `${sha(readFileSync(join(dir, f)))}  ${f}`);
   writeFileSync(join(dir, "SHA256SUMS"), `${lines.join("\n")}\n`);
 }
-console.log(`sync ok: ${specs.length} board(s) from the Synth default branch, ${fetched} file(s) fetched or updated, ${copied} website asset(s) copied in`);
+console.log(`sync ok: ${specs.length} board(s) from the Synth default branch, ${fetched} file(s) fetched or updated`);

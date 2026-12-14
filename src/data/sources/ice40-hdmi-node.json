@@ -34,7 +34,8 @@
     "layer-inner2.svg": "images/layer-inner2.svg",
     "layer-inner3.svg": "images/layer-inner3.svg",
     "layer-inner4.svg": "images/layer-inner4.svg",
-    "layer-bottom.svg": "images/layer-bottom.svg"
+    "layer-bottom.svg": "images/layer-bottom.svg",
+    "render-3d.png": "images/top.png"
   },
   "derived_from": {
     "kicad/ice40_hdmi_node.kicad_pcb": "df57289525cece063258c478e3658819920be2a992c058efd41330fa3ebeca63",

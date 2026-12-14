@@ -22,7 +22,8 @@
     "layer-top.svg": "images/layer-top.svg",
     "layer-inner1.svg": "images/layer-inner1.svg",
     "layer-inner2.svg": "images/layer-inner2.svg",
-    "layer-bottom.svg": "images/layer-bottom.svg"
+    "layer-bottom.svg": "images/layer-bottom.svg",
+    "render-3d.png": "images/top.png"
   },
   "derived_from": {
     "kicad/buck.kicad_pcb": "efd57bbabbb2aeff642a3408e6d77cc8d9c1e66e076a6da227769dc4262d84b9",

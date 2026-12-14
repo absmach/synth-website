@@ -25,9 +25,9 @@
     "layer-bottom.svg": "images/layer-bottom.svg"
   },
   "derived_from": {
-    "kicad/buck.kicad_pcb": "669f204d379aae07209c20e01624d34c130eaa50a8ce41dc30a05618adf71b70",
-    "kicad/buck.kicad_sch": "078fb98137d1d2de70e459ae6eab2fd7c4025e97345a3db2e79aa44a9f9a6c9e",
-    "README.md": "389fccf8235c5c5036ffb2d809890cae4df0658500e3371420be9ca7748fb4a3",
-    "kicad/bom.csv": "41b77b5c34930618e888d7f02bb1633abd911ed2011d965bd58cbb71a9c2eda2"
+    "kicad/buck.kicad_pcb": "efd57bbabbb2aeff642a3408e6d77cc8d9c1e66e076a6da227769dc4262d84b9",
+    "kicad/buck.kicad_sch": "57a2b734e2ac12adce987462dcfbde37b6e8864d2ffd3b3e09521b02bc88ed5a",
+    "README.md": "5b22ce250c5092ad27ceeb0bd1bc4d736440a6e68e7c00a64921fe868372bdff",
+    "kicad/bom.csv": "01412b63bad85153fd82351394a31fca56ea71a86c3c1da8650341bd365badbc"
   }
 }

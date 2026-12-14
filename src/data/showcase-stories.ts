@@ -51,4 +51,29 @@ export const stories: Record<string, Story> = {
       "Design an FPGA board that drives four TMDS-style pairs to an HDMI Type-A connector on six layers, with DDC level shifting, a hot-plug-detect divider and an SPI boot flash. The interface is DVI-style, not HDMI-compliant.",
     variations: ["Add a header for spare I/O", "Add an SD card slot", "Add a second status LED bank"],
   },
+  "ble-node": {
+    starter:
+      "Design a BLE environment node around an nRF52840 reading a BME280 over I2C, powered over USB-C, with a chip antenna on a keepout tab, SWD debug and a reset button. Use four layers.",
+    variations: ["Swap the sensor for a different one", "Add a battery input", "Change the antenna feed to a meander"],
+  },
+  "rtd-afe": {
+    starter:
+      "Design a four-wire PT100 front end: a filtered input into an ADS124S08 ADC with a dedicated 2.5 V reference, read by an RP2350 and reported over USB-C. Use four layers and one ground plane.",
+    variations: ["Add a second PT100 input", "Change the filter corner", "Add terminal-block input connectors"],
+  },
+  "cm4-carrier": {
+    starter:
+      "Design a carrier for a Raspberry Pi Compute Module 4: Gigabit Ethernet, a four-port USB hub, HDMI, microSD, camera and display connectors, GPIO and an RTC, powered from 12 V with 5 V and 3.3 V bucks. Use six layers.",
+    variations: ["Add a second HDMI output", "PoE input for the Ethernet jack", "Shrink the board"],
+  },
+  "din-io": {
+    starter:
+      "Design a DIN-rail I/O module on an STM32G030: eight 24 V digital inputs, four high-side outputs, two 4-20 mA inputs and RS-485, powered from a protected 24 V entry. Use four layers, double-sided.",
+    variations: ["Add isolated inputs", "Add a second RS-485 port", "Add analog outputs"],
+  },
+  "estop-negative": {
+    starter:
+      "Design a bench fixture with two STM32G030 processors cross-checking each other, each driving a relay whose contacts sit in series, with feedback to the opposite processor. Use two layers, and make the safety claim gate reject any SIL claim on it.",
+    variations: ["Add a third relay channel", "Use a different processor pair", "Add a hardware watchdog input"],
+  },
 };

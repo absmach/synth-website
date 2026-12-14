@@ -74,4 +74,44 @@ export const extras: Record<string, Extras> = {
       "An export without `requires via_in_pad` leaves +3V3 open at U3 pin 131 and does not release (absmach/synth#512), so the source declares it.",
     ],
   },
+  "ble-node": {
+    category: "Sensing and control",
+    excerpt: { file: "ble_node.synth", group: "nRF52840 MCU" },
+    found: [
+      "The antenna pi-network uses evaluation-board values and must be re-tuned on this PCB; the XC2 layer change has no adjacent ground return via.",
+      "C_AM2, the antenna pi shunt, stays unpopulated until VNA tuning sets its value.",
+    ],
+  },
+  "rtd-afe": {
+    category: "Sensing and control",
+    excerpt: { file: "rtd_afe.synth", group: "ADC" },
+    found: [
+      "The reference is absolute, so IDAC accuracy and drift limit the measurement unless the firmware calibrates them; that trade is deliberate and recorded as an open accuracy item.",
+      "C_D is X7R because no stocked 0603 C0G 100 nF exists; the common-mode capacitors are C0G, so differential-to-common-mode conversion stays small.",
+    ],
+  },
+  "cm4-carrier": {
+    category: "Compute",
+    excerpt: { file: "cm4_carrier.synth", group: "CM4 MODULE" },
+    found: [
+      "The simulated checks are resistor networks only; no regulator has a SPICE model, so power-up sequencing is designed in, not simulated.",
+      "The custom 3D models for the jacks, sockets and module connectors came from EasyEDA/LCSC and the USB-A manufacturer; their offsets were checked by eye on renders, not measured.",
+    ],
+  },
+  "din-io": {
+    category: "Sensing and control",
+    excerpt: { file: "din_io.synth", group: "MCU" },
+    found: [
+      "The DFM run reports 502 findings including THT-to-SMD clearance dangers; JLCPCB's own DFM was not run, so manufacturability is not claimed from it.",
+      "Four parts have no reviewer, so the fab export needed --allow-unverified-parts.",
+    ],
+  },
+  "estop-negative": {
+    category: "Sensing and control",
+    excerpt: { file: "estop_baseline.synth", group: "RELAYS" },
+    found: [
+      "The baseline passes source and DRC gates, while the same board with a SIL claim is rejected (E-SYNTH-CLAIM-001) and the experimental variant is recorded untrusted — the gate, not the routing, is what this fixture tests.",
+      "There is no programming header, so the source waives the programming-pin gate on U1 and U2 for the bench fixture.",
+    ],
+  },
 };

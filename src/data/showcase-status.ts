@@ -153,4 +153,84 @@ export const statuses: Record<string, BoardStatus> = {
       "A powered display can back-power the FPGA while the board is off.",
     ],
   },
+  "ble-node": {
+    cls: "B",
+    label: "Synth Class B engineering draft",
+    status:
+      "A routed design that passes the KiCad checks. Synth Class B qualification is not claimed as complete: the antenna match is untuned and no radio or fabrication verification exists.",
+    checked: [
+      "KiCad design-rule check: 0 errors, 0 unconnected items, 3 warnings.",
+      "KiCad schematic check: 0 errors, 2 warnings.",
+      "All 23 nets routed on four layers.",
+    ],
+    open: [
+      "Antenna match, radiated performance and RF compliance are not verified; the pi values are evaluation-board values.",
+      "No fabrication run confirms the filled, capped vias or the impedance-controlled stackup.",
+      "USB ESD capacitance and VBUS bulk capacitance against the USB 2.0 budget are not verified.",
+    ],
+  },
+  "rtd-afe": {
+    cls: "B",
+    label: "Synth Class B engineering draft",
+    status:
+      "A routed design that passes the KiCad checks with identical schematic/board connectivity. Synth Class B qualification is not claimed as complete: analog accuracy and every measurement are unverified.",
+    checked: [
+      "KiCad design-rule check: 0 errors, 0 warnings, 0 unconnected items.",
+      "KiCad schematic check: 0 errors, 1 warning.",
+      "Schematic and board connectivity identical across 40 nets.",
+    ],
+    open: [
+      "Analog accuracy, noise, linearity and drift are not measured; the IDAC limits absolute accuracy until calibrated.",
+      "ESD, surge, reverse polarity and USB-C compliance are not verified.",
+      "No fabrication or assembly check; nothing was made, bought or measured.",
+    ],
+  },
+  "cm4-carrier": {
+    cls: "D",
+    label: "Synth Class D engineering draft",
+    status:
+      "A routed design that passes the KiCad checks. Synth Class D qualification is not complete: it has not been powered, and simulation, signal-integrity, EMC, thermal and fabrication reviews are still open.",
+    checked: [
+      "KiCad design-rule check: 0 errors, 0 warnings, 0 unconnected items.",
+      "KiCad schematic check: 0 errors, 2 warnings.",
+      "All 156 nets connected on six layers.",
+    ],
+    open: [
+      "Power-up sequencing is designed in, not simulated; nothing has been measured.",
+      "No eye diagram, TDR or compliance test for Ethernet, USB or HDMI.",
+      "HDI via-in-pad fill is unconfirmed, and the route cannot be re-run on current main.",
+    ],
+  },
+  "din-io": {
+    cls: "D",
+    label: "Synth Class D engineering draft",
+    status:
+      "A routed design that passes the KiCad checks. Synth Class D qualification is not complete: the DFM run is not a pass, the inputs are not isolated, and nothing was fabricated or tested.",
+    checked: [
+      "KiCad design-rule check: 0 errors, 0 unconnected items, 4 silkscreen warnings.",
+      "KiCad schematic check: 0 errors, 12 warnings.",
+      "All 76 nets connected on four layers.",
+    ],
+    open: [
+      "The DFM run is not a pass and JLCPCB's own DFM was not run.",
+      "Digital and analog inputs are not isolated; no creepage analysis beyond DRC.",
+      "No surge, burst, EMC or thermal test; warning dispositions are not signed off.",
+    ],
+  },
+  "estop-negative": {
+    cls: "D",
+    label: "Synth Class D engineering draft",
+    status:
+      "A routed bench fixture that passes the baseline source and DRC gates. No safety claim is made or accepted: Synth rejects an unsupported SIL claim on this design, and this board is not a certified safety product.",
+    checked: [
+      "KiCad design-rule check: 0 errors, 0 unconnected items, 0 warnings.",
+      "KiCad schematic check: 0 errors, 3 warnings.",
+      "All 18 nets connected; synth check returns READY for the baseline.",
+    ],
+    open: [
+      "No safety certification exists or is claimed; an unsupported SIL claim is rejected by the claim gate.",
+      "No programming header: the fixture waives the programming-pin gate on both processors.",
+      "Nothing was fabricated, powered or tested; the experimental variant is recorded as untrusted.",
+    ],
+  },
 };

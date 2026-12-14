@@ -1,0 +1,37 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-b/rtd-afe",
+  "files": {
+    "prompt.md": "PROMPT.md",
+    "README.md": "README.md",
+    "fab/bom.csv": "fab/bom.csv",
+    "fab/cpl.csv": "fab/cpl.csv",
+    "fab/gerbers.zip": "fab/gerbers.zip",
+    "kicad/rtd_afe.kicad_dru": "kicad/rtd_afe.kicad_dru",
+    "kicad/rtd_afe.kicad_pcb": "kicad/rtd_afe.kicad_pcb",
+    "kicad/rtd_afe.kicad_pro": "kicad/rtd_afe.kicad_pro",
+    "kicad/rtd_afe.kicad_sch": "kicad/rtd_afe.kicad_sch",
+    "kicad/rtd_afe.kicad_sym": "kicad/rtd_afe.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm.step": "models/QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm.step",
+    "models/Texas_RHB0032M_VQFN-32-1EP_5x5mm_P0.5mm_EP2.1x2.1mm.step": "models/Texas_RHB0032M_VQFN-32-1EP_5x5mm_P0.5mm_EP2.1x2.1mm.step",
+    "models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step": "models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step",
+    "models/rtd_afe.step": "models/rtd_afe.step",
+    "rtd_afe.placement.layout.toml": "rtd_afe.placement.layout.toml",
+    "rtd_afe.synth": "rtd_afe.synth",
+    "schematic.svg": "images/schematic.svg",
+    "render-3d.png": "images/top.png",
+    "rtd-afe.glb": "models/rtd_afe.glb",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg"
+  },
+  "derived_from": {
+    "kicad/rtd_afe.kicad_pcb": "89299e1b8a0bad6e0f71c79158ae0e76f327162e65563fbed248ae5a91bbe870",
+    "kicad/rtd_afe.kicad_sch": "a07cba17e43e8d764cd85cf9e0cf6757002b0f07d2ad5a7c972eef187df99661",
+    "README.md": "d636a29624df8061955c7a8ed61ef65cc208e919bff22e56f60b7653cdc062d4",
+    "fab/bom.csv": "a89851de12cd9911a8d843b81772c12ef4182554062dffb9b9775c68f0ac6c1c"
+  }
+}

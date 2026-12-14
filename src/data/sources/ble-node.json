@@ -1,0 +1,34 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-b/ble_node",
+  "files": {
+    "prompt.md": "PROMPT.md",
+    "README.md": "README.md",
+    "ble_node.placement.layout.toml": "ble_node.placement.layout.toml",
+    "ble_node.synth": "ble_node.synth",
+    "fab/bom.csv": "fab/bom.csv",
+    "fab/cpl.csv": "fab/cpl.csv",
+    "fab/gerbers.zip": "fab/gerbers.zip",
+    "kicad/ble_node.kicad_dru": "kicad/ble_node.kicad_dru",
+    "kicad/ble_node.kicad_pcb": "kicad/ble_node.kicad_pcb",
+    "kicad/ble_node.kicad_pro": "kicad/ble_node.kicad_pro",
+    "kicad/ble_node.kicad_sch": "kicad/ble_node.kicad_sch",
+    "kicad/ble_node.kicad_sym": "kicad/ble_node.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/ble_node.step": "models/ble_node.step",
+    "schematic.svg": "images/schematic.svg",
+    "render-3d.png": "images/top.png",
+    "ble-node.glb": "models/ble_node.glb",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg"
+  },
+  "derived_from": {
+    "kicad/ble_node.kicad_pcb": "feaf05b34cd2fa618e501bce8c3aacc74353ffddbc31024f313e3f64f80c8d84",
+    "kicad/ble_node.kicad_sch": "370c13f17e6960ceca1a41cdcffad51e513c69b6961f19ea401beeaba7ea46b7",
+    "README.md": "5d84cfd3d2b8b45a0bb0661c098ab167fb5d8db56e3ec6c69827c7bb984cca0b",
+    "fab/bom.csv": "1a8b7dfb49d7b037d3ea124af2b2cd7e6c3e9432b81e1a49bfe22f131eec6650"
+  }
+}

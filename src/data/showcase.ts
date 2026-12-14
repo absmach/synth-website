@@ -339,10 +339,10 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A 24 V, 10 A three-phase BLDC power stage with reverse protection, IR2101 gate drivers, shunt current sensing, an overcurrent flag and a 12 V buck, where every claim must be true and measured.",
-      note: "There is no single prompt: the board was built by an agent and then changed by review rounds, including the auto placement and a re-export on the current tools. The prompt below is a cleaned, self-contained version of the brief, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and it describes a board that is still on an open, unmerged branch.",
+      note: "This is the prompt file from the Synth pull request, word for word. It is written from the requirements of the Synth issue, so it is short and does not name the parts the agent chose. The board was then changed by review rounds and is still on an open, unmerged branch, so its size and layer count differ from the prompt. A different run will not give an identical board.",
     },
     model: "Synth MCP agent sessions (model not recorded in the board folder), with hand review",
-    keyParts: ["BSC030N08NS5", "IR2101", "MCP6022", "LMR38010"],
+    keyParts: ["SMBJ30A"],
     tools: [
       { name: "Synth MCP", use: "the brief asked for the design through the MCP server; the published record is the source and the router result" },
       { name: "Manufacturer datasheets", use: "Infineon, TI, Vishay, Diodes, Bourns and LCSC datasheets, cited in the README's part review" },
@@ -479,10 +479,10 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A six-layer STM32G030 BLDC control board that stacks on the power stage through a 2x10 header, with six complementary PWM outputs, Hall and encoder inputs, current sense, RS-485 and a 3.3 V buck, where every claim must be true and measured.",
-      note: "There is no single prompt: the board was built by an agent and then changed by review rounds, including the auto placement and a re-export on the current tools. The prompt below is a cleaned, self-contained version of the brief, with our local setup removed, so you can run it yourself. It is not the exact text we ran, and it describes a board that is still on an open, unmerged branch.",
+      note: "This is the prompt file from the Synth pull request, word for word. It is written from the requirements of the Synth issue, so it is short and does not name the parts the agent chose. The board was then changed by review rounds and is still on an open, unmerged branch, so its size and layer count differ from the prompt. A different run will not give an identical board.",
     },
     model: "Synth MCP agent sessions (model not recorded in the board folder), with hand review",
-    keyParts: ["STM32G030K8T6", "THVD1450D", "LMR38010"],
+    keyParts: ["STM32G030", "THVD1450D"],
     tools: [
       { name: "Synth MCP", use: "the brief asked for the design through the MCP server; the published record is the source and the router result" },
       { name: "Manufacturer datasheets", use: "ST, TI, Bourns, Lite-On and LCSC datasheets, cited in the README's part review" },

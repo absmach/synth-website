@@ -111,8 +111,8 @@ export const statuses: Record<string, BoardStatus> = {
     status:
       "A routed design that passes the KiCad checks. The author reviewed it and Rodney Osodo approved the merged change. Synth Class C qualification was not achieved: the README records no independent expert sign-off on the interface claims.",
     checked: [
-      "KiCad design-rule check: 0 errors, 2 silkscreen warnings, with the project's rules file beside the board.",
-      "KiCad schematic check: 0 errors, 13 library warnings.",
+      "KiCad design-rule check: 0 errors, 0 unconnected items, 0 warnings.",
+      "KiCad schematic check: 0 errors, 6 warnings.",
       "All 31 nets connected; the 18 vias under the FPGA are via-in-pad.",
     ],
     open: [

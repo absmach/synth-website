@@ -1,0 +1,35 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-c/ice40-bga-node",
+  "files": {
+    "fab/bom.csv": "fab/bom.csv",
+    "fab/cpl.csv": "fab/cpl.csv",
+    "ice40_bga_node.placement.layout.toml": "ice40_bga_node.placement.layout.toml",
+    "ice40_bga_node.synth": "ice40_bga_node.synth",
+    "kicad/ice40_bga_node.kicad_dru": "kicad/ice40_bga_node.kicad_dru",
+    "kicad/ice40_bga_node.kicad_pcb": "kicad/ice40_bga_node.kicad_pcb",
+    "kicad/ice40_bga_node.kicad_pro": "kicad/ice40_bga_node.kicad_pro",
+    "kicad/ice40_bga_node.kicad_sch": "kicad/ice40_bga_node.kicad_sch",
+    "models/SiT8008_QFN_5032_4pins.stp": "models/SiT8008_QFN_5032_4pins.stp",
+    "models/TYPE-C-31-M-12.step": "models/TYPE-C-31-M-12.step",
+    "models/TestPoint_Pad_D1.5mm.step": "models/TestPoint_Pad_D1.5mm.step",
+    "models/ice40_bga_node.step": "models/ice40_bga_node.step",
+    "prompt.md": "PROMPT.md",
+    "fab/gerbers.zip": "fab/gerbers.zip",
+    "ice40-bga-node.glb": "models/ice40_bga_node.glb",
+    "schematic.svg": "images/schematic.svg",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-inner3.svg": "images/layer-inner3.svg",
+    "layer-inner4.svg": "images/layer-inner4.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg",
+    "render-3d.png": "images/top.png"
+  },
+  "derived_from": {
+    "kicad/ice40_bga_node.kicad_pcb": "7986cf838099d7aa7756f6b76be123dc6f4633fc26d16a7985362a9466ddcf89",
+    "kicad/ice40_bga_node.kicad_sch": "012be9cf026910bc0e630b30f51e930ca78529509cac24097811549559859d33",
+    "fab/bom.csv": "b2819f41f9494eee6e20ace977f437784012e98a6cb476c38663110e8b2a2264"
+  }
+}

@@ -34,6 +34,8 @@ const BUCK_REPORT_BUILD_REVISION = "a79570c";
 const PPE_REVISION = "a12aa28";
 const PPE_MAIN_REVISION = "0ceb7b8";
 const PPE_REPORT_BUILD_REVISION = "7d41828";
+const BGA_REVISION = "33ccd77";
+const BGA_MAIN_REVISION = "c7a5c0c";
 
 export const boards: Board[] = [
   {
@@ -540,6 +542,88 @@ export const boards: Board[] = [
       { label: "SOIC-8 3D model (U1)", path: "models/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step", note: "KiCad's SOIC-8 body with a 2.41 x 3.81 mm exposed pad; the board's pad is 2.41 x 3.3 mm and sits under the body" },
       { label: "3D model (STEP)", path: "protected_power_entry.step", note: "The package's STEP assembly of the board and every part with a body, for CAD and enclosure work" },
       { label: "Qualification write-up", path: "README.md", note: "What was checked and what is not verified, from the Synth repository" },
+      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
+    ],
+  },
+  {
+    slug: "ice40-bga-node",
+    title: "iCE40HX4K BGA node with USB-C power",
+    tagline: "A 0.8 mm BGA FPGA, escaped under the pads on six layers.",
+    revision: BGA_REVISION,
+    mainRevision: BGA_MAIN_REVISION,
+    reportBuildRevision: BGA_MAIN_REVISION,
+    whatItDoes:
+      "An FPGA board built around a 121-ball, 0.8 mm-pitch BGA, a package that is hard to route by hand. It has USB-C power, an SPI boot flash, a 12-pin header and four LEDs, and Synth routed all of its nets.",
+    summary:
+      "Intended use: a bench node for learning to escape and route a fine-pitch BGA, programmed through an external programmer. It carries no firmware and no USB data path, so it is not a USB device. A Lattice iCE40HX4K in a 121-ball, 0.8 mm pitch BGA is escaped with filled and capped via-in-pad vias under the pads, with a decoupling capacitor on every supply ball. A USB-C receptacle supplies power only: 5.1 kΩ CC pull-downs, TPD1E10B06 TVS diodes on CC1 and CC2, a 0.5 A resettable fuse and a PTVS6V0S1UR TVS on VBUS. An AMS1117-3.3 makes 3.3 V and a TLV70012 makes the 1.2 V core, and a ferrite bead filters the PLL supply. A 25 MHz oscillator drives the global buffer GBIN1, a W25Q128JVSIQ SPI flash holds the bitstream, and a 6-pin header lets an external programmer write the flash. A 12-pin header carries 3.3 V, ground and four FPGA I/O through 100 Ω resistors, with no protection device. The board has four status LEDs, five bottom-side test points and two M2.5 mounting holes.",
+    renderAlt:
+      "Ray-traced 3D view of a green circuit board with a large square BGA chip in the middle, a 12-pin header along the top edge, an 8-pin flash chip on the right, a USB-C receptacle at the bottom left corner, a 6-pin header and several small regulators at the bottom, and two mounting holes",
+    stats: [
+      { label: "Overall size", value: "59.9 × 43.5 mm" },
+      { label: "Layers", value: "6" },
+      { label: "Nets routed", value: "31 of 31" },
+      { label: "KiCad DRC", value: "0 errors, 0 warnings" },
+    ],
+    prompt: {
+      summary:
+        "A six-layer iCE40HX4K BGA node with a power-only USB-C input, an SPI boot flash and a programming header, where every claim must be true and measured.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
+    },
+    model: "Not recorded: the board README says an AI agent drove `synth mcp`, and the model is not named in the package",
+    keyParts: ["iCE40HX4K", "AMS1117"],
+    tools: [
+      { name: "Synth MCP", use: "design, validation and export of the board through `synth mcp`" },
+      { name: "Manufacturer datasheets", use: "Lattice, Winbond, TI, Nexperia and AMS1117 datasheets, cited in the board README" },
+      { name: "Command line", use: "kicad-cli DRC, ERC, 3D render and GLB export, and the SVG exports for this page. These did not go through MCP." },
+    ],
+    parts: [
+      { ref: "U1", name: "Lattice iCE40HX4K-BG121", role: "FPGA, 121-ball 0.8 mm BGA, escaped under the pads; every supply ball decoupled; VPP_FAST unconnected" },
+      { ref: "U2", name: "Winbond W25Q128JVSIQ", role: "128 Mbit SPI boot flash, SOIC-8 208 mil; holds the 135,183 byte bitstream" },
+      { ref: "U3", name: "AMS1117-3.3", role: "3.3 V linear regulator from the 5 V rail, with four 10 µF capacitors" },
+      { ref: "U4", name: "TI TLV70012DDCR", role: "1.2 V core regulator, TSOT-23-5" },
+      { ref: "FB1", name: "Murata BLM18AG601SN1D", role: "Ferrite bead on the PLL supply VCCPLL" },
+      { ref: "X1", name: "25 MHz oscillator", role: "On global buffer input GBIN1; the iCE40HX has no internal oscillator" },
+      { ref: "J1", name: "TYPE-C-31-M-12", role: "Power-only USB-C receptacle, 5 V from VBUS, on the left edge" },
+      { ref: "R_CC1 R_CC2", name: "5.1 kΩ resistors", role: "CC pull-downs" },
+      { ref: "D8 D9", name: "TI TPD1E10B06", role: "Bidirectional TVS diodes on CC1 and CC2, with no rail connection" },
+      { ref: "F1", name: "Bourns MF-NSMF050-2", role: "Resettable fuse, 0.5 A hold, 1 A trip, 13.2 V" },
+      { ref: "D1", name: "Nexperia PTVS6V0S1UR", role: "TVS on VBUS: 6.0 V standoff, 10.3 V clamp" },
+      { ref: "J2", name: "6-pin header", role: "Programming header: CFG_SS_B, CFG_SCK, CFG_SDI, CFG_SDO, CRESET_B, ground. It has no 3.3 V pin" },
+      { ref: "J3", name: "12-pin header", role: "3.3 V, ground and four FPGA I/O through 100 Ω series resistors; no protection device" },
+      { ref: "Q2 and four LEDs", name: "AO3400A and 0603 LEDs", role: "CDONE drives its LED through Q2, so the open-drain net sees only a gate; four LEDs in one row" },
+      { ref: "TP1 to TP5", name: "Test points", role: "5 V, 3.3 V, 1.2 V, CDONE and CRESET_B, all on the bottom side" },
+      { ref: "H1 H2", name: "M2.5 mounting holes", role: "Opposite corners, each 4.0 mm from its two board edges" },
+    ],
+    source: { file: "ice40_bga_node.synth" },
+    schematicAlt:
+      "Schematic of the board: USB-C power entry and protection, the 3.3 V and 1.2 V regulators, the iCE40HX4K FPGA with its decoupling, the SPI flash and programming header, the clock and the status LEDs",
+    layers: [
+      { id: "top", label: "Top", file: "layer-top.svg", alt: "Top copper layer F.Cu: a ground pour, tracks and pads around the BGA FPGA, the flash, the regulators, the USB-C receptacle and the headers, with the board outline", note: "Top copper (F.Cu) and the board outline." },
+      { id: "inner1", label: "Inner 1", file: "layer-inner1.svg", alt: "Inner copper layer 1: a +3V3 zone with openings around the vias", note: "Inner layer 1 (In1.Cu): a +3V3 zone." },
+      { id: "inner2", label: "Inner 2", file: "layer-inner2.svg", alt: "Inner copper layer 2: a +3V3 zone with openings around the vias", note: "Inner layer 2 (In2.Cu): a +3V3 zone." },
+      { id: "inner3", label: "Inner 3", file: "layer-inner3.svg", alt: "Inner copper layer 3: a +3V3 zone with openings around the vias", note: "Inner layer 3 (In3.Cu): a +3V3 zone." },
+      { id: "inner4", label: "Inner 4", file: "layer-inner4.svg", alt: "Inner copper layer 4: a +3V3 zone with openings around the vias", note: "Inner layer 4 (In4.Cu): a +3V3 zone." },
+      { id: "bottom", label: "Bottom", file: "layer-bottom.svg", alt: "Bottom copper layer B.Cu seen from below: a ground pour, tracks, the test points and the through-hole header pads", note: "Bottom copper (B.Cu), seen from below, so it is mirrored." },
+    ],
+    assets: {
+      glb: "ice40-bga-node.glb",
+      render: "render-3d.png",
+      schematic: "schematic.svg",
+    },
+    files: [
+      { label: "Design source", path: "ice40_bga_node.synth", note: "The .synth file Synth compiles" },
+      { label: "Placement layout", path: "ice40_bga_node.placement.layout.toml", note: "Where each part sits on the board, in board millimetres" },
+      { label: "KiCad PCB", path: "kicad/ice40_bga_node.kicad_pcb", note: "Routed board" },
+      { label: "KiCad schematic", path: "kicad/ice40_bga_node.kicad_sch", note: "Generated sheet" },
+      { label: "KiCad project", path: "kicad/ice40_bga_node.kicad_pro", note: "Project settings" },
+      { label: "KiCad custom rules", path: "kicad/ice40_bga_node.kicad_dru", note: "Lowers the via and annular-ring floors for vias inside the courtyard of U1 only" },
+      { label: "Bill of materials", path: "fab/bom.csv", note: "Reference, value, footprint, manufacturer, MPN, rating, order number and sourcing status" },
+      { label: "Pick-and-place", path: "fab/cpl.csv", note: "Part positions for assembly" },
+      { label: "Gerbers", path: "fab/gerbers.zip", note: "The committed Gerber and drill package" },
+      { label: "3D model", path: "ice40-bga-node.glb", note: "Binary glTF, as shown in the viewer" },
+      { label: "3D model (STEP)", path: "models/ice40_bga_node.step", note: "The board as a STEP assembly, for CAD and enclosure work. Part models that KiCad's library has are not included" },
+      { label: "Extra 3D models", path: "models/TYPE-C-31-M-12.step", note: "The J1 model the KiCad library lacks; models/ also holds the X1 oscillator and test-point models" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
       { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],

@@ -51,7 +51,11 @@ const faqs = [
     <meta property="og:title" content="Synth — Conversational PCB design for embedded teams." />
     <meta property="og:description" content="Describe a board, inspect the design, review engineering checks, and continue in KiCad." />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Synth" />
     <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The USB-C dual UART and RS-485 adapter board rendered in 3D" />
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content="The USB-C dual UART and RS-485 adapter board rendered in 3D" />
@@ -80,9 +84,9 @@ const faqs = [
           <h1 id="hero-title">Describe a board.<br /><span>See it take shape.</span></h1>
           <p class="hero-lede">Synth turns a plain-language idea into a reviewable PCB design. Explore the schematic, 3D board, parts, and checks before you hand it off to KiCad.</p>
           <div class="hero-proof" aria-label="What Synth helps you do">
-            <span><strong>01</strong> Describe the idea</span>
-            <span><strong>02</strong> Inspect the design</span>
-            <span><strong>03</strong> Export to KiCad</span>
+            <span style="--p:0"><strong>01</strong> Describe the idea</span>
+            <span style="--p:1"><strong>02</strong> Inspect the design</span>
+            <span style="--p:2"><strong>03</strong> Export to KiCad</span>
           </div>
           <div class="closing-actions hero-actions">
             <a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a>

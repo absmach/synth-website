@@ -1,0 +1,34 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-b/buck",
+  "files": {
+    "README.md": "README.md",
+    "buck.placement.layout.toml": "buck.placement.layout.toml",
+    "buck.step": "models/buck.step",
+    "buck.synth": "buck.synth",
+    "buck_neg_fb_sw.synth": "buck_neg_fb_sw.synth",
+    "kicad/bom.csv": "fab/bom.csv",
+    "kicad/buck.kicad_dru": "kicad/buck.kicad_dru",
+    "kicad/buck.kicad_pcb": "kicad/buck.kicad_pcb",
+    "kicad/buck.kicad_pro": "kicad/buck.kicad_pro",
+    "kicad/buck.kicad_sch": "kicad/buck.kicad_sch",
+    "kicad/buck.kicad_sym": "kicad/buck.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/Fuse_1812_4532Metric.step": "models/Fuse_1812_4532Metric.step",
+    "prompt.md": "PROMPT.md",
+    "buck.glb": "models/buck.glb",
+    "schematic.svg": "images/schematic.svg",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg",
+    "render-3d.png": "images/top.png"
+  },
+  "derived_from": {
+    "kicad/buck.kicad_pcb": "efd57bbabbb2aeff642a3408e6d77cc8d9c1e66e076a6da227769dc4262d84b9",
+    "kicad/buck.kicad_sch": "57a2b734e2ac12adce987462dcfbde37b6e8864d2ffd3b3e09521b02bc88ed5a",
+    "README.md": "5b22ce250c5092ad27ceeb0bd1bc4d736440a6e68e7c00a64921fe868372bdff",
+    "kicad/bom.csv": "01412b63bad85153fd82351394a31fca56ea71a86c3c1da8650341bd365badbc"
+  }
+}

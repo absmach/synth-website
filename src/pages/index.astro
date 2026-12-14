@@ -2,6 +2,9 @@
 import "../../styles.css";
 import "../styles/showcase.css";
 import { boards } from "../data/showcase";
+import { extras, categories } from "../data/showcase-extras";
+import { statuses } from "../data/showcase-status";
+import { classes } from "../data/showcase-classes";
 import SiteHeader from "../components/SiteHeader.astro";
 
 const base = import.meta.env.BASE_URL;
@@ -90,10 +93,18 @@ const faqs = [
 
       <section id="showcase" class="showcase-section wrap" aria-labelledby="showcase-title">
         <div class="showcase-heading"><div><span class="eyebrow">MADE WITH SYNTH</span><h2 id="showcase-title">Real boards. Open files.</h2></div><a class="text-link" href={githubUrl}>Source on GitHub <span aria-hidden="true">↗</span></a></div>
-        <div class="sc-cards">
-          {boards.map(board => <a class="sc-card" href={`${base}showcase/${board.slug}/`}>
+        <div class="sc-classes">
+          <p><strong>Synth qualification classes.</strong> Synth tests itself on boards in four classes, A to D, four boards each. They are Synth's own scale, not IPC performance classes.</p>
+          <ul>{Object.entries(classes).map(([k, v]) => <li><strong>Class {k}.</strong> {v}</li>)}</ul>
+        </div>
+        <div class="sc-filter" role="group" aria-label="Filter the boards by what they do">
+          <button type="button" class="sc-filter-btn" data-cat="" aria-pressed="true">All</button>
+          {categories.filter((c) => boards.some((b) => extras[b.slug]?.category === c)).map((c) => <button type="button" class="sc-filter-btn" data-cat={c} aria-pressed="false">{c}</button>)}
+        </div>
+        <div class="sc-cards" data-cards>
+          {boards.map(board => <a class="sc-card" data-category={extras[board.slug]?.category ?? ""} href={`${base}showcase/${board.slug}/`}>
             <div class="sc-card-image"><img src={`${base}showcase/${board.slug}/${board.assets.render}`} alt={board.renderAlt} width="1600" height="1100" loading="lazy" /></div>
-            <div class="sc-card-copy"><h3>{board.title}</h3><p>{board.tagline}</p><p class="sc-card-facts">{board.stats.map(s => `${s.label} ${s.value}`).join(" · ")}<br />{board.status}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
+            <div class="sc-card-copy">{extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}<h3>{board.title}</h3><p>{board.tagline}</p>{statuses[board.slug] && <p class="sc-card-status">{statuses[board.slug].label}</p>}<p class="sc-card-facts">{board.stats.filter(s => s.label === "Overall size" || s.label === "Layers").map(s => `${s.label} ${s.value}`).join(" · ")}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
           </a>)}
         </div>
       </section>
@@ -173,6 +184,16 @@ const faqs = [
 
     <footer class="site-footer"><div class="wrap footer-main"><div><a class="brand" href={base} aria-label="Synth home"><img src={`${base}images/synth-logo-monochrome.svg`} alt="Synth" width="114" height="27" /></a><p>A little idea. Something real.</p></div><div class="footer-links"><a href={betaAccessUrl}>Request beta access →</a><a href={githubUrl}>GitHub ↗</a><a href={docsUrl}>Documentation ↗</a><a href={contactUrl}>Get in touch ↗</a></div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Synth. Built openly by <a href="https://www.absmach.eu/">Abstract Machines</a>.</span><div><a href="https://www.absmach.eu/privacy/">Privacy</a><span>Paris, France <span aria-hidden="true">↗</span></span></div></div></footer>
 
+    <script>
+      // Showcase filter: show the boards of one category, or all of them.
+      const filterButtons = [...document.querySelectorAll<HTMLButtonElement>(".sc-filter-btn")];
+      const filterCards = [...document.querySelectorAll<HTMLElement>("[data-cards] .sc-card")];
+      filterButtons.forEach((button) => button.addEventListener("click", () => {
+        const category = button.dataset.cat ?? "";
+        filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        filterCards.forEach((card) => { card.hidden = category !== "" && card.dataset.category !== category; });
+      }));
+    </script>
     <script>
       const liveAppUrl = "https://app.synth.absmach.eu/login";
       const tabs = [...document.querySelectorAll<HTMLButtonElement>(".view-tabs [role='tab']")];

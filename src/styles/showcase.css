@@ -283,8 +283,8 @@
 }
 .sc-pair {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
 }
 .sc-pair .sc-figure {
@@ -543,9 +543,11 @@ html:has(dialog[open]) {
 }
 .sc-card-image img {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 16px;
+  object-fit: contain;
 }
 .sc-card-copy {
   padding: 22px 24px 24px;
@@ -616,3 +618,559 @@ html:has(dialog[open]) {
     transform: none;
   }
 }
+
+/* Marketing hero: facts as chips, clear actions, a short status badge. */
+.sc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-chips li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px;
+  border: 1px solid #d9e0eb;
+  border-radius: 10px;
+  background: #fff;
+}
+.sc-chips strong {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.sc-chips span {
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.sc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 0;
+}
+.sc-badge {
+  margin: 16px 0 0;
+  font: 12px/1.6 var(--mono);
+  color: #8a4b12;
+}
+.sc-badge a {
+  color: var(--blue);
+  margin-left: 6px;
+}
+.sc-status-full {
+  margin: 0 0 18px;
+  font-size: 13px;
+}
+.sc-card-badge {
+  margin: 6px 0 0;
+  font: 11px/1.5 var(--mono);
+  color: #8a4b12;
+}
+
+/* Plain-language blurb, three steps, closing call to action, other boards. */
+.sc-lede-big {
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: #1c2a3e;
+}
+.sc-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-steps li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid #d9e0eb;
+  border-radius: 12px;
+  background: #fff;
+}
+.sc-steps h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.sc-steps p {
+  margin: 0;
+  color: #3c4b60;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sc-step-n {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font: 13px/1 var(--mono);
+}
+.sc-closing {
+  margin-top: 56px;
+  padding: 40px 28px;
+  border-radius: 14px;
+  background: var(--soft);
+  text-align: center;
+}
+.sc-closing h2 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 40px);
+  letter-spacing: -0.03em;
+}
+.sc-closing p {
+  margin: 12px auto 0;
+  max-width: 36em;
+  color: #3c4b60;
+}
+.sc-closing .sc-cta {
+  justify-content: center;
+}
+.sc-more {
+  margin-top: 56px;
+  padding-bottom: 24px;
+}
+.sc-more h2 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 760px) {
+  .sc-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The brief in one sentence, the start-your-own panel and the three kinds of evidence. */
+.sc-asked {
+  max-width: 44em;
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--blue);
+  background: var(--soft);
+  border-radius: 0 10px 10px 0;
+  color: #27364b;
+  line-height: 1.5;
+}
+.sc-try {
+  background: var(--soft);
+  border-radius: 14px;
+  margin-top: 76px;
+  padding: 40px 40px 44px;
+  box-sizing: border-box;
+}
+.sc-try .sc-side h2 {
+  font-size: 26px;
+}
+.sc-try .sc-body > :first-child {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .sc-try {
+    margin-top: 48px;
+    padding: 28px 20px 32px;
+  }
+}
+.sc-variations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.sc-variations li {
+  margin: 0;
+}
+.sc-variation {
+  padding: 8px 14px;
+  border: 1px solid #d9e0eb;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sc-variation:hover {
+  border-color: var(--blue);
+}
+.sc-variation[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.sc-variations-hint {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sc-try-note {
+  margin: 14px 0 0;
+  font: 12px/1.6 var(--mono);
+  color: var(--muted);
+}
+.sc-evidence {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+}
+.sc-status-full {
+  grid-column: 1 / -1;
+}
+.sc-evidence > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid #d9e0eb;
+  border-radius: 12px;
+  background: #fff;
+}
+.sc-evidence span {
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-evidence strong {
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.sc-evidence p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3c4b60;
+}
+@media (max-width: 760px) {
+  .sc-evidence {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Long-form story text. */
+.sc-prose {
+  max-width: 44em;
+  margin-top: 8px;
+}
+.sc-prose p,
+.sc-prose li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #27364b;
+}
+.sc-prose p {
+  margin: 0 0 16px;
+}
+.sc-prose h3 {
+  margin: 36px 0 12px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.sc-prose ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+.sc-prose li {
+  margin: 0 0 6px;
+}
+.sc-prose code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #eef2f8;
+  font-size: 0.9em;
+}
+.sc-prose a {
+  color: var(--blue);
+}
+
+/* At a glance, power rails and the block diagram. */
+.sc-glance th {
+  width: 11em;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 600;
+}
+.sc-glance td,
+.sc-rails td {
+  line-height: 1.5;
+}
+.sc-rails {
+  margin-bottom: 8px;
+}
+.sc-rails thead th {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-diagram img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+/* Measured against a limit, as bars. */
+.sc-bar-cell {
+  width: 40%;
+}
+.sc-bar {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: #e3e9f3;
+  overflow: hidden;
+}
+.sc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--blue);
+}
+.sc-budget-note {
+  max-width: 44em;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3c4b60;
+}
+
+.sc-budget th[scope="row"] {
+  width: 12em;
+  text-align: left;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.sc-budget td {
+  vertical-align: middle;
+}
+
+/* The story opens straight into its first paragraph; the hero tagline already carries the hook. */
+.sc-prose-first {
+  margin-top: 0;
+}
+.sc-prose-first > p:first-child {
+  font-size: clamp(19px, 2.2vw, 23px);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #1c2a3e;
+}
+
+/* Built for, not built for, good to know. */
+.sc-use p {
+  margin: 0 0 10px;
+}
+.sc-use ul {
+  margin: 0 0 14px;
+}
+.sc-prose strong {
+  color: #18253a;
+  font-weight: 700;
+}
+.sc-use strong {
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3142 96;
+  color: rgb(49, 66, 150);
+}
+
+/* Parts grouped by function. */
+.sc-parts-group {
+  margin: 22px 0 6px;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(49, 66, 150);
+}
+.sc-parts-more {
+  margin-top: 14px;
+  border-top: 1px solid #dfe3ee;
+  padding-top: 4px;
+}
+.sc-parts-more summary {
+  cursor: pointer;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(49, 66, 150);
+  padding: 6px 0;
+}
+.sc-parts-more summary span {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #5b6779;
+}
+
+.sc-side .sc-side-note {
+  margin-top: 14px;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+/* The schematic takes the whole page width: heading and note above, one ruled sheet below. */
+.sc-fullpage {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.sc-fullpage .sc-body {
+  max-width: none;
+}
+.sc-fullpage .sc-side p {
+  max-width: 68ch;
+}
+
+/* One short line under the full-width schematic, in the same style as the 3D viewer hint. */
+.sc-body .sc-sch-caption {
+  margin: 10px auto 0;
+  max-width: 100ch;
+  text-align: center;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+}
+.sc-body .sc-sch-caption .sc-link {
+  margin-left: 8px;
+}
+
+/* The schematic is wider than the text column, at one standard width on every board. The height stays capped, so square sheets keep their length. */
+@media (min-width: 1000px) {
+  .sc-sch-wide .sc-figure {
+    width: min(1600px, calc(100vw - 56px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .sc-sch-wide .sc-figure img {
+    width: 100%;
+    height: auto;
+    max-height: 860px;
+    object-fit: contain;
+  }
+}
+
+/* Every caption is centred under its figure and stays on one line where it fits. */
+.sc-status,
+.sc-figure figcaption {
+  text-align: center;
+}
+.sc-body .sc-status {
+  max-width: none;
+}
+.sc-body .sc-sch-caption {
+  max-width: none;
+}
+
+/* What we asked, the source behind one box, and what the checks turned up. */
+.sc-ask,
+.sc-source,
+.sc-found {
+  margin-top: 8px;
+}
+.sc-ask-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+.sc-source p code,
+.sc-found code {
+  font: 13px var(--mono);
+}
+.sc-found ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+.sc-found li {
+  margin: 0 0 10px;
+  max-width: 68ch;
+}
+/* The three steps above the zip button. */
+.sc-use-steps {
+  margin: 0 0 22px;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+.sc-use-steps li {
+  margin: 0 0 8px;
+}
+.sc-use-steps code {
+  font: 13px var(--mono);
+}
+/* Category chip on the cards and the filter above them. */
+.sc-cat {
+  display: inline-block;
+  margin-bottom: 8px;
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(49, 66, 150);
+}
+.sc-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.sc-filter-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font: 500 14px/1.2 inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.sc-filter-btn[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.sc-card[hidden] {
+  display: none;
+}
+
+/* The prompt shows in full, and the source excerpt wraps instead of scrolling sideways. */
+.sc-ask .sc-brief {
+  max-height: none;
+}
+.sc-source .sc-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Where the board stands: checked and open items under the At a glance table. */
+.sc-status-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 1.25rem 0 0;
+}
+.sc-status-lists h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.sc-status-lists ul { margin: 0; padding-left: 1.1rem; }
+.sc-status-lists li { margin: 0 0 0.35rem; }
+.sc-status-lists .sc-status-more { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; opacity: 0.8; }
+.sc-card-status { margin: 0.4rem 0 0; font-size: 0.85rem; font-weight: 600; }
+@media (max-width: 700px) {
+  .sc-status-lists { grid-template-columns: 1fr; }
+}
+
+/* The four Synth classes, explained above the board cards. */
+.sc-classes { margin: 0 0 1.25rem; font-size: 0.95rem; }
+.sc-classes p { margin: 0 0 0.5rem; }
+.sc-classes ul { margin: 0; padding-left: 1.1rem; }
+.sc-classes li { margin: 0 0 0.25rem; }

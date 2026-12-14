@@ -252,10 +252,10 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A six-layer Raspberry Pi CM4 carrier with a 200-pin module interface, GbE, a four-port USB 2.0 hub, HDMI0, microSD, two FFC connectors, a 40-pin GPIO header, an RTC and a 12 V to 5 V and 3.3 V power chain, where every claim must be true and measured.",
-      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. It is short: the published board adds the part choices and the changes made after review, which are listed on this page. A different run will not give an identical board.",
     },
     model: "Synth MCP agent sessions (model not recorded in the board folder), with hand review",
-    keyParts: ["CM4", "USB2514B", "TPS2553", "LMR33640", "LMR38010"],
+    keyParts: ["CM4", "USB2514B", "PCF85063ATL"],
     tools: [
       { name: "Synth MCP", use: "the brief asked for the design through the MCP server; the published record is the source, placement, validate and dump-ir output" },
       { name: "Manufacturer datasheets", use: "Raspberry Pi, TI, Microchip, Hirose, UDE, Molex, Same Sky, NXP, ECS, Keystone and LCSC datasheets, cited in the README's part reviews" },

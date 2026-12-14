@@ -320,6 +320,23 @@ h1 > span {
   color: var(--blue);
   font-weight: 500;
 }
+/* The three steps light in turn, one every 3s. Negative delays start the
+   cycle on step 01, so the first frame already shows the first step lit.
+   With reduced motion the steps keep the static style above. */
+.hero-proof span {
+  animation: hero-step 9s calc(var(--p, 0) * 3s - 9s) infinite both;
+}
+.hero-proof span strong {
+  animation: hero-step-k 9s calc(var(--p, 0) * 3s - 9s) infinite both;
+}
+@keyframes hero-step {
+  0%, 29% { color: var(--ink); }
+  34%, 100% { color: #6b7689; }
+}
+@keyframes hero-step-k {
+  0%, 29% { color: var(--blue); }
+  34%, 100% { color: #6b7689; }
+}
 .idea-box {
   margin: 36px auto 0;
   max-width: 690px;

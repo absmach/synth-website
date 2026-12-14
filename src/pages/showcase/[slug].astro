@@ -88,8 +88,14 @@ const written = storyText ? renderStory(storyText, base) : null;
     <meta property="og:title" content={`${board.title} — made with Synth`} />
     <meta property="og:description" content={board.tagline} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Synth" />
     {Astro.site && <meta property="og:image" content={new URL(asset(board.assets.render), Astro.site)} />}
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={board.renderAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${board.title} — made with Synth`} />
+    {Astro.site && <meta name="twitter:image" content={new URL(asset(board.assets.render), Astro.site)} />}
+    <meta name="twitter:image:alt" content={board.renderAlt} />
     <title>{board.title} — Synth showcase</title>
   </head>
   <body>

@@ -1,6 +1,6 @@
 {
   "repo": "absmach/synth",
-  "ref": "main",
+  "ref": "showcase-board-assets",
   "dir": "qualification/class-b/buck",
   "files": {
     "README.md": "README.md",
@@ -16,7 +16,13 @@
     "kicad/buck.kicad_sym": "kicad/buck.kicad_sym",
     "kicad/sym-lib-table": "kicad/sym-lib-table",
     "models/Fuse_1812_4532Metric.step": "models/Fuse_1812_4532Metric.step",
-    "prompt.md": "PROMPT.md"
+    "prompt.md": "PROMPT.md",
+    "buck.glb": "models/buck.glb",
+    "schematic.svg": "images/schematic.svg",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg"
   },
   "derived_from": {
     "kicad/buck.kicad_pcb": "669f204d379aae07209c20e01624d34c130eaa50a8ce41dc30a05618adf71b70",

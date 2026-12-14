@@ -1,6 +1,6 @@
 {
   "repo": "absmach/synth",
-  "ref": "main",
+  "ref": "showcase-board-assets",
   "dir": "qualification/class-c/ice40-hdmi-node",
   "files": {
     "fab/bom.csv": "fab/bom.csv",
@@ -21,7 +21,20 @@
     "models/SiT8008_QFN_5032_4pins.stp": "models/SiT8008_QFN_5032_4pins.stp",
     "models/TestPoint_Pad_D1.5mm.step": "models/TestPoint_Pad_D1.5mm.step",
     "models/ice40_hdmi_node.step": "models/ice40_hdmi_node.step",
-    "prompt.md": "PROMPT.md"
+    "prompt.md": "PROMPT.md",
+    "ice40_hdmi_node.glb": "models/ice40_hdmi_node.glb",
+    "schematic.svg": "images/schematic.svg",
+    "schematic/config-flash.svg": "images/schematic/config-flash.svg",
+    "schematic/fpga.svg": "images/schematic/fpga.svg",
+    "schematic/hdmi.svg": "images/schematic/hdmi.svg",
+    "schematic/rails.svg": "images/schematic/rails.svg",
+    "schematic/status.svg": "images/schematic/status.svg",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-inner3.svg": "images/layer-inner3.svg",
+    "layer-inner4.svg": "images/layer-inner4.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg"
   },
   "derived_from": {
     "kicad/ice40_hdmi_node.kicad_pcb": "6735c373cd37c612e9ab631dcfdac7d5a1f0429c6b0e172ee59fd9b61039ea7e",

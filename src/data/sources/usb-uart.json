@@ -1,6 +1,6 @@
 {
   "repo": "absmach/synth",
-  "ref": "main",
+  "ref": "showcase-board-assets",
   "dir": "qualification/class-b/usb-uart",
   "files": {
     "README.md": "README.md",
@@ -14,7 +14,11 @@
     "prompt.md": "PROMPT.md",
     "usb_uart.placement.layout.toml": "usb_uart.placement.layout.toml",
     "usb_uart.step": "models/usb_uart.step",
-    "usb_uart.synth": "usb_uart.synth"
+    "usb_uart.synth": "usb_uart.synth",
+    "usb-uart.glb": "models/usb-uart.glb",
+    "schematic.svg": "images/schematic.svg",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg"
   },
   "derived_from": {
     "kicad/usb_uart.kicad_pcb": "881ae8349543e44cc1b4da7847152cb46610757ee40c5888e1ab259817d8652a",

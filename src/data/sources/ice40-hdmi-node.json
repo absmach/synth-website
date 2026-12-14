@@ -5,6 +5,7 @@
   "files": {
     "fab/bom.csv": "fab/bom.csv",
     "fab/cpl.csv": "fab/cpl.csv",
+    "fab/gerbers.zip": "fab/gerbers.zip",
     "ice40_hdmi_node.placement.layout.toml": "ice40_hdmi_node.placement.layout.toml",
     "ice40_hdmi_node.synth": "ice40_hdmi_node.synth",
     "kicad/bom.csv": "fab/bom.csv",

@@ -4,6 +4,7 @@
 /ice40_hdmi_node.placement.layout.toml
 /fab/cpl.csv
 /fab/bom.csv
+/fab/gerbers.zip
 /models/SiT8008_QFN_5032_4pins.stp
 /models/Fuse_1812_4532Metric.step
 /models/ice40_hdmi_node.step

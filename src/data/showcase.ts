@@ -252,7 +252,7 @@ export const boards: Board[] = [
     prompt: {
       summary:
         "A 4-wire PT100 front end with a 24-bit ADS124S08, a REF5025 absolute reference and an RP2350A USB-C readout on one GND plane, where every claim must be true and measured.",
-      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. It asks for an AGND/DGND split; the published board uses one GND plane because the split left isolated pours on the router. A different run will not give an identical board.",
     },
     model: "opencode with DeepSeek, in staged sessions, with hand review",
     keyParts: ["ADS124S08", "REF5025", "RP2350"],

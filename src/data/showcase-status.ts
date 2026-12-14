@@ -48,7 +48,7 @@ export const statuses: Record<string, BoardStatus> = {
     status:
       "A routed design that passes the KiCad checks and was approved by Rodney Osodo. It has not been built or measured, and Synth Class A qualification is not claimed as complete. Its export is marked not for fabrication until a person reviews two library parts.",
     checked: [
-      "KiCad design-rule check: 0 errors, 0 unconnected items, 6 silkscreen warnings.",
+      "KiCad design-rule check: 0 errors, 0 unconnected items, 12 warnings.",
       "KiCad schematic check: 0 violations.",
       "Bill of materials: 75 of 76 parts sourced; the fuse is consigned.",
     ],

@@ -127,8 +127,8 @@ export const statuses: Record<string, BoardStatus> = {
     status:
       "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Synth Class C qualification was not achieved: no controller has run on the board, and the README records no independent expert sign-off on the memory interface.",
     checked: [
-      "KiCad design-rule check: 0 errors, 1 warning, 0 unconnected items.",
-      "KiCad schematic check: 0 errors, 18 library warnings.",
+      "KiCad design-rule check: 0 errors, 0 unconnected items, 0 warnings.",
+      "KiCad schematic check: 0 errors, 1 warning.",
       "Memory-line skew 57.6 mm against a 60 mm limit, from the board's README.",
     ],
     open: [

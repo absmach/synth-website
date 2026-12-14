@@ -31,6 +31,9 @@ const USB_REPORT_BUILD_REVISION = "e6455e1";
 const BUCK_REVISION = "f1d3947";
 const BUCK_MAIN_REVISION = "a79570c";
 const BUCK_REPORT_BUILD_REVISION = "a79570c";
+const PPE_REVISION = "a12aa28";
+const PPE_MAIN_REVISION = "0ceb7b8";
+const PPE_REPORT_BUILD_REVISION = "7d41828";
 
 export const boards: Board[] = [
   {
@@ -445,6 +448,98 @@ export const boards: Board[] = [
       { label: "Gerbers", path: "fab/gerbers.zip", note: "16 files, plotted from the refilled zones of the committed board" },
       { label: "3D model", path: "multirail-compute-node.glb", note: "Binary glTF, as shown in the viewer" },
       { label: "3D model (STEP)", path: "models/multirail_compute_node.step", note: "The board and component models as a STEP assembly, for CAD and enclosure work" },
+      { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
+      { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
+    ],
+  },
+  {
+    slug: "protected-power-entry",
+    title: "Protected 12 V power hub",
+    tagline: "A 12 V input with 5 V, switched 5 V and 3.3 V outputs.",
+    revision: PPE_REVISION,
+    mainRevision: PPE_MAIN_REVISION,
+    reportBuildRevision: PPE_REPORT_BUILD_REVISION,
+    whatItDoes:
+      "A power-entry board that takes 12 V and protects what is behind it with a fuse, a surge clamp and reverse-polarity protection. It supplies 5 V, a switchable 5 V output and 3.3 V on three connectors, with LEDs for the rails.",
+    summary:
+      "Intended use: a bench power stage that runs from one 12 V supply of 12 V +/-5% (10.8 to 12.6 V). It has no microcontroller. J1 takes 12 V through a 1.5 A polyfuse, an SMAJ13A TVS and an AO3401A reverse-polarity PFET, whose gate is held by a 5.1 V zener. The board is not surge-tested. An MP2307 buck makes 5.0 V (0.925 V x (1 + 44.2 kΩ / 10 kΩ)), a TPS22918 load switch makes a switched 5 V output that is off until LOAD_EN is above 1.0 V, and an AMS1117-3.3 makes 3.3 V at up to 0.35 A. Three JST XH outputs carry +5 V, switched +5 V and +3.3 V, and an 8-pin header takes LOAD_EN and returns the 12 V, 5 V and 3.3 V sense levels. Six LEDs show the rails and a tripped fuse, and ten test points reach the main nodes.",
+    renderAlt:
+      "Ray-traced 3D view of a green two-layer circuit board with a 2-pin connector on the left edge, three blue electrolytic capacitors, an 8-pin header along the bottom, and three 2-pin connectors with their fuses at the top right",
+    stats: [
+      { label: "Overall size", value: "114.9 × 76.0 mm" },
+      { label: "Layers", value: "2" },
+      { label: "Nets routed", value: "34 of 34" },
+      { label: "KiCad DRC", value: "0 errors, 80 warnings" },
+    ],
+    prompt: {
+      summary:
+        "A two-layer 12 V power-entry board with a polyfuse, SMAJ13A TVS and reverse-polarity PFET, an MP2307 5 V buck, a TPS22918 load switch, an AMS1117 3.3 V rail and a sense header, exported as a release export.",
+      note: "This is the prompt file published with the board in the Synth repository, word for word. A different run will not give an identical board.",
+    },
+    model: "Not recorded in the package: an agent run driving the Synth MCP tools",
+    keyParts: ["MP2307", "SMAJ13A"],
+    tools: [
+      { name: "Synth MCP", use: "placement review and the synth_export tool, including the router, three times into empty folders (the traces are in the package in absmach/synth)" },
+      { name: "Manufacturer datasheets", use: "MPS, Littelfuse, Alpha & Omega, TI and AMS datasheets cited in the board's README and notes" },
+      { name: "Command line", use: "kicad-cli DRC and ERC with the library tables configured, STEP export and checks. The 3D model, render, layer SVGs and schematic SVG on this page were made with kicad-cli 10.0.8." },
+    ],
+    parts: [
+      { ref: "J1", name: "JST S2B-XH-A-1", role: "2-pin 12 V input on the left edge" },
+      { ref: "F1", name: "1.5 A hold polyfuse, 1812", role: "Limits fault current on the input" },
+      { ref: "D1", name: "SMAJ13A TVS", role: "On the fused node before Q1; 13.0 V standoff, 21.5 V clamp at 18.6 A" },
+      { ref: "Q1 D9 R1", name: "AO3401A, 5.1 V zener, 47 kΩ", role: "Reverse-polarity PFET; the zener holds the gate within 5.1 V of the source" },
+      { ref: "U1", name: "MPS MP2307", role: "12 V to 5.0 V buck with a 10 µH inductor L1, 2 × 10 µF and 100 nF at the input, 2 × 22 µF and 100 µF at the output" },
+      { ref: "R2 C7 R3 R4", name: "10 kΩ, 2.2 nF, 44.2 kΩ and 10 kΩ", role: "Compensation network and the feedback divider" },
+      { ref: "R5 R6", name: "100 kΩ and 33 kΩ", role: "Enable divider: the buck starts above about 4.8 V in" },
+      { ref: "U3", name: "TI TPS22918", role: "Load switch to +5V_SW; off by default through a 100 kΩ pull-down" },
+      { ref: "U2", name: "AMS1117-3.3", role: "3.3 V from the 5 V rail, supported load 0.35 A" },
+      { ref: "J3 J4 J5 F2 F3", name: "JST XH and two 1.5 A polyfuses", role: "+5 V, switched +5 V and +3.3 V outputs on the right edge" },
+      { ref: "J2", name: "8-pin 2.54 mm header", role: "LOAD_EN in; 3V3_REF and the 12 V, 5 V and 3.3 V sense lines out" },
+      { ref: "R9 to R18 C19 to C21 D11 to D13", name: "Dividers, 100 nF filters and 3.3 V zeners", role: "Condition each sense line" },
+      { ref: "D2 to D7", name: "Six LEDs with resistors", role: "White raw input, blue 12 V, green 5 V, green switched 5 V, amber 3.3 V, red when F1 has tripped" },
+      { ref: "TP1 to TP10", name: "1.5 mm test pads", role: "Probe points on the main nodes" },
+      { ref: "H1 to H4", name: "M2.5 mounting holes", role: "One in each corner" },
+    ],
+    source: { file: "protected_power_entry.synth" },
+    schematicAlt:
+      "Schematic of the board in one sheet: the input protection, the MP2307 buck, the TPS22918 load switch and AMS1117 regulator, the outputs, the control header with its sense dividers, the indicator LEDs and the test points, each in its own colored group box",
+    layers: [
+      {
+        id: "top",
+        label: "Top",
+        file: "layer-top.svg",
+        alt: "Top copper layer with silkscreen: the input connector on the left, the buck and protection in the middle, the output connectors on the right and the header along the bottom, over a ground pour",
+        note: "Top copper (F.Cu) with silkscreen and the board outline.",
+      },
+      {
+        id: "bottom",
+        label: "Bottom",
+        file: "layer-bottom.svg",
+        alt: "Bottom copper layer seen from below: ground pour and the routed tracks with the through-hole pads",
+        note: "Bottom copper (B.Cu), seen from below, so it is mirrored.",
+      },
+    ],
+    assets: {
+      glb: "protected_power_entry.glb",
+      render: "render-3d.png",
+      schematic: "schematic.svg",
+    },
+    files: [
+      { label: "Design source", path: "protected_power_entry.synth", note: "The .synth file Synth compiles" },
+      { label: "Placement layout", path: "protected_power_entry.placement.layout.toml", note: "Where each part sits on the board, in board millimetres" },
+      { label: "KiCad PCB", path: "kicad/protected_power_entry.kicad_pcb", note: "Routed board" },
+      { label: "KiCad schematic", path: "kicad/protected_power_entry.kicad_sch", note: "Generated sheet" },
+      { label: "KiCad symbols", path: "kicad/protected_power_entry.kicad_sym", note: "Generated symbol library" },
+      { label: "KiCad project", path: "kicad/protected_power_entry.kicad_pro", note: "Project settings" },
+      { label: "KiCad custom rules", path: "kicad/protected_power_entry.kicad_dru", note: "Rules from the manufacturer profile" },
+      { label: "Bill of materials", path: "kicad/bom.csv", note: "Reference, value, description, symbol, footprint, LCSC number and MPN where the part has them" },
+      { label: "Symbol library table", path: "kicad/sym-lib-table", note: "The symbol libraries the generated schematic uses" },
+      { label: "3D model", path: "protected_power_entry.glb", note: "Binary glTF, as shown in the viewer" },
+      { label: "Fuse 3D model", path: "models/Fuse_1812_4532Metric.step", note: "Simplified 1812 fuse body that KiCad's library lacks; used for the 3D model and render only" },
+      { label: "Test point 3D model", path: "models/TestPoint_Pad_D1.5mm.step", note: "Test point pad model; used for the 3D model and render only" },
+      { label: "SOIC-8 3D model (U1)", path: "models/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step", note: "KiCad's SOIC-8 body with a 2.41 x 3.81 mm exposed pad; the board's pad is 2.41 x 3.3 mm and sits under the body" },
+      { label: "3D model (STEP)", path: "protected_power_entry.step", note: "The package's STEP assembly of the board and every part with a body, for CAD and enclosure work" },
+      { label: "Qualification write-up", path: "README.md", note: "What was checked and what is not verified, from the Synth repository" },
       { label: "File hashes", path: "SHA256SUMS", note: "SHA-256 of every file in this folder except the zip" },
       { label: "Prompt", path: "prompt.md", note: "The prompt file from the Synth repository" },
     ],

@@ -95,7 +95,7 @@ export const statuses: Record<string, BoardStatus> = {
     status:
       "A routed design that passes the KiCad checks and was approved by Rodney Osodo. Synth Class C qualification is not complete: the JLCPCB design check was not run, and the README records no independent PCB expert sign-off.",
     checked: [
-      "KiCad design-rule check: 0 errors, 7 warnings, 0 unconnected items.",
+      "KiCad design-rule check: 0 errors, 4 warnings, 0 unconnected items.",
       "KiCad schematic check: 0 errors, 2 warnings.",
       "All 44 nets routed on four layers.",
     ],

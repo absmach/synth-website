@@ -1,0 +1,35 @@
+{
+  "repo": "absmach/synth",
+  "ref": "main",
+  "dir": "qualification/class-c/multirail-compute-node",
+  "files": {
+    "fab/bom.csv": "fab/bom.csv",
+    "fab/cpl.csv": "fab/cpl.csv",
+    "kicad/multirail_compute_node.kicad_dru": "kicad/multirail_compute_node.kicad_dru",
+    "kicad/multirail_compute_node.kicad_pcb": "kicad/multirail_compute_node.kicad_pcb",
+    "kicad/multirail_compute_node.kicad_pro": "kicad/multirail_compute_node.kicad_pro",
+    "kicad/multirail_compute_node.kicad_sch": "kicad/multirail_compute_node.kicad_sch",
+    "kicad/multirail_compute_node.kicad_sym": "kicad/multirail_compute_node.kicad_sym",
+    "kicad/sym-lib-table": "kicad/sym-lib-table",
+    "models/Fuse_1812_4532Metric.step": "models/Fuse_1812_4532Metric.step",
+    "models/TestPoint_Pad_D1.5mm.step": "models/TestPoint_Pad_D1.5mm.step",
+    "models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step": "models/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step",
+    "models/multirail_compute_node.step": "models/multirail_compute_node.step",
+    "multirail_compute_node.placement.layout.toml": "multirail_compute_node.placement.layout.toml",
+    "multirail_compute_node.synth": "multirail_compute_node.synth",
+    "prompt.md": "PROMPT.md",
+    "fab/gerbers.zip": "fab/gerbers.zip",
+    "multirail-compute-node.glb": "models/multirail_compute_node.glb",
+    "schematic.svg": "images/schematic.svg",
+    "layer-top.svg": "images/layer-top.svg",
+    "layer-inner1.svg": "images/layer-inner1.svg",
+    "layer-inner2.svg": "images/layer-inner2.svg",
+    "layer-bottom.svg": "images/layer-bottom.svg",
+    "render-3d.png": "images/top.png"
+  },
+  "derived_from": {
+    "kicad/multirail_compute_node.kicad_pcb": "2be41ae3c7f259ff6d6c5d5af72288096340a904f6304fe1f9bc4a63e6526427",
+    "kicad/multirail_compute_node.kicad_sch": "d1f62311873351082e3d00845c6c0f45d72bef77e75b67395287c78667eb3688",
+    "fab/bom.csv": "c87765f8fdcb30f9bc0f19290379e038da86ad4ee7d3d112f6c6165121f3a5fd"
+  }
+}

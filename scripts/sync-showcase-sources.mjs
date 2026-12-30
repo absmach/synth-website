@@ -1,7 +1,8 @@
 // Fetch the board files that live in the Synth repository instead of keeping copies here.
 // Each src/data/sources/<slug>.json names the Synth folder and, for every file, where it sits in that folder.
-// The files come from the repository's default branch, so a page always links the board as Synth has it now.
+// Each spec selects a branch or a fixed revision for a reviewed board.
 // After fetching, this script writes each board's SHA256SUMS, because the files are not committed here.
+import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -23,7 +24,10 @@ for (const spec of specs) {
     const url = `https://raw.githubusercontent.com/${repo}/${ref}/${dir}/${from}`;
     // GitHub's raw host drops a connection now and then: try each file up to four times.
     let res = { ok: false, status: "not tried" };
-    let buf;
+    // Some upstream assemblies omit copper. Use the reviewed KiCad rebuild
+    // for the viewer, individual download, checksums and project archive.
+    const model = join(root, "src/models", slug + ".glb.gz");
+    let buf = rel.endsWith(".glb") && existsSync(model) ? gunzipSync(readFileSync(model)) : undefined;
     for (let attempt = 1; attempt <= 4 && !buf; attempt++) {
       try {
         res = await fetch(url);
@@ -61,4 +65,4 @@ for (const spec of specs) {
     .map((f) => `${sha(readFileSync(join(dir, f)))}  ${f}`);
   writeFileSync(join(dir, "SHA256SUMS"), `${lines.join("\n")}\n`);
 }
-console.log(`sync ok: ${specs.length} board(s) from the Synth default branch, ${fetched} file(s) fetched or updated`);
+console.log(`sync ok: ${specs.length} board(s) from Synth, ${fetched} file(s) fetched or updated`);

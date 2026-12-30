@@ -12,7 +12,7 @@ const { stories } = await import(join(root, "src/data/showcase-stories.ts")).cat
 const { facts } = await import(join(root, "src/data/showcase-facts.ts")).catch(() => ({ facts: {} }));
 const { extras } = await import(join(root, "src/data/showcase-extras.ts")).catch(() => ({ extras: {} }));
 const { statuses } = await import(join(root, "src/data/showcase-status.ts")).catch(() => ({ statuses: {} }));
-const { boards } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
+const { boards, topView } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
   fail(`src/data/showcase.ts could not be loaded: ${e.code ?? e.message}`);
   return { boards: [] };
 });
@@ -22,7 +22,10 @@ const text = (v) => typeof v === "string" && v.trim().length > 0;
 const list = (v) => Array.isArray(v) && v.length > 0;
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 
+const gallery = read(join(root, "dist/showcase/index.html"));
+if (!gallery) fail("Missing board showcase");
 const home = read(join(root, "dist/index.html"));
+if (home && !home.includes('href="/showcase/"')) fail("Homepage must link to the showcase");
 if (home === null) fail("dist/index.html missing: run `pnpm build` first");
 else if (!home.includes('class="menu-toggle"') || !home.includes('aria-controls="primary-nav"')) fail("home page has no mobile menu toggle");
 
@@ -76,7 +79,12 @@ for (const b of boards) {
 
   const glb = existsSync(join(dir, b.assets?.glb ?? "\0")) ? readFileSync(join(dir, b.assets.glb)) : null;
   if (glb !== null) {
-    const { materials = [] } = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString("utf8"));
+    const { materials = [], meshes = [], nodes = [] } = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString("utf8"));
+    for (const layer of ["copper", "pad"]) {
+      if (![...meshes, ...nodes].some((item) => item.name?.endsWith("_" + layer))) {
+        fail(`${where}: GLB is missing ${layer} geometry`);
+      }
+    }
     if (!materials.some((m) => m.alphaMode === "BLEND")) fail(`${where}: GLB has no solder mask (export with --include-soldermask)`);
   }
 
@@ -145,8 +153,16 @@ for (const b of boards) {
     const wantMore = Math.min(2, boards.length - 1);
     const shown = (page.match(/class="sc-card"/g) ?? []).length;
     if (shown !== wantMore) fail(`${where}: "More boards" shows ${shown} cards, expected ${wantMore}`);
-    for (const id of ["story", "board", "files", "try"]) {
+    for (const id of ["story", "board", "schematic", "files", "try"]) {
       if (!page.includes(`id="${id}"`)) fail(`${where}: page has no section id="${id}"`);
+    }
+    const preview = topView(b);
+    if (!existsSync(join(root, "dist", preview)) || !page.includes(preview) || !gallery?.includes(preview)) {
+      fail(`${where}: missing KiCad top view`);
+    }
+    const views = [...page.matchAll(/aria-controls="(board-[^"]+)" aria-pressed="(true|false)"/g)];
+    if (views.map(([, id, active]) => id + ":" + active).join() !== "board-model:true,board-render:false") {
+      fail(`${where}: expected 3D first and the board photo second`);
     }
     if (!page.includes("data-board-viewer")) fail(`${where}: page has no 3D viewer hook`);
     if (!page.includes('class="menu-toggle"') || !page.includes('aria-controls="primary-nav"')) fail(`${where}: page has no mobile menu toggle`);
@@ -187,8 +203,8 @@ for (const b of boards) {
     }
     if ((page.match(/<button[^>]*\sdata-copy(?=[\s>=])/g) ?? []).length < 2) fail(`${where}: source and brief blocks need Copy buttons`);
   }
-  if (home !== null && !home.includes(`href="/showcase/${b.slug}/"`)) {
-    fail(`${where}: homepage has no card linking to /showcase/${b.slug}/`);
+  if (gallery !== null && !gallery.includes(`href="/showcase/${b.slug}/"`)) {
+    fail(`${where}: showcase has no card linking to /showcase/${b.slug}/`);
   }
 }
 

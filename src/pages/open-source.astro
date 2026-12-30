@@ -1,0 +1,143 @@
+---
+import FeatureIcon from "../components/FeatureIcon.astro";
+import Page from "../components/Page.astro";
+const docsUrl = "https://www.absmach.eu/docs/synth/user-guide/quick-start/";
+const githubUrl = "https://github.com/absmach/synth";
+const capabilities = [
+  ["source", "SynthSpec and Git", "Describe power rails, connections, differential pairs, keepouts and placement hints in text. Review a circuit change as a Git diff.", "Browse example boards", "tree/main/examples"],
+  ["registry", "Component registry", "Look up pin assignments, footprints and electrical limits. Add a missing part to your library and review its pinout against the datasheet.", "Explore the registry", "tree/main/registry"],
+  ["board", "Schematic and PCB", "Generate a schematic from circuit groups. Import a KiCad project and preserve existing copper on nets whose connections and placement stay unchanged.", "KiCad workflows", "blob/main/docs/kicad-workflows.md"],
+  ["routing", "Placement and routing", "Set board geometry and part positions. Route with FastRoute or choose another engine, then check the resulting copper independently.", "Compare routers", "blob/main/docs/autorouters.md"],
+  ["checks", "Electrical and layout checks", "If a 5 V rail feeds a chip whose registry entry limits its supply to 3.6 V, Synth flags the pin and net and reports both voltages.", "Read the diagnostics", "tree/main/docs/diagnostics"],
+  ["spice", "SPICE testbenches", "Keep a testbench alongside the circuit. Use ngspice to measure operating points, sweep frequencies and test signals against limits.", "Write a testbench", "blob/main/docs/spice-sim.md"],
+  ["copper", "Copper analysis", "Estimate resistance and inductance between pads from the tracks, vias and pours in a routed KiCad board.", "Inspect routed copper", "blob/main/docs/copper.md"],
+  ["release", "Release checks", "Run validation, design rules and available testbenches in CI. A required check that can’t run blocks the release and reports why.", "Set up release checks", "blob/main/docs/release-checks.md"],
+  ["fab", "Fabrication files", "Export an editable KiCad project and bill of materials. With KiCad CLI installed, generate Gerbers, drill files and a STEP model.", "See the export options", "blob/main/docs/kicad-workflows.md"],
+] as const;
+const tools = [
+  ["Draft a circuit", "Read the language reference and look up real pin names before writing connections.", "synth_language_reference", "synth_search_registry"],
+  ["Research a component", "Search supplier catalogs for specs and datasheet links. Query Synth’s circuit rules to spot missing parts such as I²C pull-up resistors.", "synth_get_part_web", "synth_query_knowledge"],
+  ["Check and repair", "Locate errors, request a fix and validate the edited source again.", "synth_validate", "synth_fix"],
+  ["Place and route", "Try placement hints and routing constraints, then inspect the resulting layout.", "synth_place_with_hints", "synth_route_with_constraints"],
+  ["Simulate and export", "Run a testbench and generate the KiCad project for review.", "synth_simulate", "synth_export"],
+];
+const commands = [
+  ["Validate the environmental logger", "synth validate examples/env_logger/env_logger.synth --format json"],
+  ["Run an AC sweep with ngspice", "synth sim examples/rc_filter/rc_filter.synth"],
+  ["Export a minimal KiCad project", "synth export-kicad fixtures/designs/hello.synth --out output/hello"],
+];
+import circuit from "../../public/showcase/usb-uart/usb_uart.synth?raw";
+const source = circuit
+  .split("\n")
+  .filter((line) => !line.startsWith("//"))
+  .slice(0, 13)
+  .join("\n");
+---
+
+<Page
+  title="Open-source PCB compiler and MCP server | Synth"
+  description="Use SynthSpec, the local CLI and the Synth MCP server to design, route, check and export circuit boards with your own tools and AI agent."
+>
+  <section class="wrap section-pad split">
+    <div>
+      <p class="eyebrow">Apache 2.0</p>
+      <h1>Open-source PCB compiler</h1>
+      <p class="lead">
+        Synth turns a text file into a KiCad schematic, a routed PCB and a bill of materials.
+        Run the compiler locally from your terminal, in CI or through your own AI agent.
+      </p>
+      <p>The compiler, CLI, component registry and MCP server are open source. You can use them independently of Synth Studio.</p>
+      <div class="actions" style="margin-top: 26px">
+        <a class="button button-primary" href={`${githubUrl}#install`}>
+          Install Synth ↗
+        </a>
+        <a class="button button-outline" href="#mcp">
+          MCP server ↓
+        </a>
+      </div>
+    </div>
+    <figure class="source">
+      <figcaption>usb_uart.synth · excerpt</figcaption>
+      <pre><code>{source}</code></pre>
+    </figure>
+  </section>
+  <section id="mcp" class="tint section-pad">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Model Context Protocol</p>
+        <h2>Connect your AI agent</h2>
+        <p class="lead">
+          The Synth MCP server gives your agent access to the same compiler you use in the terminal.
+          The model proposes a change, calls a tool and reads the findings before deciding what to try next.
+        </p>
+        <p>In your MCP client, set the command to <code>synth</code> and pass <code>mcp</code> and <code>--stdio</code> as separate arguments.</p>
+        <pre class="source launch"><code>synth mcp --stdio</code></pre>
+        <a class="text-link" href={`${githubUrl}/tree/main/crates/synth-mcp`}>MCP server guide ↗</a>
+        <aside>
+          <h3>Watch an agent design an LED blinker</h3>
+          <p>Follow a recorded MCP session as the agent searches the registry, adds a missing part and sets placement for a two-layer NE555 board.</p>
+          <a class="text-link" href="https://asciinema.org/a/1271350">Watch the terminal recording ↗</a>
+        </aside>
+      </div>
+      <div>
+        {tools.map(([title, detail, ...names]) => (
+          <article class="tool">
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            <div>{names.map(name => <code>{name}</code>)}</div>
+          </article>
+        ))}
+        <p>Use <code>synth_load_tools</code> to load the <code>advanced</code> group for simulation, impedance and component temperature-rise estimates, or <code>sourcing</code> for cost and supply tools.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section-pad">
+    <h2>What you can build locally</h2>
+    <div class="columns capabilities">
+      {capabilities.map(([icon, title, detail, label, path]) => (
+        <article>
+          <FeatureIcon name={icon} />
+          <h3>{title}</h3>
+          <p>{detail}</p>
+          <a href={`${githubUrl}/${path}`}>{label} ↗</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="tint section-pad">
+    <div class="wrap split">
+      <div>
+        <h2>Try the CLI</h2>
+        <p class="lead">Install Synth from the main branch and run these commands from the repository root. The AC sweep also requires ngspice.</p>
+        <a href={docsUrl} class="text-link">Read the quick start ↗</a>
+      </div>
+      <div>
+        {commands.map(([label, line]) => (
+          <figure class="command">
+            <figcaption>{label}</figcaption>
+            <pre class="source"><code>{line}</code></pre>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>
+<style>
+  aside { margin-top: 32px; border-left: 3px solid var(--primary); padding-left: 20px; }
+  aside p { color: var(--muted); margin: 10px 0 14px; }
+  .source pre { white-space: pre-wrap; padding-inline: clamp(12px, 4vw, 24px); }
+  .tool, .capabilities article { border-top: 1px solid #bdd4c6; padding-top: 20px; }
+  .tool { margin-bottom: 24px; }
+  .tool p { color: var(--muted); margin: 8px 0 12px; }
+  .tool div { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  code { font: 0.94em/1.6 var(--mono); overflow-wrap: anywhere; }
+  .tool code { color: var(--primary); }
+  .capabilities { margin-top: 44px; row-gap: 36px; }
+  .capabilities article { display: flex; flex-direction: column; }
+  .capabilities a { margin-top: auto; }
+  .command + .command { margin-top: 20px; }
+  .command figcaption { font-weight: 550; margin-bottom: 8px; }
+  .launch, .command pre { padding: 16px 20px; white-space: pre-wrap; margin: 0; border-radius: 9px; }
+  .launch { margin: 20px 0; }
+  .split > * { min-width: 0; }
+</style>

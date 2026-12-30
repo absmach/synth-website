@@ -1,0 +1,177 @@
+---
+const base = import.meta.env.BASE_URL;
+interface Props {
+  mode?: "Board" | "Firmware" | "Lab";
+}
+const { mode = "Board" } = Astro.props;
+const tours = {
+  Board: [
+    {
+      id: "review",
+      label: "PCB review",
+      image: "synth-live-rp2350-board.png",
+      alt: "Synth Studio showing the populated RP2350 Edge Logger PCB, design chat, completed build state, and 65 components",
+      title: "Review a real board in context.",
+      description:
+        "Inspect the RP2350 Edge Logger layout alongside the conversation that shaped it. Select the screenshot to see it at full size.",
+    },
+    {
+      id: "schematic",
+      label: "Schematic",
+      image: "synth-live-rp2350-schematic.png",
+      alt: "Synth Studio showing the RP2350 Edge Logger native KiCad schematic beside design chat",
+      title: "Trace the circuit.",
+      description:
+        "Switch to the native KiCad schematic, inspect symbols and nets, and keep the same board context in view.",
+    },
+    {
+      id: "sourcing",
+      label: "JLCPCB lookup",
+      image: "synth-live-rp2350-sourcing.png",
+      alt: "Synth Studio showing RP2350A searched in the JLCPCB catalog with LCSC part numbers and stock",
+      title: "Check component availability.",
+      description:
+        "Search the JLCPCB catalog by MPN, compare LCSC matches and stock, and keep sourcing decisions attached to the board.",
+    },
+  ],
+  Firmware: [
+    {
+      id: "program",
+      label: "Zephyr firmware",
+      image: "fw-good.png",
+      alt: "Zephyr C source and simulator output for the STM32G030 sensor node",
+      title: "Read a sensor and log the result",
+      description:
+        "On the simulated board, the program reads the BME680 chip ID at address 0x76, checks the EEPROM at 0x50 and starts logging samples.",
+    },
+    {
+      id: "build",
+      label: "Build and pinout",
+      image: "fw-build.png",
+      alt: "Studio device tree editor, wiring check and memory usage for the Zephyr build",
+      title: "Check the build against the board",
+      description:
+        "The sensor node uses PB6 for the I²C clock and PB7 for data. The build matched the wiring and used 22.5 KB of flash and 3.2 KB of RAM.",
+    },
+    {
+      id: "fault",
+      label: "Missing sensor",
+      image: "fw-fault.png",
+      alt: "Renode simulator output identifying no response from the BME680 while EEPROM access succeeds",
+      title: "Run the same binary without U3",
+      description:
+        "Remove the BME680 in simulation. The program reports no answer at 0x76 while the EEPROM still responds. The bus is still working, which narrows the search to the sensor.",
+    },
+    {
+      id: "checks",
+      label: "Fault tests",
+      image: "fw-checks.png",
+      alt: "Zephyr simulation results for the sensor node and variants with injected faults",
+      title: "One program, seven simulated boards",
+      description: "The self-test passed on the original design and detected all six injected faults, including a missing pull-up and a shorted bus. Studio marks coverage as partial because this run did not list untested behavior.",
+    },
+  ],
+  Lab: [
+    {
+      id: "scope",
+      label: "Oscilloscope",
+      image: "fw-scope.png",
+      alt: "Clock and data waveforms during an I²C exchange with the simulated BME680",
+      title: "Follow a sensor read",
+      description:
+        "The yellow trace is the clock. The blue trace carries the request for register 0xD0 and the sensor’s reply, 0x61.",
+    },
+    {
+      id: "messages",
+      label: "I²C messages",
+      image: "fw-i2c.png",
+      alt: "Decoded I²C reads and writes for the simulated sensor node",
+      title: "Inspect each transaction",
+      description: "Follow the bytes sent to each device and check which addresses acknowledge a request.",
+    },
+    {
+      id: "power",
+      label: "Power-up",
+      image: "fw-lab.png",
+      alt: "Lab supply controls and simulated signals as power reaches the sensor node",
+      title: "Watch the supply come up",
+      description:
+        "See how the board responds to a 5 V input and inspect the simulated supply current, regulator output and reset signal.",
+    },
+  ],
+};
+const views = tours[mode];
+---
+
+<div class="workspace-showcase">
+  <div class="view-tabs" role="tablist" aria-label={mode + " screenshots"}>
+    {views.map((view) => (
+      <button
+        id={`tab-${view.id}`}
+        role="tab"
+        aria-selected={view === views[0] ? "true" : "false"}
+        aria-controls={`panel-${view.id}`}
+        tabindex={view === views[0] ? 0 : -1}
+      >
+        {view.label}
+      </button>
+    ))}
+  </div>
+  {views.map((view) => (
+    <div
+      id={`panel-${view.id}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${view.id}`}
+      tabindex="0"
+      hidden={view !== views[0]}
+      class="view-panel"
+    >
+      <a
+        href={`${base}images/${view.image}`}
+        target="_blank"
+        rel="noopener"
+        title="Open full-size screenshot"
+      >
+        <img
+          src={`${base}images/${view.image}`}
+          alt={view.alt}
+          width={mode === "Board" ? 1926 : 1470}
+          height={mode === "Board" ? 1286 : 940}
+          loading="lazy"
+        />
+      </a>
+      <div class="view-caption">
+        <h3>{view.title}</h3>
+        <p>{view.description}</p>
+      </div>
+    </div>
+  ))}
+</div>
+<script>
+  document.querySelectorAll(".view-tabs").forEach((group) => {
+    const tabs = [...group.querySelectorAll<HTMLButtonElement>("[role='tab']")];
+    function activateTab(tab: HTMLButtonElement) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute("aria-controls") || "");
+        if (panel) panel.hidden = !selected;
+      });
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let target = index;
+        if (event.key === "ArrowRight") target = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") target = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") target = 0;
+        else if (event.key === "End") target = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateTab(tabs[target]);
+        tabs[target].focus();
+      });
+    });
+  });
+</script>

@@ -1,264 +1,174 @@
 ---
-import "../../styles.css";
-import "../styles/showcase.css";
-import { boards } from "../data/showcase";
-import { extras, categories } from "../data/showcase-extras";
-import { statuses } from "../data/showcase-status";
-import { classes } from "../data/showcase-classes";
-import SiteHeader from "../components/SiteHeader.astro";
+import FeatureIcon from "../components/FeatureIcon.astro";
+import DesignLoop from "../components/DesignLoop.astro";
+import FAQ from "../components/FAQ.astro";
+import Page from "../components/Page.astro";
+import { boards, topView } from "../data/showcase";
 
-const base = import.meta.env.BASE_URL;
-const appUrl = "https://app.synth.absmach.eu/login";
-const betaAccessUrl = "#beta";
-const betaUrl = "https://app.synth.absmach.eu/api/beta-requests";
-const docsUrl = "https://www.absmach.eu/docs/synth/user-guide/quick-start/";
-const githubUrl = "https://github.com/absmach/synth";
-const contactUrl = "https://www.absmach.eu/contact/";
-const canonicalUrl = Astro.site ?? Astro.url;
-const socialImage = new URL(`${base}images/og-usb-uart.jpg`, Astro.site);
-const views = [
-  { id: "review", label: "PCB review", image: "synth-live-rp2350-board.png", alt: "Light-mode Synth React workspace showing the populated RP2350 Edge Logger PCB, design chat, completed build state, and 65 components", title: "Review a real board in context.", description: "Open a populated RP2350 Edge Logger workspace, inspect the routed layout, and keep the design chat beside the board." },
-  { id: "schematic", label: "Schematic", image: "synth-live-rp2350-schematic.png", alt: "Light-mode Synth React workspace showing the RP2350 Edge Logger native KiCad schematic beside design chat", title: "Trace the circuit, not just the picture.", description: "Switch to the native KiCad schematic, inspect symbols and nets, and keep the same board context in view." },
-  { id: "3d", label: "3D view", image: "synth-live-rp2350-3d.png", alt: "Light-mode Synth React workspace showing the RP2350 Edge Logger native KiCad 3D board with components and camera controls", title: "See the board in three dimensions.", description: "Orbit the native 3D board, change the camera, and inspect the physical result before you export." },
-  { id: "sourcing", label: "JLCPCB lookup", image: "synth-live-rp2350-sourcing.png", alt: "Light-mode Synth React workspace showing RP2350A searched in the JLCPCB catalog with LCSC part numbers and stock", title: "Carry parts toward procurement.", description: "Search the JLCPCB catalog by MPN, compare LCSC matches and stock, and keep sourcing decisions attached to the board." },
-];
-const details = [
-  { icon: "{ }", title: "Source", text: "Open the circuit source when you want to look closer. Edit a draft, import a .synth file, or take the source with you." },
-  { icon: "▦", title: "Parts & connections", text: "Explore the reference BOM, inspect component pins, and bring a part into the conversation when you have a question." },
-  { icon: "⌁", title: "Physical settings", text: "Give the design its boundaries: board size, layers, placement requests, and routing preferences, all within reach." },
-  { icon: "✓", title: "Checks & versions", text: "Inspect what has been checked, see what is still unknown, and return to an earlier snapshot as you explore." },
-];
-const faqs = [
-  { question: "Do I need to write circuit code?", answer: "No. Describe your board in plain language and the assistant turns it into a design proposal you can inspect and refine. Open Source, Parts, or Checks when you want engineering depth. The open-source compiler and MCP tools are a separate path for engineers who prefer a local, code-based workflow." },
-  { question: "What does the live app let me do?", answer: "Open Synth to create a board from a description, work on the design through the assistant, switch between Schematic, Board, and 3D views, review diagnostics in Checks, and export KiCad files for manufacturing. The public site shows the workflow; the live app is where the work happens." },
-  { question: "Will I lose my conversation when I switch views?", answer: "No. One conversation stays beside the design canvas, schematic, and 3D view. Drafts stay with that session. On mobile, Board and Chat switch between surfaces. Your work is saved to your Synth account across sessions." },
-  { question: "Can I keep working in KiCad?", answer: "Yes. The Synth compiler exports native KiCad schematics, PCB layouts, project files, and a BOM. Keep changes in the .synth source if you want them preserved on regeneration." },
-  { question: "What is open source?", answer: "The Community compiler, CLI, MCP tools, and component registry are available under Apache-2.0. Run them locally, connect your own compatible agent, and inspect or extend the implementation. The managed Synth application builds on that foundation." },
-  { question: "When is a board ready to manufacture?", answer: "A board needs engineering review and passed checks on the exact design revision before fabrication. The Synth compiler produces structured diagnostics distinguishing passed, failed, and unavailable checks. Manufacturing export produces Gerbers and a BOM once the design is approved." },
+const features = [
+  ["specs", "Specs and datasheets", "Synth can look up parts and datasheet links in supplier catalogs. The agent can also read specs from PDFs you attach.", "board"],
+  ["agent", "AI circuit design", "Ask the agent to select parts and write the connections and constraints in SynthSpec.", "board"],
+  ["board", "Schematics and PCB layout", "Trace a net from the schematic to the copper and open both files in KiCad.", "board"],
+  ["routing", "Placement and routing", "Set placement constraints and let the agent try moves, reroute and compare results.", "board"],
+  ["checks", "Electrical and EMC checks", "Check supply voltages against component limits and flag wiring errors, tight clearances and long crystal traces.", "board"],
+  ["spice", "SPICE simulation", "Run ngspice testbenches and inspect gain, phase and transient waveforms.", "lab"],
+  ["heat", "Current heat maps", "Find traces and vias closest to their current limits for a chosen temperature rise.", "lab"],
+  ["case", "Enclosure design", "Fit a base and lid around the PCB, check connector clearances and export STL or STEP.", "case"],
+  ["firmware", "Firmware", "Generate code for the board’s pinout, build Zephyr on supported targets and run it in Renode.", "firmware"],
+  ["lab", "Virtual lab", "Inject signals, inspect waveforms and read I²C messages and serial output.", "lab"],
+  ["fab", "BOM and fabrication", "Check part numbers and stock, review the bill of materials and export Gerber and drill files.", "manufacturing"],
+  ["order", "JLCPCB ordering", "Connect your JLCPCB account, request a quote and confirm the order for the reviewed revision.", "manufacturing"],
+] as const;
+const showcase = [
+  ["cm4-carrier", "Raspberry Pi CM4 carrier", "Ethernet, HDMI and USB on a 100 × 80 mm board."],
+  ["ice40-hdmi-node", "FPGA video output", "An iCE40 driving DVI-style video over an HDMI connector."],
+  ["multirail-compute-node", "Multi-rail compute node", "USB-C, SPI flash and four sequenced power rails."],
+].map(([slug, title, summary]) => {
+  const board = boards.find((item) => item.slug === slug)!;
+  return { ...board, title, summary, layersCount: board.layers.length };
+});
+
+const featured = [
+  ["multirail-compute-node", "Multi-rail compute node"],
+  ["irrigation-controller", "Irrigation controller"],
+  ["ice40-hdmi-node", "iCE40 HDMI node"],
 ];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Synth is conversational PCB design for embedded teams. Describe a board, inspect the design, review engineering checks, and continue in KiCad." />
-    <meta name="theme-color" content="#fafaf6" />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <link rel="preload" href={`${base}fonts/dm-sans.ttf`} as="font" type="font/ttf" crossorigin />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Synth — Conversational PCB design for embedded teams." />
-    <meta property="og:description" content="Describe a board, inspect the design, review engineering checks, and continue in KiCad." />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Synth" />
-    <meta property="og:image" content={socialImage} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The USB-C dual UART and RS-485 adapter board rendered in 3D" />
-    <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content="The USB-C dual UART and RS-485 adapter board rendered in 3D" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Synth — Conversational PCB design for embedded teams</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader
-      docsUrl={docsUrl}
-      ctaHref={betaAccessUrl}
-      ctaLabel="Request beta access"
-      links={[
-        { href: "#showcase", label: "Showcase" },
-        { href: "#workspace", label: "The experience" },
-        { href: "#open-source", label: "Open source" },
-        { href: "#beta", label: "Beta access" },
-      ]}
-    />
 
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="wrap hero-inner">
-          <p class="eyebrow">CONVERSATIONAL PCB DESIGN WORKSPACE</p>
-          <h1 id="hero-title">Describe a board.<br /><span>See it take shape.</span></h1>
-          <p class="hero-lede">Synth turns a plain-language idea into a reviewable PCB design. Explore the schematic, 3D board, parts, and checks before you hand it off to KiCad.</p>
-          <div class="hero-proof" aria-label="What Synth helps you do">
-            <span style="--p:0"><strong>01</strong> Describe the idea</span>
-            <span style="--p:1"><strong>02</strong> Inspect the design</span>
-            <span style="--p:2"><strong>03</strong> Export to KiCad</span>
+<Page
+  title="Synth — Design circuit boards as code"
+  description="Design PCBs with an AI agent that checks and revises its work using the open-source Synth compiler. Export KiCad files, simulate circuits and build firmware."
+>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="eyebrow">Agentic PCB design</p>
+        <h1>
+          Design circuit
+          <br />
+          boards <span>as code.</span>
+        </h1>
+        <p class="lead">
+          Describe your board. Synth’s AI agent drafts the circuit, places parts and routes the PCB.
+          It uses feedback from the open-source Synth compiler to fix problems and check each revision.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="/open-source/">
+            Get started <span>→</span>
+          </a>
+          <a class="button button-outline" href="/studio/">
+            Explore Studio
+          </a>
+        </div>
+      </div>
+      <div class="display" role="group" aria-label="Featured boards">
+        <div aria-live="polite">
+          {featured.map(([slug, name], i) => (
+            <a class="example" hidden={i !== 0} href={`/showcase/${slug}/`}>
+              <img
+                src={`/images/boards/${slug}.png`}
+                width="1500"
+                height="1125"
+                fetchpriority={i === 0 ? "high" : "low"}
+                alt=""
+              />
+              <span>{name} ↗</span>
+            </a>
+          ))}
+        </div>
+        <div class="controls">
+          <button aria-label="Previous board">←</button>
+          <button aria-label="Next board">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <DesignLoop />
+  <section class="wrap examples section-pad">
+    <div class="row">
+      <h2>Made with Synth</h2>
+      <a class="text-link" href="/showcase/">
+        View all boards →
+      </a>
+    </div>
+    <div class="columns">
+      {showcase.map((board) => (
+        <a class="preview" href={`/showcase/${board.slug}/`}>
+          <div>
+            <img loading="lazy" src={topView(board)} alt={board.title} />
           </div>
-          <div class="closing-actions hero-actions">
-            <a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#workspace">See a real board <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-      </section>
+          <p>{board.layersCount} copper layers</p>
+          <h3>{board.title}</h3>
+          <span>{board.summary}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section-pad tint">
+    <div class="wrap split studio-intro">
+      <div>
+        <h2>Synth Studio</h2>
+        <p class="lead">
+          Design the board, fit its case, build the firmware and probe signals in the virtual lab.
+        </p>
+        <a href="/studio/" class="text-link">
+          Explore Studio →
+        </a>
+      </div>
+      <a href="/studio/" class="tour-preview">
+        <img
+          src="/images/synth-live-rp2350-board.png"
+          alt="Explore the RP2350 layout and design chat in Synth Studio"
+          width="1926"
+          height="1286"
+          loading="lazy"
+        />
+      </a>
+    </div>
+    <nav id="features" class="wrap studio-links" aria-label="Synth Studio features">
+      {features.map(([icon, title, detail, section]) => (
+        <a href={`/studio/#${section}`}>
+          <span class="feature-mark" aria-hidden="true"><FeatureIcon name={icon} />↗</span>
+          <strong>{title}</strong>{detail}
+        </a>
+      ))}
+    </nav>
+  </section>
+  <FAQ />
+</Page>
+<style>
+  .feature-mark { display: flex; justify-content: space-between; color: var(--primary); font-size: 19px; }
+  #features { margin-top: 54px; row-gap: 32px; }
+  @media (min-width: 891px) and (max-width: 1150px) {
+    #features { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 600px) {
+    #features { grid-template-columns: 1fr; row-gap: 20px; }
+  }
+  .studio-intro {
+    align-items: center;
+  }
+  .tour-preview img {
+    height: auto;
+  }
+</style>
+<script>
+  function followLegacyLink() {
+    const route = location.hash.slice(1);
+    if (["showcase", "workspace", "open-source", "beta", "details"].includes(route)) {
+      location.replace(`/${["details", "workspace"].includes(route) ? "studio" : route}/${location.search}`);
+    }
+  }
+  followLegacyLink();
+  window.addEventListener("hashchange", followLegacyLink);
 
-      <section id="showcase" class="showcase-section wrap" aria-labelledby="showcase-title">
-        <div class="showcase-heading"><div><span class="eyebrow">MADE WITH SYNTH</span><h2 id="showcase-title">Real boards. Open files.</h2></div><a class="text-link" href={githubUrl}>Source on GitHub <span aria-hidden="true">↗</span></a></div>
-        <div class="sc-classes">
-          <p><strong>Synth qualification classes.</strong> Synth tests itself on boards in four classes, A to D, four boards each. They are Synth's own scale, not IPC performance classes.</p>
-          <ul>{Object.entries(classes).map(([k, v]) => <li><strong>Class {k}.</strong> {v}</li>)}</ul>
-        </div>
-        <div class="sc-filter" role="group" aria-label="Filter the boards by what they do">
-          <button type="button" class="sc-filter-btn" data-cat="" aria-pressed="true">All</button>
-          {categories.filter((c) => boards.some((b) => extras[b.slug]?.category === c)).map((c) => <button type="button" class="sc-filter-btn" data-cat={c} aria-pressed="false">{c}</button>)}
-        </div>
-        <div class="sc-cards" data-cards>
-          {boards.map(board => <a class="sc-card" data-category={extras[board.slug]?.category ?? ""} href={`${base}showcase/${board.slug}/`}>
-            <div class="sc-card-image"><img src={`${base}showcase/${board.slug}/${board.assets.render}`} alt={board.renderAlt} width="1600" height="1100" loading="lazy" /></div>
-            <div class="sc-card-copy">{extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}<h3>{board.title}</h3><p>{board.tagline}</p>{statuses[board.slug] && <p class="sc-card-status">{statuses[board.slug].label}</p>}<p class="sc-card-facts">{board.stats.filter(s => s.label === "Overall size" || s.label === "Layers").map(s => <span>{s.label} {s.value}</span>)}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
-          </a>)}
-        </div>
-      </section>
-
-      <section id="workspace" class="workspace-section wrap" aria-labelledby="workspace-title">
-        <div class="showcase-heading"><div><span class="eyebrow">FROM IDEA TO ELECTRONICS</span><h2 id="workspace-title">A place to think. A place to build.</h2></div><a class="text-link" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a></div>
-        <div class="workspace-showcase">
-          <div class="showcase-toolbar"><div class="project-label"><span class="project-icon" aria-hidden="true">✧</span><span>demo-rp2350-edge-logger-001 <small>LIVE APP</small></span></div><div class="view-tabs" role="tablist" aria-label="Explore the Synth app">
-            {views.map(view => <button id={`tab-${view.id}`} role="tab" aria-selected={view.id === "review" ? "true" : "false"} aria-controls={`panel-${view.id}`} tabindex={view.id === "review" ? 0 : -1}>{view.label}</button>)}
-          </div></div>
-          {views.map(view => <div id={`panel-${view.id}`} role="tabpanel" aria-labelledby={`tab-${view.id}`} tabindex="0" hidden={view.id !== "review"} class="view-panel"><img src={`${base}images/${view.image}`} alt={view.alt} width="1926" height="1286" loading="lazy" /><div class="view-caption"><h3>{view.title}</h3><p>{view.description}</p></div></div>)}
-        </div>
-        <div class="workspace-footnote"><p><span class="status-dot"></span> Screenshots from the live Synth application.</p><a href={betaAccessUrl}>Request access to build your own <span aria-hidden="true">→</span></a></div>
-        <div class="workflow-steps">
-          <article><span>01 / DESCRIBE</span><h3>Start with what you imagine.</h3><p>A sensor board. A connected device. A first experiment. Put the idea into words and start from there.</p></article>
-          <article><span>02 / DEVELOP</span><h3>Keep the conversation going.</h3><p>Ask questions, describe changes, and explore the board. The canvas and chat stay close together.</p></article>
-          <article><span>03 / DELIVER</span><h3>Review and export.</h3><p>Check diagnostics, approve the design, and export KiCad schematics, layouts, and a BOM for manufacturing.</p></article>
-        </div>
-      </section>
-
-      <section id="details" class="details-section section-pad">
-        <div class="wrap details-layout">
-          <div class="details-copy"><p class="eyebrow">SIMPLE TO START. ROOM TO GO DEEPER.</p><h2>Stay in the flow.<br /><span>Open the details.</span></h2><p>Keep the board and your conversation in view. Source, parts, connections, checks, and versions open in their own tabs when you want to look closer.</p><p>On a smaller screen, switch between Board and Chat. Your idea stays in the same conversation.</p><a class="text-link" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a></div>
-          <div class="details-tools"><div class="details-bar"><span>Details</span><span class="details-badge">THERE WHEN YOU NEED THEM</span><span aria-hidden="true">⌄</span></div>{details.map((item, index) => <details class="tool-detail" open={index === 0}><summary><span class="tool-icon" aria-hidden="true">{item.icon}</span>{item.title}<span class="detail-plus" aria-hidden="true">+</span></summary><p>{item.text}</p></details>)}<p class="details-note">All of these tools are available in the live Synth app.</p></div>
-        </div>
-      </section>
-
-      <section id="open-source" class="foundation-section section-pad">
-        <div class="wrap">
-          <div class="section-heading split-heading"><div><p class="eyebrow">OPEN ENGINEERING UNDERNEATH</p><h2>A simple beginning.<br />A solid foundation.</h2></div><p class="heading-aside">The conversational experience builds on Synth’s open compiler and agent tools. The engineering is there to inspect, run, and make your own.</p></div>
-          <div class="foundation-grid">
-            <article><span class="foundation-symbol" aria-hidden="true">{"{ }"}</span><h3>Readable circuit source.</h3><p>Parts, connections, and constraints live in .synth files. Inspect a design, review a diff, or keep it in Git.</p><a href={`${githubUrl}/tree/main/examples`}>Explore the examples <span aria-hidden="true">↗</span></a></article>
-            <article><span class="foundation-symbol" aria-hidden="true">⌁</span><h3>Checks with useful answers.</h3><p>The compiler reports structured diagnostics that an engineer or agent can act on. Missing evidence stays visible.</p><a href={docsUrl}>Meet the compiler <span aria-hidden="true">↗</span></a></article>
-            <article><span class="foundation-symbol" aria-hidden="true">↗</span><h3>A path into KiCad.</h3><p>The compiler exports native schematics, PCB layouts, and BOMs for inspection and downstream work.</p><a href={docsUrl}>Explore KiCad output <span aria-hidden="true">↗</span></a></article>
-          </div>
-          <div class="entry-grid">
-            <article class="entry-card workspace-entry"><span class="entry-label">THE LIVE APPLICATION</span><h3>Request your workspace.</h3><p>Tell us what you are building. We will review your request and send an invitation when your workspace is ready.</p><a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a></article>
-            <article class="entry-card compiler-entry"><span class="entry-label">THE OPEN-SOURCE COMPILER</span><h3>Build your own workflow.</h3><p>Run the compiler locally, connect your own MCP-compatible agent, and work directly with circuit source. Apache-2.0.</p><a class="button button-outline" href={docsUrl}>Use the open compiler <span aria-hidden="true">↗</span></a><a class="entry-secondary" href={githubUrl}>Explore the source on GitHub <span aria-hidden="true">↗</span></a></article>
-          </div>
-          <div class="team-note"><p>Building with a team? <span>Talk to us about managed Synth and engineering support.</span></p><a href={contactUrl}>Let’s talk <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </section>
-
-      <section class="launch-section section-pad" aria-labelledby="launch-title">
-        <div class="wrap">
-          <div class="section-heading split-heading">
-            <div><p class="eyebrow">A CLEAR PATH TO PRODUCTION</p><h2 id="launch-title">Start with intent.<br /><span>Finish with evidence.</span></h2></div>
-            <p class="heading-aside">Synth helps teams move from an idea to a reviewable electronics design. The managed app is the fastest way in; the open compiler keeps the work inspectable and portable.</p>
-          </div>
-          <div class="entry-grid launch-path-grid">
-            <article class="entry-card workspace-entry"><span class="entry-label">BUILD IN THE MANAGED APP</span><h3>Turn a brief into a board.</h3><p>Request access, then describe the device, work beside the canvas, and keep the conversation attached to the design as it develops.</p><a class="button button-primary" href={betaAccessUrl}>Request beta access <span aria-hidden="true">→</span></a></article>
-            <article class="entry-card compiler-entry"><span class="entry-label">KEEP THE ENGINEERING OPEN</span><h3>Inspect, export, continue.</h3><p>Review source and diagnostics, then take native KiCad files and a BOM into the tools your team already trusts.</p><a class="button button-outline" href={docsUrl}>Read the engineering docs <span aria-hidden="true">↗</span></a></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="faq-section section-pad wrap" aria-labelledby="faq-title"><div><p class="eyebrow">A FEW GOOD QUESTIONS</p><h2 id="faq-title">Curiosity.<br />Encouraged.</h2><a class="text-link" href={docsUrl}>Go deeper in the docs <span aria-hidden="true">↗</span></a></div><div class="faq-list">{faqs.map(faq => <details><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</div></section>
-
-      <section id="beta" class="beta-section section-pad" aria-labelledby="beta-title">
-        <div class="wrap beta-layout">
-          <div class="beta-copy"><p class="eyebrow">PRIVATE BETA</p><h2 id="beta-title">Bring us the board<br /><span>you want to build.</span></h2><p>Tell us what you are working on. We are opening Synth gradually and will follow up when a workspace is a good fit.</p><p class="beta-note">A request is not an account or a promise of access. We only use your details to review the request and contact you about Synth.</p><a class="text-link" href={appUrl}>Already have access? Open Synth <span aria-hidden="true">↗</span></a></div>
-          <form class="beta-form" data-beta-form action={betaUrl} method="post">
-            <label for="beta-name">Name</label>
-            <input id="beta-name" name="name" type="text" autocomplete="name" maxlength="100" required />
-            <label for="beta-email">Email</label>
-            <input id="beta-email" name="email" type="email" autocomplete="email" maxlength="254" required />
-            <label for="beta-idea">What are you building? <span>(optional)</span></label>
-            <textarea id="beta-idea" name="idea" rows="4" maxlength="1200" placeholder="A small USB-C environmental logger…"></textarea>
-            <label class="beta-trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
-            <button class="button button-primary" type="submit"><span>Request beta access</span><span aria-hidden="true">→</span></button>
-            <p class="beta-status" data-beta-status role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
-      <section class="closing-section"><div class="closing-grid" aria-hidden="true"></div><div class="wrap closing-inner"><p class="eyebrow">FROM YOUR FIRST “WHAT IF”</p><h2>What will you<br /><span>build next?</span></h2><p>A little idea is a good place to start.</p><div class="closing-actions"><a class="button button-primary" href="#beta">Request beta access <span aria-hidden="true">↓</span></a></div><span class="closing-spark" aria-hidden="true">✳</span></div></section>
-    </main>
-
-    <footer class="site-footer"><div class="wrap footer-main"><div><a class="brand" href={base} aria-label="Synth home"><img src={`${base}images/synth-logo-monochrome.svg`} alt="Synth" width="114" height="27" /></a><p>A little idea. Something real.</p></div><div class="footer-links"><a href={betaAccessUrl}>Request beta access →</a><a href={githubUrl}>GitHub ↗</a><a href={docsUrl}>Documentation ↗</a><a href={contactUrl}>Get in touch ↗</a></div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Synth. Built openly by <a href="https://www.absmach.eu/">Abstract Machines</a>.</span><div><a href="https://www.absmach.eu/privacy/">Privacy</a><span>Paris, France <span aria-hidden="true">↗</span></span></div></div></footer>
-
-    <script>
-      // Showcase filter: show the boards of one category, or all of them.
-      const filterButtons = [...document.querySelectorAll<HTMLButtonElement>(".sc-filter-btn")];
-      const filterCards = [...document.querySelectorAll<HTMLElement>("[data-cards] .sc-card")];
-      filterButtons.forEach((button) => button.addEventListener("click", () => {
-        const category = button.dataset.cat ?? "";
-        filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-        filterCards.forEach((card) => { card.hidden = category !== "" && card.dataset.category !== category; });
-      }));
-    </script>
-    <script>
-      const liveAppUrl = "https://app.synth.absmach.eu/login";
-      const tabs = [...document.querySelectorAll<HTMLButtonElement>(".view-tabs [role='tab']")];
-      const betaSection = document.getElementById("beta");
-      const betaLinks = [...document.querySelectorAll<HTMLAnchorElement>("a[href='#beta']")];
-      function revealBetaForm() {
-        if (!betaSection) return;
-        betaSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.setTimeout(() => document.querySelector<HTMLInputElement>("#beta-name")?.focus({ preventScroll: true }), 250);
-      }
-      betaLinks.forEach(link => link.addEventListener("click", event => {
-        event.preventDefault();
-        if (window.location.hash !== "#beta") history.pushState(null, "", "#beta");
-        revealBetaForm();
-      }));
-      if (window.location.hash === "#beta") window.setTimeout(revealBetaForm, 0);
-      function activateTab(tab: HTMLButtonElement) {
-        tabs.forEach(item => {
-          const selected = item === tab;
-          item.setAttribute("aria-selected", String(selected));
-          item.tabIndex = selected ? 0 : -1;
-          const panel = document.getElementById(item.getAttribute("aria-controls") || "");
-          if (panel) panel.hidden = !selected;
-        });
-      }
-      tabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => activateTab(tab));
-        tab.addEventListener("keydown", event => {
-          let target = index;
-          if (event.key === "ArrowRight") target = (index + 1) % tabs.length;
-          else if (event.key === "ArrowLeft") target = (index - 1 + tabs.length) % tabs.length;
-          else if (event.key === "Home") target = 0;
-          else if (event.key === "End") target = tabs.length - 1;
-          else return;
-          event.preventDefault(); activateTab(tabs[target]); tabs[target].focus();
-        });
-      });
-
-      document.querySelectorAll<HTMLFormElement>("[data-beta-form]").forEach(form => {
-        const status = form.querySelector<HTMLElement>("[data-beta-status]");
-        form.addEventListener("submit", async event => {
-          event.preventDefault();
-          if (!status) return;
-          const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
-          if (button) button.disabled = true;
-          status.textContent = "Sending your request…";
-          try {
-            const response = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok) throw new Error(result.error || "We could not save your request.");
-            const deliveryNote = result.email === "delivery_unconfirmed"
-              ? "Your request is saved. We will follow up from the team when the beta is a good fit."
-              : "We will review the board you described and email you if Synth is a good fit for the next beta group.";
-            form.innerHTML = `<p class="beta-success-eyebrow">REQUEST RECEIVED</p><h3>Thanks. We have your note.</h3><p>${deliveryNote}</p><a class="button button-primary" href="${liveAppUrl}">Already have access? Open Synth <span aria-hidden="true">↗</span></a>`;
-          } catch (error) {
-            status.textContent = error instanceof Error ? error.message : "We could not save your request. Please try again.";
-            if (button) button.disabled = false;
-          }
-        });
-      });
-
-    </script>
-  </body>
-</html>
+  const slides = [...document.querySelectorAll<HTMLAnchorElement>(".example")];
+  let current = 0;
+  document.querySelectorAll(".controls button").forEach((button, i) => {
+    button.addEventListener("click", () => {
+      slides[current].hidden = true;
+      current = (current + (i ? 1 : -1) + slides.length) % slides.length;
+      slides[current].hidden = false;
+    });
+  });
+</script>

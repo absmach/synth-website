@@ -1,0 +1,96 @@
+<section id="agent" aria-labelledby="loop-title">
+  <div class="wrap section-pad">
+    <p class="eyebrow">The agentic design loop</p>
+    <h2 id="loop-title">How Synth fixes a layout</h2>
+    <div class="columns">
+      <article>
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="8" width="36" height="33" rx="4" />
+          <path d="M13 16h6v6h-6z M19 19h7l4-4h7 M13 33h5l4-4" />
+          <g class="accent"><circle cx="36" cy="35" r="11" fill="#122c23" /><path d="m44 43 7 7 M30 36h4l4-4h3" /></g>
+        </svg>
+        <h3>Read the board</h3>
+        <p>Suppose the router can’t connect a signal near a crowded header. The AI agent gets the compiler’s findings and the actual positions of the parts.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="8" width="19" height="24" rx="3" stroke-dasharray="3 4" />
+          <path d="M13 39v3q0 3 3 3h7m-4-4 4 4-4 4" />
+          <g class="accent"><rect x="31" y="18" width="16" height="26" rx="2" /><path d="M27 24h4m-4 7h4m-4 7h4 M47 24h4m-4 7h4m-4 7h4 M37 24h1" /></g>
+        </svg>
+        <h3>Try a move</h3>
+        <p>The language model proposes a new position for the header. Synth keeps the circuit connections intact, routes the board again and runs the design checks.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="10" width="33" height="38" rx="4" />
+          <path d="M19 6h13v9H19z" fill="#122c23" />
+          <path d="M16 23h18M16 30h8M16 37h5" />
+          <g class="accent"><circle cx="40" cy="39" r="12" fill="#122c23" /><path d="m34 39 4 4 8-8" /></g>
+        </svg>
+        <h3>Compare the results</h3>
+        <p>Synth keeps the move if it clears the checks or reduces blocking errors. Otherwise it restores the prior layout and the agent can try another fix.</p>
+      </article>
+    </div>
+    <div class="review">
+      <p>You review the revision and any remaining issues before fabrication.</p>
+      <a href="/open-source/#mcp">Connect your own agent →</a>
+    </div>
+  </div>
+</section>
+<style>
+  section { background: #122c23; color: white; }
+  .eyebrow, a { color: #a4e7c7; }
+  .columns { position: relative; margin-block: 36px 26px; counter-reset: stage; }
+  svg { display: block; color: #a4e7c7; margin-bottom: 18px; }
+  .accent { color: #f0c48e; }
+  @media (min-width: 891px) {
+    .columns { padding-top: 22px; }
+    article { position: relative; }
+    article:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset: 28px -8px auto 76px;
+      height: 1px;
+      background: #729f8a;
+    }
+    article:not(:last-child)::before, .columns::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      right: -8px;
+      width: 9px;
+      height: 9px;
+      border: solid #a4e7c7;
+      border-width: 1.5px 1.5px 0 0;
+      transform: rotate(45deg);
+    }
+    .columns::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 26px;
+      width: calc((100% + 28px) * 2 / 3);
+      height: 16px;
+      border: 1px dashed #91b9a6;
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+    }
+    .columns::after { left: 22px; top: 7px; transform: rotate(135deg); }
+  }
+  @media (max-width: 890px) {
+    svg { float: left; width: 36px; height: 36px; margin: -3px 12px 0 0; }
+  }
+  article { counter-increment: stage; }
+  h3 { display: flex; align-items: center; gap: 12px; }
+  h3::before {
+    content: "0" counter(stage);
+    font: 16px var(--mono);
+    color: #a4e7c7;
+  }
+  .columns article p { color: #d3e2da; margin-bottom: 0; max-width: 39ch; }
+  .review { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 24px; border-top: 1px solid #416154; }
+  a { font-weight: 550; }
+  a:hover { text-decoration: underline; }
+  @media (max-width: 890px) { .wrap { max-width: 600px; } .columns article p { max-width: none; } }
+</style>

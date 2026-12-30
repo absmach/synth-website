@@ -6,7 +6,7 @@ import { statuses } from "../../data/showcase-status";
 import { classes } from "../../data/showcase-classes";
 import "../../../styles.css";
 import "../../styles/showcase.css";
-import { boards } from "../../data/showcase";
+import { boards, topView } from "../../data/showcase";
 import type { Board } from "../../data/showcase";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { stories } from "../../data/showcase-stories";
@@ -21,8 +21,10 @@ export function getStaticPaths() {
 
 const { board } = Astro.props as { board: Board };
 const base = import.meta.env.BASE_URL;
-const betaAccessUrl = `${base}#beta`;
-const docsUrl = "https://www.absmach.eu/docs/synth/user-guide/quick-start/";
+const preview = topView(board);
+const previewAlt = board.renderAlt;
+const betaAccessUrl = `${base}beta/`;
+import Footer from "../../components/Footer.astro";
 const canonicalUrl = Astro.site ? new URL(`${base}showcase/${board.slug}/`, Astro.site) : Astro.url;
 const dir = `${base}showcase/${board.slug}/`;
 const asset = (name: string) => `${dir}${name}`;
@@ -83,37 +85,28 @@ const written = storyText ? renderStory(storyText, base) : null;
     <meta name="theme-color" content="#fafaf6" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <link rel="preload" href={`${base}fonts/dm-sans.ttf`} as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href={`${base}fonts/geist-latin.woff2`} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={`${board.title} — made with Synth`} />
     <meta property="og:description" content={board.tagline} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Synth" />
-    {Astro.site && <meta property="og:image" content={new URL(asset(board.assets.render), Astro.site)} />}
+    {Astro.site && <meta property="og:image" content={new URL(preview, Astro.site)} />}
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content={board.renderAlt} />
+    <meta property="og:image:alt" content={previewAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${board.title} — made with Synth`} />
-    {Astro.site && <meta name="twitter:image" content={new URL(asset(board.assets.render), Astro.site)} />}
-    <meta name="twitter:image:alt" content={board.renderAlt} />
+    {Astro.site && <meta name="twitter:image" content={new URL(preview, Astro.site)} />}
+    <meta name="twitter:image:alt" content={previewAlt} />
     <title>{board.title} — Synth showcase</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader
-      docsUrl={docsUrl}
-      ctaHref={betaAccessUrl}
-      ctaLabel="Request beta access"
-      links={[
-        { href: `${base}#showcase`, label: "Showcase" },
-        { href: `${base}#workspace`, label: "The experience" },
-        { href: `${base}#open-source`, label: "Open source" },
-      ]}
-    />
+    <SiteHeader />
 
     <main id="main">
       <section class="sc-top wrap" aria-labelledby="board-title">
-        <p class="sc-crumb"><a href={`${base}#showcase`}>Showcase</a> <span aria-hidden="true">/</span> <span>Made with Synth</span></p>
+        <p class="sc-crumb"><a href={`${base}showcase/`}>Showcase</a> <span aria-hidden="true">/</span> <span>Made with Synth</span></p>
         <h1 id="board-title">{board.title}</h1>
         <p class="sc-tagline">{board.tagline}</p>
         <p class="sc-cta">
@@ -126,17 +119,28 @@ const written = storyText ? renderStory(storyText, base) : null;
         </dl>
       </section>
 
-      <section class="sc-viewer wrap" aria-label="Interactive 3D view" data-board-viewer data-glb={asset(board.assets.glb)} data-label={`3D view of ${board.title}. ${board.renderAlt}`}>
+      <section class="sc-viewer wrap" aria-label="Board views" data-board-views>
+        <div class="sc-modes" role="group" aria-label="Choose a view" hidden>
+          <button class="sc-btn" aria-controls="board-model" aria-pressed="true">3D view</button>
+          <button class="sc-btn" aria-controls="board-render" aria-pressed="false">Board photo</button>
+        </div>
+        <div id="board-model" hidden data-board-viewer data-glb={asset(board.assets.glb)} data-label={`3D view of ${board.title}. ${board.renderAlt}`}>
         <div class="sc-stage" data-viewer-stage>
-          <img data-viewer-fallback src={asset(board.assets.render)} alt={board.renderAlt} width="1600" height="1100" fetchpriority="high" />
-          <div class="sc-controls" role="group" aria-label="3D view controls" hidden>
+          <img data-viewer-fallback src={preview} alt={previewAlt} fetchpriority="high" />
+        </div>
+        <div class="sc-controls" role="group" aria-label="3D view controls" hidden>
             <button type="button" class="sc-btn" data-view="top" aria-pressed="true">Top</button>
             <button type="button" class="sc-btn" data-view="angled" aria-pressed="false">Angled</button>
             <button type="button" class="sc-btn" data-view="bottom" aria-pressed="false">Bottom</button>
             <button type="button" class="sc-btn" data-spin aria-pressed="false">Auto-rotate</button>
-          </div>
+            <button type="button" class="sc-btn" data-mask aria-pressed="true">Solder mask</button>
         </div>
         <p class="sc-status" data-viewer-status role="status"></p>
+        </div>
+        <a id="board-render" class="sc-stage sc-still" href={preview} data-zoom={preview} data-alt={previewAlt}>
+          <img src={preview} alt={previewAlt} fetchpriority="high" />
+          <span class="sc-btn">Zoom</span>
+        </a>
       </section>
 
       <nav class="sc-lineage wrap" aria-label="On this page">
@@ -306,7 +310,7 @@ const written = storyText ? renderStory(storyText, base) : null;
             <summary>License and third-party models</summary>
             {licenseParagraphs.map((para) => <p>{para}</p>)}
           </details>
-          <p class="sc-back"><a class="text-link" href={`${base}#showcase`}>Back to the showcase <span aria-hidden="true">←</span></a></p>
+          <p class="sc-back"><a class="text-link" href={`${base}showcase/`}>Back to the showcase <span aria-hidden="true">←</span></a></p>
         </div>
       </section>
 
@@ -332,7 +336,7 @@ const written = storyText ? renderStory(storyText, base) : null;
           <h2 id="more-title">More boards made with Synth</h2>
           <div class="sc-cards">
             {others.map((o) => <a class="sc-card" href={`${base}showcase/${o.slug}/`}>
-              <div class="sc-card-image"><img src={`${base}showcase/${o.slug}/${o.assets.render}`} alt={o.renderAlt} width="1600" height="1100" loading="lazy" /></div>
+              <div class="sc-card-image"><img src={topView(o)} alt={o.title} loading="lazy" /></div>
               <div class="sc-card-copy">{allExtras[o.slug] && <span class="sc-cat">{allExtras[o.slug].category}</span>}<h3>{o.title}</h3><p>{o.tagline}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
             </a>)}
           </div>
@@ -340,7 +344,7 @@ const written = storyText ? renderStory(storyText, base) : null;
       )}
     </main>
 
-    <footer class="site-footer"><div class="wrap footer-main"><div><a class="brand" href={base} aria-label="Synth home"><img src={`${base}images/synth-logo-monochrome.svg`} alt="Synth" width="114" height="27" /></a><p>A little idea. Something real.</p></div><div class="footer-links"><a href={betaAccessUrl}>Request beta access →</a><a href="https://github.com/absmach/synth">GitHub ↗</a><a href={docsUrl}>Documentation ↗</a></div></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Synth. Built openly by <a href="https://www.absmach.eu/">Abstract Machines</a>.</span></div></footer>
+    <Footer />
 
     <dialog class="sc-lightbox" data-lightbox aria-label="Zoomed image">
       <div class="sc-lb-bar">
@@ -355,7 +359,30 @@ const written = storyText ? renderStory(storyText, base) : null;
     <p class="sr-only" role="status" data-copy-status></p>
 
     <script>
-      import "../../scripts/board-viewer";
+      const modes = document.querySelector<HTMLElement>("[data-board-views] .sc-modes");
+      const model = document.getElementById("board-model");
+      const photo = document.getElementById("board-render");
+      if (modes && model && photo) {
+        const buttons = modes.querySelectorAll("button");
+        const selectView = (showModel: boolean) => {
+          model.hidden = !showModel;
+          photo.hidden = showModel;
+          buttons.forEach(button => {
+            button.setAttribute("aria-pressed", String(button.getAttribute("aria-controls") === (showModel ? "board-model" : "board-render")));
+          });
+        };
+        const usePhoto = () => {
+          selectView(false);
+          modes.hidden = true;
+        };
+        buttons.forEach(button => button.addEventListener("click", () => {
+          selectView(button.getAttribute("aria-controls") === "board-model");
+        }));
+        model.addEventListener("viewer-error", usePhoto, { once: true });
+        selectView(true);
+        modes.hidden = false;
+        import("../../scripts/board-viewer").catch(usePhoto);
+      }
       import "../../scripts/figure-tools";
       import "../../scripts/layer-tabs";
       import "../../scripts/variation-chips";

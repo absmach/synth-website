@@ -1,0 +1,97 @@
+---
+import Page from "../components/Page.astro";
+import "../styles/showcase.css";
+import { boards, topView } from "../data/showcase";
+import { extras, categories } from "../data/showcase-extras";
+import { statuses } from "../data/showcase-status";
+import { classes } from "../data/showcase-classes";
+const base = import.meta.env.BASE_URL;
+---
+
+<Page
+  title="Board showcase | Synth"
+  description="Explore Synth board designs, engineering checks and downloadable KiCad projects."
+>
+  <section class="wrap section-pad">
+    <h1>Board showcase</h1>
+    <p class="lead">
+      Explore the prompt, schematic, layout and engineering checks for each board. Download the project files
+      to continue in KiCad.
+    </p>
+    <div class="sc-filter" role="group" aria-label="Filter boards by category">
+      <button type="button" class="sc-filter-btn" data-cat="" aria-pressed="true">
+        All
+      </button>
+      {categories
+        .filter((c) => boards.some((b) => extras[b.slug]?.category === c))
+        .map((c) => (
+          <button type="button" class="sc-filter-btn" data-cat={c} aria-pressed="false">
+            {c}
+          </button>
+        ))}
+    </div>
+    <div class="sc-cards" data-cards>
+      {boards.map((board) => (
+        <a
+          class="sc-card"
+          data-category={extras[board.slug]?.category ?? ""}
+          href={`${base}showcase/${board.slug}/`}
+        >
+          <div class="sc-card-image">
+            <img
+              src={topView(board)}
+              alt={board.renderAlt}
+              loading="lazy"
+            />
+          </div>
+          <div class="sc-card-copy">
+            {extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}
+            <h3>{board.title}</h3>
+            <p>{board.tagline}</p>
+            {statuses[board.slug] && <p class="sc-card-status">{statuses[board.slug].label}</p>}
+            <p class="sc-card-facts">
+              {board.stats
+                .filter((s) => s.label === "Overall size" || s.label === "Layers")
+                .map((s) => (
+                  <span>
+                    {s.label} {s.value}
+                  </span>
+                ))}
+            </p>
+            <span class="sc-card-go">
+              Open the board page <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <details class="sc-classes accordion">
+      <summary>How Synth classifies boards</summary>
+      <p>
+        <strong>Synth qualification classes.</strong> Synth tests itself on boards in four classes, A to D,
+        four boards each. They are Synth's own scale, not IPC performance classes.
+      </p>
+      <ul>
+        {Object.entries(classes).map(([k, v]) => (
+          <li>
+            <strong>Class {k}.</strong> {v}
+          </li>
+        ))}
+      </ul>
+    </details>
+  </section>
+</Page>
+<script>
+  // Showcase filter: show the boards of one category, or all of them.
+  const filterButtons = [...document.querySelectorAll<HTMLButtonElement>(".sc-filter-btn")];
+  const filterCards = [...document.querySelectorAll<HTMLElement>("[data-cards] .sc-card")];
+  filterButtons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const category = button.dataset.cat ?? "";
+      filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      filterCards.forEach((card) => {
+        card.hidden = category !== "" && card.dataset.category !== category;
+      });
+    }),
+  );
+</script>

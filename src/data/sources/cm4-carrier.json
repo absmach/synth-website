@@ -1,6 +1,6 @@
 {
   "repo": "absmach/synth",
-  "ref": "main",
+  "ref": "96f21116f69acce5b6fa716603bb9815790d739b",
   "dir": "qualification/class-d/cm4-carrier",
   "files": {
     "prompt.md": "PROMPT.md",

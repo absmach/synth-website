@@ -5,25 +5,6 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 type ViewName = "top" | "angled" | "bottom";
 
-// KiCad exports the solder mask as translucent green. Make it a glossy dark
-// green so the board reads clearly from every side. The only opaque non-metal
-// material is the board body, which gets a dark edge like KiCad's own render.
-function polishBoard(root: THREE.Object3D) {
-  root.traverse((o) => {
-    const mesh = o as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    for (const m of [mesh.material].flat() as THREE.MeshStandardMaterial[]) {
-      if (m.transparent) {
-        m.color.set(0x235f42);
-        m.opacity = 0.88;
-        m.roughness = 0.4;
-      } else if (m.metalness === 0) {
-        m.color.set(0x25332a);
-      }
-    }
-  });
-}
-
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function mount(root: HTMLElement) {
@@ -41,12 +22,12 @@ function mount(root: HTMLElement) {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch {
-    say("3D is not available in this browser. Showing the still render.");
+    root.dispatchEvent(new Event("viewer-error"));
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 0.65;
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
@@ -57,16 +38,16 @@ function mount(root: HTMLElement) {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.85;
   const sun = new THREE.DirectionalLight(0xffffff, 1.1);
-  sun.position.set(30, 60, 40);
+  sun.position.set(30, 9, 40);
   scene.add(sun);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.5));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.09));
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 2000);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !reduceMotion;
-  controls.autoRotate = !reduceMotion;
+  controls.autoRotate = false;
   controls.autoRotateSpeed = 1.2;
   controls.listenToKeyEvents(canvas);
 
@@ -105,6 +86,7 @@ function mount(root: HTMLElement) {
     } else {
       tween = { from: camera.position.clone(), to, start: performance.now() };
     }
+    wake();
     root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.view === view));
     });
@@ -116,25 +98,27 @@ function mount(root: HTMLElement) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    wake();
   };
   new ResizeObserver(resize).observe(stage);
 
   let raf = 0;
   const frame = (now: number) => {
-    raf = 0;
     if (tween) {
       const t = Math.min((now - tween.start) / 700, 1);
       const eased = 1 - Math.pow(1 - t, 4);
       camera.position.lerpVectors(tween.from, tween.to, eased);
       if (t === 1) tween = null;
     }
-    controls.update();
+    const changed = controls.update();
     renderer.render(scene, camera);
-    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    raf = 0;
+    if (changed || tween || controls.autoRotate) wake();
   };
   const wake = () => {
-    if (loaded && visible && !raf) raf = requestAnimationFrame(frame);
+    if (loaded && visible && !document.hidden && !raf) raf = requestAnimationFrame(frame);
   };
+  controls.addEventListener("change", wake);
   document.addEventListener("visibilitychange", wake);
 
   const controlsBar = root.querySelector<HTMLElement>(".sc-controls");
@@ -142,45 +126,68 @@ function mount(root: HTMLElement) {
   spin?.setAttribute("aria-pressed", String(controls.autoRotate));
   spin?.addEventListener("click", () => {
     controls.autoRotate = !controls.autoRotate;
+    wake();
     spin.setAttribute("aria-pressed", String(controls.autoRotate));
   });
   root.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((b) => {
     b.addEventListener("click", () => goTo(b.dataset.view as ViewName));
   });
 
-  const load = () => {
+  const masks = new Set<THREE.MeshStandardMaterial>();
+  const maskButton = root.querySelector<HTMLButtonElement>("[data-mask]");
+  maskButton?.addEventListener("click", () => {
+    const show = maskButton.getAttribute("aria-pressed") !== "true";
+    masks.forEach((material) => {
+      material.visible = show;
+    });
+    maskButton.setAttribute("aria-pressed", String(show));
+    wake();
+  });
+
+  const load = async () => {
     say("Loading the 3D model…");
-    new GLTFLoader().load(
-      url,
-      (gltf) => {
-        polishBoard(gltf.scene);
-        scene.add(gltf.scene);
-        const box = new THREE.Box3().setFromObject(gltf.scene);
-        center = box.getCenter(new THREE.Vector3());
-        radius = box.getSize(new THREE.Vector3()).length() / 2;
-        controls.target.copy(center);
-        controls.minDistance = radius * 0.8;
-        controls.maxDistance = radius * 8;
-        camera.near = radius * 0.02;
-        camera.far = radius * 40;
-        camera.position.copy(viewPosition("top"));
-        camera.updateProjectionMatrix();
-        loaded = true;
-        resize();
-        canvas.hidden = false;
-        if (controlsBar) controlsBar.hidden = false;
-        if (fallback) fallback.hidden = true;
-        // Open on the top view, which shows every part; the angled view is one click away.
-        controls.autoRotate = false;
-        spin?.setAttribute("aria-pressed", "false");
-        goTo("top");
-        root.dataset.ready = "true";
-        say("Drag to rotate, scroll to zoom, arrow keys to move.");
-        wake();
-      },
-      undefined,
-      () => say("The 3D model could not load. Showing the still render."),
-    );
+    try {
+      const gltf = await new GLTFLoader().loadAsync(url);
+      // KiCad exports both mask and white silkscreen as transparent materials.
+      gltf.scene.traverse((mesh) => {
+        if (!(mesh instanceof THREE.Mesh)) return;
+        for (const material of [mesh.material].flat()) {
+          if (!(material instanceof THREE.MeshStandardMaterial) || !material.transparent) continue;
+          const { r, g, b } = material.color;
+          if (g > r && g > b) {
+            // Let the exported copper show through without tinting the silkscreen.
+            material.opacity = Math.min(material.opacity, 0.62);
+            masks.add(material);
+          }
+        }
+      });
+      if (maskButton) maskButton.hidden = masks.size === 0;
+      scene.add(gltf.scene);
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      center = box.getCenter(new THREE.Vector3());
+      radius = box.getSize(new THREE.Vector3()).length() / 2;
+      controls.target.copy(center);
+      controls.minDistance = radius * 0.8;
+      controls.maxDistance = radius * 8;
+      camera.near = radius * 0.02;
+      camera.far = radius * 40;
+      camera.position.copy(viewPosition("top"));
+      camera.updateProjectionMatrix();
+      loaded = true;
+      resize();
+      canvas.hidden = false;
+      if (controlsBar) controlsBar.hidden = false;
+      if (fallback) fallback.hidden = true;
+      // Open on the top view, which shows every part; the angled view is one click away.
+      controls.autoRotate = false;
+      spin?.setAttribute("aria-pressed", "false");
+      goTo("top");
+      root.dataset.ready = "true";
+      say("Drag to rotate, scroll to zoom, arrow keys to move.");
+      wake();
+    } catch {
+      root.dispatchEvent(new Event("viewer-error"));
+    }
   };
 
   new IntersectionObserver(

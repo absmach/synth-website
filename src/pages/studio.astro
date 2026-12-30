@@ -1,0 +1,246 @@
+---
+import FeatureIcon from "../components/FeatureIcon.astro";
+import Page from "../components/Page.astro";
+import StudioTour from "../components/StudioTour.astro";
+import SpiceDemo from "../components/SpiceDemo.astro";
+const modes = [
+  ["board", "Board", "Schematic, layout and 3D"],
+  ["case", "Case", "Enclosure and fit"],
+  ["firmware", "Firmware", "Code and pin checks"],
+  ["lab", "Lab", "Simulation and signals"],
+] as const;
+---
+
+<Page
+  title="Synth Studio | PCB design, enclosures, firmware and simulation"
+  description="Design your PCB, generate a case, build firmware and inspect simulated signals in Synth Studio."
+>
+  <section class="wrap section-pad">
+    <p class="eyebrow">Synth Studio</p>
+    <h1>Build the whole device.</h1>
+    <p class="lead">
+      Move a connector and the case needs a new opening. Change a pin and the firmware needs to know. Studio
+      uses the same board design for both, from the first schematic to the virtual test bench.
+    </p>
+    <div class="actions">
+      <a class="button button-primary" href="/beta/">
+        Request beta access →
+      </a>
+      <a class="text-link" href="https://app.synth.absmach.eu/login">
+        Open Studio ↗
+      </a>
+    </div>
+    <nav class="studio-links" aria-label="Studio features">
+      {modes.map(([id, label, detail]) => (
+        <a href={`#${id}`}>
+          <FeatureIcon name={id} />
+          <strong>{label} ↓</strong>
+          {detail}
+        </a>
+      ))}
+    </nav>
+  </section>
+  <section class="tint section-pad" id="board">
+    <div class="wrap">
+      <p class="eyebrow">Board</p>
+      <h2>From a brief to a routed PCB</h2>
+      <p class="lead">
+        Describe your device and attach a spec, hand-drawn schematic or enclosure drawing.
+        The agent can use text from your datasheets to draft the circuit. Explore the resulting design views
+        with this RP2350 data logger.
+      </p>
+      <StudioTour />
+      <div class="columns features">
+        <article>
+          <h3>Placement and routing</h3>
+          <p>
+            Set component positions and routing constraints. Compare revisions and follow a connection from
+            schematic to copper.
+          </p>
+        </article>
+        <article>
+          <h3>EMC placement checks</h3>
+          <p>
+            The compiler flags potential noise problems, including long crystal connections and input
+            capacitors placed too far from switching converters.
+          </p>
+        </article>
+        <article id="manufacturing">
+          <h3>Sourcing and fabrication</h3>
+          <p>
+            Review the BOM, stock and part numbers. Export KiCad, Gerber and drill files.
+            With JLCPCB ordering enabled, connect your Open Platform keys, review the quote and confirm
+            the order for that revision.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="case" class="wrap split section-pad">
+    <div>
+      <p class="eyebrow">Case</p>
+      <h2>Fit the enclosure to the board</h2>
+      <p class="lead">
+        Generate a base and lid around the board’s actual geometry. Choose printed nylon, resin, FDM or
+        machined aluminium. Check clearances around connectors, components and mounting points.
+      </p>
+      <p>
+        For this sensor node, we added vents, rounded the corners and engraved the lid. The two halves passed
+        Synth’s fit checks. Export STL files for printing or STEP files for further CAD work.
+      </p>
+      <a class="text-link" href="/showcase/i2c-sensor-node/">
+        Inspect the sensor board →
+      </a>
+    </div>
+    <figure class="case-figure">
+      <img
+        id="enclosure"
+        loading="lazy"
+        src="/images/boards/case-open.webp"
+        alt="Exploded view of the sensor board between the vented nylon lid and base"
+        width="1100"
+        height="900"
+      />
+      <figcaption>
+        <button id="lid" class="button button-outline" aria-controls="enclosure" aria-expanded="true">
+          Close case
+        </button>
+        <span>103.5 × 59 × 15.7 mm</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="section-pad tint" id="firmware">
+    <div class="wrap">
+      <p class="eyebrow">Firmware</p>
+      <h2>Write, build and run the firmware</h2>
+      <p class="lead">
+        Ask the agent to draft a program from the board’s wiring, then edit the source in Studio. Explore a
+        real Zephyr build for the STM32G030 sensor node and compare two runs in Renode.
+      </p>
+      <StudioTour mode="Firmware" />
+      <div class="columns features">
+        <article>
+          <h3>Project files</h3>
+          <p>
+            For supported STM32 chips, edit the Zephyr device tree, project settings and C program together.
+            For supported AVR chips, build C with avr-gcc and avr-libc.
+          </p>
+        </article>
+        <article>
+          <h3>Fault simulation</h3>
+          <p>
+            Run the compiled firmware in Renode for STM32 or simavr for AVR. Try a missing pull-up, shorted
+            bus or different chip. Review the serial output and see what the simulator could test.
+          </p>
+        </article>
+        <article>
+          <h3>On the device</h3>
+          <p>
+            Check flash and RAM usage. Download the HEX image or the full project and follow the programming
+            instructions for the board’s connector.
+          </p>
+          <a href="/showcase/i2c-sensor-node/">Explore the sensor node →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section-pad" id="lab">
+    <p class="eyebrow">Lab</p>
+    <h2>Probe the circuit in simulation</h2>
+    <p class="lead">
+      Power up the simulated sensor node and watch its firmware talk to the BME680. Switch from waveforms to
+      decoded messages to see exactly what crossed the bus.
+    </p>
+    <StudioTour mode="Lab" />
+    <div class="split features">
+      <div>
+        <p class="eyebrow">SPICE simulation</p>
+        <h2>Find the filter cutoff</h2>
+        <p class="lead">
+          Lab uses ngspice to model a circuit’s electrical response. Move the slider to inspect the gain of
+          Synth’s example RC filter from 10 Hz to 100 kHz. Around 1.59 kHz, the output drops by 3 dB.
+        </p>
+        <a class="text-link" href="https://github.com/absmach/synth/tree/main/examples/rc_filter">
+          View the test circuit ↗
+        </a>
+      </div>
+      <SpiceDemo />
+    </div>
+    <div class="columns features">
+      <article>
+        <h3>Signal generator</h3>
+        <p>
+          Inject a sine, square or triangle wave. Sweep a range of frequencies to inspect gain and phase, or
+          explore noise and distortion.
+        </p>
+      </article>
+      <article>
+        <h3>Current heat map</h3>
+        <p>
+          See how much of each trace and via’s current rating the simulation uses for a given temperature
+          rise. Find the most heavily loaded copper.
+        </p>
+      </article>
+      <article>
+        <h3>Bus activity</h3>
+        <p>
+          Read I²C messages and serial output alongside simulated waveforms to investigate what the firmware
+          sent and how the circuit responded.
+        </p>
+      </article>
+    </div>
+    <p class="note">
+      Simulation coverage depends on the board and available component models. Verify temperature and EMC
+      performance on physical hardware.
+    </p>
+  </section>
+</Page>
+<script>
+  const lid = document.querySelector<HTMLButtonElement>("#lid")!;
+  const enclosure = document.querySelector<HTMLImageElement>("#enclosure")!;
+  const openAlt = enclosure.alt;
+  lid.addEventListener("click", () => {
+    const open = lid.getAttribute("aria-expanded") !== "true";
+    lid.setAttribute("aria-expanded", String(open));
+    lid.textContent = open ? "Close case" : "Open case";
+    enclosure.src = open ? "/images/boards/case-open.webp" : "/images/boards/case-closed.webp";
+    enclosure.alt = open ? openAlt : "Closed sensor enclosure with engraved Synth lid";
+  });
+</script>
+<style>
+  .features {
+    margin-top: 48px;
+  }
+  .split p:not(.eyebrow, .lead),
+  .note {
+    color: var(--muted);
+    margin: 16px 0;
+  }
+  .case-figure {
+    padding: clamp(16px, 3vw, 34px);
+    border-radius: 16px;
+  }
+  .case-figure {
+    background:
+      radial-gradient(#bfd9ce 1px, transparent 1px) center / 20px 20px,
+      #edf6f1;
+  }
+  .case-figure img {
+    height: auto;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    filter: drop-shadow(0 14px 12px #163c3022);
+  }
+  .case-figure figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font: 15px var(--mono);
+  }
+  .case-figure button {
+    font-family: var(--font);
+  }
+</style>

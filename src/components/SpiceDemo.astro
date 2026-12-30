@@ -1,0 +1,92 @@
+---
+// ngspice AC sweep using Synth's examples/rc_filter (100 samples/decade).
+import gain from "../data/rc-gain.json";
+const points = gain.map((db, i) => `${52 + i},${24 - db * 5}`).join(" ");
+---
+
+<figure class="plot">
+  <figcaption>RC low-pass filter · 1 kΩ / 100 nF</figcaption>
+  <svg
+    viewBox="0 0 486 262"
+    role="img"
+    aria-label="Gain stays near zero decibels at low frequencies and falls to minus 36 decibels at 100 kilohertz."
+  >
+    {[0, 10, 20, 30, 40].map((n) => (
+      <g>
+        <path d={`M52 ${24 + 5 * n}h400`} stroke="#31594e" />
+        <text x="42" y={30 + 5 * n} text-anchor="end">
+          {-n}
+        </text>
+      </g>
+    ))}
+    {["10", "100", "1k", "10k", "100k"].map((label, i) => (
+      <g>
+        <path d={`M${52 + i * 100} 24v200`} stroke="#31594e" />
+        <text x={52 + i * 100} y="250" text-anchor="middle">
+          {label}
+        </text>
+      </g>
+    ))}
+    <polyline points={points} fill="none" stroke="#73efba" stroke-width="3" />
+    <line id="probe-line" x1="272" x2="272" y1="24" y2="224" stroke="#f6c982" stroke-dasharray="4" />
+    <circle id="probe" cx="272" cy={24 - 5 * gain[220]} r="6" fill="#f6c982" />
+  </svg>
+  <label for="frequency">
+    Frequency{" "}
+    <output id="reading" for="frequency">
+      1.58 kHz · −2.99 dB
+    </output>
+  </label>
+  <input id="frequency" type="range" min="0" max={gain.length - 1} value="220" />
+</figure>
+<script>
+  import gain from "../data/rc-gain.json";
+  const input = document.querySelector<HTMLInputElement>("#frequency")!;
+  function measure() {
+    const i = input.valueAsNumber;
+    const hz = 10 ** (1 + i / 100);
+    const label = hz >= 1000 ? (hz / 1000).toFixed(2) + " kHz" : hz.toFixed(1) + " Hz";
+    const text = label + " · " + gain[i].toFixed(2) + " dB";
+    document.querySelector("#reading")!.textContent = text;
+    input.setAttribute("aria-valuetext", text);
+    const dot = document.querySelector("#probe")!;
+    dot.setAttribute("cx", String(52 + i));
+    dot.setAttribute("cy", String(24 - 5 * gain[i]));
+    const line = document.querySelector("#probe-line")!;
+    for (const x of ["x1", "x2"]) line.setAttribute(x, String(52 + i));
+  }
+  input.addEventListener("input", measure);
+  measure();
+</script>
+<style>
+  .plot {
+    background: #0d2f27;
+    color: white;
+    border-radius: 16px;
+    padding: clamp(16px, 3vw, 34px);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    fill: #bee1d2;
+    margin: 20px auto;
+    font: 17px var(--mono);
+  }
+  input {
+    width: 100%;
+    accent-color: #70ecb8;
+    cursor: pointer;
+    margin: 12px 0;
+    height: 28px;
+  }
+  label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  output {
+    font-family: var(--mono);
+    color: #f6c982;
+  }
+</style>

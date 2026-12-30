@@ -1,0 +1,57 @@
+---
+const docsUrl = "https://www.absmach.eu/docs/synth/user-guide/quick-start/";
+const faqs = [
+  {
+    question: "Do I need to write circuit code?",
+    answer:
+      "No. Describe your board in plain language and the assistant turns it into a design proposal you can inspect and refine. Use the Source, Parts and Checks tabs to inspect the design. The open-source compiler and MCP tools are a separate path for engineers who prefer a local, code-based workflow.",
+  },
+  {
+    question: "Do I need to find every component datasheet myself?",
+    answer:
+      "Synth can search supplier catalogs for parts, specs and datasheet links. Studio can also read text from PDFs you attach. The compiler checks the design against rules and limits recorded for supported parts. For a new part, review the pinout, package and electrical limits against the manufacturer’s datasheet.",
+  },
+  {
+    question: "What can I build in Synth Studio?",
+    answer:
+      "Describe a circuit, inspect the layout, compare parts and export a KiCad project. Studio can also generate a fitted case. On supported boards, build firmware and probe simulated signals in the Lab.",
+  },
+  {
+    question: "Will I lose my conversation when I switch views?",
+    answer:
+      "No. One conversation stays beside the design canvas, schematic, and 3D view. Drafts stay with that session. On mobile, Board and Chat switch between surfaces. Your work is saved to your Synth account across sessions.",
+  },
+  {
+    question: "Can I keep working in KiCad?",
+    answer:
+      "Yes. The Synth compiler exports native KiCad schematics, PCB layouts, project files, and a BOM. Keep changes in the .synth source if you want them preserved on regeneration.",
+  },
+  {
+    question: "What is open source?",
+    answer:
+      "The Community compiler, CLI, MCP tools, and component registry are available under Apache-2.0. Run them locally, connect your own compatible agent, and inspect or extend the implementation. Synth Studio builds on that foundation.",
+  },
+  {
+    question: "When is a board ready to manufacture?",
+    answer:
+      "A board needs engineering review and passed checks on the exact design revision before fabrication. The Synth compiler produces structured diagnostics distinguishing passed, failed, and unavailable checks. Manufacturing export produces Gerbers and a BOM once the design is approved.",
+  },
+];
+---
+
+<section id="faq" class="wrap section-pad split">
+  <div>
+    <h2>Frequently asked questions</h2>
+    <a class="text-link" href={docsUrl}>
+      Read the docs ↗
+    </a>
+  </div>
+  <div>
+    {faqs.map((faq) => (
+      <details class="accordion">
+        <summary>{faq.question}</summary>
+        <p>{faq.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

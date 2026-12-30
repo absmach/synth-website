@@ -1,0 +1,151 @@
+---
+import Page from "../components/Page.astro";
+const projects = [
+  ["Magistrala", "Connect devices and manage IoT data."],
+  ["FluxMQ", "Exchange messages across protocols."],
+  ["Atom", "Manage identities, permissions and certificates."],
+  ["Loom", "Coordinate long-running agent workflows."],
+  ["Airlock", "Run agents in isolated environments."],
+];
+---
+
+<Page
+  title="About Synth | Abstract Machines"
+  description="Why Abstract Machines built Synth, an open-source compiler for circuit boards, and how to get involved."
+>
+  <section class="wrap section-pad split">
+    <div>
+      <p class="eyebrow">About Synth</p>
+      <h1>Why we built Synth</h1>
+      <p class="lead">
+        At Abstract Machines, we wanted to review a circuit change in Git alongside the firmware that depends
+        on it. That’s why we built Synth. The source describes the parts, their connections and the
+        constraints that shape the board.
+      </p>
+      <p class="lead">
+        Change a voltage regulator, for example, and a reviewer can see the exact edit in a pull request.
+        Synth checks the revised circuit and generates a new schematic, board layout and bill of materials for
+        inspection in KiCad.
+      </p>
+      <a class="text-link" href="/open-source/">
+        Explore the compiler →
+      </a>
+    </div>
+    <a class="about-board" href="/showcase/irrigation-controller/">
+      <img
+        src="/images/boards/irrigation-controller.png"
+        width="1500"
+        height="1125"
+        alt="Angled view of the two-zone irrigation controller PCB"
+      />
+      Two-zone irrigation controller →
+    </a>
+  </section>
+  <section class="section-pad tint" id="abstract-machines">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The team behind Synth</p>
+        <h2>Abstract Machines</h2>
+        <a href="https://www.absmach.eu/">
+          <img
+            class="company"
+            src="/images/abstract-machines.svg"
+            width="118"
+            height="96"
+            alt="Abstract Machines"
+          />
+        </a>
+      </div>
+      <div class="company-copy">
+        <p>
+          We’re a systems engineering company based in Paris, France. Our roots are in telecom, network
+          protocols and distributed systems. In 2015 we started Magistrala, our open-source platform for
+          connected devices.
+        </p>
+        <p>
+          With Synth, our work on connected devices starts at the circuit board. The open-source compiler
+          turns a text file into a KiCad project. Synth Studio uses that same design to fit an enclosure,
+          build firmware and test how a device behaves in simulation.
+        </p>
+        <p>
+          We also take part in European research on 6G networks, confidential computing and edge
+          orchestration.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="https://www.absmach.eu/">
+            Meet Abstract Machines ↗
+          </a>
+          <a class="text-link" href="https://www.absmach.eu/research/">
+            Our research ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section-pad split">
+    <div>
+      <h2>More from our team</h2>
+      <p class="lead">Explore our open-source projects or talk to us about the device you’re building.</p>
+      <a class="text-link" href="mailto:info@absmach.eu">
+        info@absmach.eu ↗
+      </a>
+    </div>
+    <div>
+      {projects.map(([name, description]) => (
+        <a class="project" href={`https://${name.toLowerCase()}.absmach.eu/`}>
+          <strong>{name} ↗</strong>
+          <span>{description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Page>
+<style>
+  .split .company {
+    margin-top: 36px;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .company-copy p {
+    font-size: 19px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    border-top: 1px solid var(--line);
+    padding: 19px 0;
+    color: var(--muted);
+  }
+  .project strong {
+    color: var(--primary);
+  }
+  .project:hover strong {
+    text-decoration: underline;
+  }
+  @media (max-width: 600px) {
+    .project {
+      grid-template-columns: 1fr;
+    }
+  }
+  .about-board {
+    display: block;
+    padding: 6%;
+    border-radius: 16px;
+    background:
+      radial-gradient(#bddccd 1px, transparent 1px) center / 20px 20px,
+      #eef8f3;
+    text-align: center;
+    color: var(--primary);
+    font-weight: 550;
+  }
+  .about-board img {
+    height: auto;
+    border: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 18px 15px #153d302b);
+    margin-bottom: 16px;
+  }
+</style>

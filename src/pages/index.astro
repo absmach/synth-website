@@ -66,9 +66,9 @@ const featured = [
           {featured.map(([slug, name], i) => (
             <a class="example" hidden={i !== 0} href={`/showcase/${slug}/`}>
               <img
-                src={`/images/boards/${slug}.png`}
-                width="1500"
-                height="1125"
+                src={`/images/renders/${slug}-angled.webp`}
+                width="1440"
+                height="1080"
                 fetchpriority={i === 0 ? "high" : "low"}
                 alt=""
               />
@@ -95,7 +95,7 @@ const featured = [
       {showcase.map((board) => (
         <a class="preview" href={`/showcase/${board.slug}/`}>
           <div>
-            <img loading="lazy" src={topView(board)} alt={board.title} />
+            <img loading="lazy" src={topView(board)} width="960" height="768" alt={board.title} />
           </div>
           <p>{board.layersCount} copper layers</p>
           <h3>{board.title}</h3>

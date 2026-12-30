@@ -1367,10 +1367,13 @@ export const boards: Board[] = [
   },
 ];
 
-// The upstream CM4 image has an opaque backdrop. Use a transparent KiCad render.
+// Render the same view at higher resolution for the social previews and the zoomable fallback.
+export function boardPhoto(board: Board) {
+  const base = import.meta.env?.BASE_URL ?? "/";
+  return `${base}images/renders/${board.slug}-detail.webp`;
+}
+
 export function topView(board: Board) {
   const base = import.meta.env?.BASE_URL ?? "/";
-  return board.slug === "cm4-carrier"
-    ? `${base}images/boards/cm4-carrier.png`
-    : `${base}showcase/${board.slug}/${board.assets.render}`;
+  return `${base}images/renders/${board.slug}-top.webp`;
 }

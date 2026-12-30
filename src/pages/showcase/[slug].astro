@@ -7,7 +7,7 @@ import { statuses } from "../../data/showcase-status";
 import { classes } from "../../data/showcase-classes";
 import "../../../styles.css";
 import "../../styles/showcase.css";
-import { boards, topView } from "../../data/showcase";
+import { boards, boardPhoto, topView } from "../../data/showcase";
 import type { Board } from "../../data/showcase";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { stories } from "../../data/showcase-stories";
@@ -22,7 +22,7 @@ export function getStaticPaths() {
 
 const { board } = Astro.props as { board: Board };
 const base = import.meta.env.BASE_URL;
-const preview = topView(board);
+const preview = boardPhoto(board);
 const previewAlt = board.renderAlt;
 const betaAccessUrl = `${base}beta/`;
 import Footer from "../../components/Footer.astro";
@@ -93,7 +93,9 @@ const written = storyText ? renderStory(storyText, base) : null;
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Synth" />
     {Astro.site && <meta property="og:image" content={new URL(preview, Astro.site)} />}
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="1280" />
     <meta property="og:image:alt" content={previewAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${board.title} — made with Synth`} />
@@ -120,28 +122,22 @@ const written = storyText ? renderStory(storyText, base) : null;
         </dl>
       </section>
 
-      <section class="sc-viewer wrap" aria-label="Board views" data-board-views>
-        <div class="sc-modes" role="group" aria-label="Choose a view" hidden>
-          <button class="sc-btn" aria-controls="board-model" aria-pressed="true">3D view</button>
-          <button class="sc-btn" aria-controls="board-render" aria-pressed="false">Board photo</button>
-        </div>
-        <div id="board-model" hidden data-board-viewer data-glb={asset(board.assets.glb)} data-label={`3D view of ${board.title}. ${board.renderAlt}`}>
-        <div class="sc-stage" data-viewer-stage>
-          <img data-viewer-fallback src={preview} alt={previewAlt} fetchpriority="high" />
-        </div>
-        <div class="sc-controls" role="group" aria-label="3D view controls" hidden>
+      <section class="sc-viewer wrap" aria-label="Interactive board">
+        <div id="board-model" data-board-viewer data-glb={asset(board.assets.glb)} data-label={`3D view of ${board.title}. ${board.renderAlt}`}>
+          <div class="sc-stage" data-viewer-stage>
+            <a href={preview} data-zoom={preview} data-alt={previewAlt} data-viewer-fallback>
+              <img src={preview} alt={previewAlt} fetchpriority="high" />
+            </a>
+          </div>
+          <div class="sc-controls" role="group" aria-label="3D view controls" hidden>
             <button type="button" class="sc-btn" data-view="top" aria-pressed="true">Top</button>
             <button type="button" class="sc-btn" data-view="angled" aria-pressed="false">Angled</button>
             <button type="button" class="sc-btn" data-view="bottom" aria-pressed="false">Bottom</button>
             <button type="button" class="sc-btn" data-spin aria-pressed="false">Auto-rotate</button>
             <button type="button" class="sc-btn" data-mask aria-pressed="true">Solder mask</button>
+          </div>
+          <p class="sc-status" data-viewer-status role="status"></p>
         </div>
-        <p class="sc-status" data-viewer-status role="status"></p>
-        </div>
-        <a id="board-render" class="sc-stage sc-still" href={preview} data-zoom={preview} data-alt={previewAlt}>
-          <img src={preview} alt={previewAlt} fetchpriority="high" />
-          <span class="sc-btn">Zoom</span>
-        </a>
       </section>
 
       <nav class="sc-lineage wrap" aria-label="On this page">
@@ -337,7 +333,7 @@ const written = storyText ? renderStory(storyText, base) : null;
           <h2 id="more-title">More boards made with Synth</h2>
           <div class="sc-cards">
             {others.map((o) => <a class="sc-card" href={`${base}showcase/${o.slug}/`}>
-              <div class="sc-card-image"><img src={topView(o)} alt={o.title} loading="lazy" /></div>
+              <div class="sc-card-image"><img src={topView(o)} width="960" height="768" alt={o.title} loading="lazy" /></div>
               <div class="sc-card-copy">{allExtras[o.slug] && <span class="sc-cat">{allExtras[o.slug].category}</span>}<h3>{o.title}</h3><p>{o.tagline}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
             </a>)}
           </div>
@@ -351,30 +347,7 @@ const written = storyText ? renderStory(storyText, base) : null;
     <p class="sr-only" role="status" data-copy-status></p>
 
     <script>
-      const modes = document.querySelector<HTMLElement>("[data-board-views] .sc-modes");
-      const model = document.getElementById("board-model");
-      const photo = document.getElementById("board-render");
-      if (modes && model && photo) {
-        const buttons = modes.querySelectorAll("button");
-        const selectView = (showModel: boolean) => {
-          model.hidden = !showModel;
-          photo.hidden = showModel;
-          buttons.forEach(button => {
-            button.setAttribute("aria-pressed", String(button.getAttribute("aria-controls") === (showModel ? "board-model" : "board-render")));
-          });
-        };
-        const usePhoto = () => {
-          selectView(false);
-          modes.hidden = true;
-        };
-        buttons.forEach(button => button.addEventListener("click", () => {
-          selectView(button.getAttribute("aria-controls") === "board-model");
-        }));
-        model.addEventListener("viewer-error", usePhoto, { once: true });
-        selectView(true);
-        modes.hidden = false;
-        import("../../scripts/board-viewer").catch(usePhoto);
-      }
+      import("../../scripts/board-viewer").catch(() => { /* Keep the zoomable fallback. */ });
       import "../../scripts/layer-tabs";
       import "../../scripts/variation-chips";
       import "../../scripts/section-nav";

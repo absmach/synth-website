@@ -12,7 +12,7 @@ const { stories } = await import(join(root, "src/data/showcase-stories.ts")).cat
 const { facts } = await import(join(root, "src/data/showcase-facts.ts")).catch(() => ({ facts: {} }));
 const { extras } = await import(join(root, "src/data/showcase-extras.ts")).catch(() => ({ extras: {} }));
 const { statuses } = await import(join(root, "src/data/showcase-status.ts")).catch(() => ({ statuses: {} }));
-const { boards, topView } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
+const { boards, boardPhoto, topView } = await import(join(root, "src/data/showcase.ts")).catch((e) => {
   fail(`src/data/showcase.ts could not be loaded: ${e.code ?? e.message}`);
   return { boards: [] };
 });
@@ -25,6 +25,9 @@ const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 const gallery = read(join(root, "dist/showcase/index.html"));
 if (!gallery) fail("Missing board showcase");
 const home = read(join(root, "dist/index.html"));
+for (const path of home?.matchAll(/src="(\/images\/renders\/[^"]+)"/g) ?? []) {
+  if (!existsSync(join(root, "dist", path[1]))) fail(`Missing homepage render: ${path[1]}`);
+}
 if (home && !home.includes('href="/showcase/"')) fail("Homepage must link to the showcase");
 if (home === null) fail("dist/index.html missing: run `pnpm build` first");
 else if (!home.includes('class="menu-toggle"') || !home.includes('aria-controls="primary-nav"')) fail("home page has no mobile menu toggle");
@@ -156,14 +159,16 @@ for (const b of boards) {
     for (const id of ["story", "board", "schematic", "files", "try"]) {
       if (!page.includes(`id="${id}"`)) fail(`${where}: page has no section id="${id}"`);
     }
-    const preview = topView(b);
-    if (!existsSync(join(root, "dist", preview)) || !page.includes(preview) || !gallery?.includes(preview)) {
-      fail(`${where}: missing KiCad top view`);
+    const preview = boardPhoto(b);
+    const fallback = page.match(/<a [^>]*data-viewer-fallback[^>]*>\s*<img[^>]*>/)?.[0];
+    if (!existsSync(join(root, "dist", preview)) || !fallback?.includes(`src="${preview}"`)) {
+      fail(`${where}: missing Blender fallback`);
     }
-    const views = [...page.matchAll(/aria-controls="(board-[^"]+)" aria-pressed="(true|false)"/g)];
-    if (views.map(([, id, active]) => id + ":" + active).join() !== "board-model:true,board-render:false") {
-      fail(`${where}: expected 3D first and the board photo second`);
+    const thumbnail = topView(b);
+    if (!existsSync(join(root, "dist", thumbnail)) || !gallery?.includes(thumbnail)) {
+      fail(`${where}: missing Blender thumbnail`);
     }
+    if (page.includes('id="board-render"')) fail(`${where}: obsolete photo tab`);
     if (!page.includes("data-board-viewer")) fail(`${where}: page has no 3D viewer hook`);
     if (!page.includes('class="menu-toggle"') || !page.includes('aria-controls="primary-nav"')) fail(`${where}: page has no mobile menu toggle`);
     if (!/data-spin[^>]*aria-pressed="false"/.test(page)) fail(`${where}: Auto-rotate is not off by default`);

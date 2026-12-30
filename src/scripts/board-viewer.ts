@@ -22,12 +22,16 @@ function mount(root: HTMLElement) {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch {
-    root.dispatchEvent(new Event("viewer-error"));
+    say("3D unavailable. Select the render to zoom.");
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.65;
+  renderer.toneMappingExposure = 0.85;
+  // The assembly stays fixed as the camera orbits, so compute shadows only once.
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
@@ -37,11 +41,19 @@ function mount(root: HTMLElement) {
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.85;
-  const sun = new THREE.DirectionalLight(0xffffff, 1.1);
-  sun.position.set(30, 9, 40);
-  scene.add(sun);
+  const studio = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(studio, 0.04).texture;
+  studio.dispose();
+  pmrem.dispose();
+  scene.environmentIntensity = 0.68;
+  const sun = new THREE.DirectionalLight(0xfff1de, 2.45);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.radius = 3;
+  scene.add(sun, sun.target);
+  const rim = new THREE.DirectionalLight(0xcbe4ff, 1.5);
+  rim.position.set(2, -3, -2);
+  scene.add(rim);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.09));
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 2000);
@@ -52,33 +64,33 @@ function mount(root: HTMLElement) {
   controls.listenToKeyEvents(canvas);
 
   let center = new THREE.Vector3();
-  let radius = 50;
+  let preset: ViewName | null = "top";
   let loaded = false;
   let visible = false;
   let tween: { from: THREE.Vector3; to: THREE.Vector3; start: number } | null = null;
 
-  // Start close: the board should fill the viewer, without clipping on any shape of it.
-  // Height-limited (wide viewer): the bounding sphere takes 68% of the sphere-fit distance (the angled view may crop a near corner, like a close-up).
-  // Width-limited (phone): 95% of the sphere-fit distance across the horizontal field of view.
-  const startDistance = () => {
-    const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
-    const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
-    return Math.max((radius / Math.sin(vHalf)) * 0.68, (radius / Math.sin(hHalf)) * 0.95);
-  };
-
+  // Fit the projected bounds in both axes, including tall connectors and the near edge.
+  const extent = new THREE.Vector3();
   const viewPosition = (view: ViewName) => {
-    const d = startDistance();
-    const offset =
-      view === "top"
-        ? new THREE.Vector3(0, d, 0.001)
-        : view === "bottom"
-          ? new THREE.Vector3(0, -d, 0.001)
-          : new THREE.Vector3(d * 0.45, d * 0.75, d * 0.65);
-    return center.clone().add(offset);
+    const direction = view === "angled"
+      ? new THREE.Vector3(-0.46, 0.7, 0.68).normalize()
+      : new THREE.Vector3(0, view === "top" ? 1 : -1, 0.00001).normalize();
+    const right = new THREE.Vector3().crossVectors(camera.up, direction).normalize();
+    const up = new THREE.Vector3().crossVectors(direction, right);
+    const slope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.91;
+    let distance = 0;
+    for (let i = 0; i < 8; i++) {
+      const corner = new THREE.Vector3(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1).multiply(extent);
+      const halfHeight = Math.max(Math.abs(corner.dot(up)), Math.abs(corner.dot(right)) / camera.aspect);
+      distance = Math.max(distance, corner.dot(direction) + halfHeight / slope);
+    }
+    return center.clone().addScaledVector(direction, distance);
   };
 
   const goTo = (view: ViewName) => {
     if (!loaded) return;
+    preset = view;
+    controls.target.copy(center);
     const to = viewPosition(view);
     if (reduceMotion) {
       camera.position.copy(to);
@@ -98,6 +110,10 @@ function mount(root: HTMLElement) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (loaded && preset && !controls.autoRotate) {
+      tween = null;
+      camera.position.copy(viewPosition(preset));
+    }
     wake();
   };
   new ResizeObserver(resize).observe(stage);
@@ -107,7 +123,14 @@ function mount(root: HTMLElement) {
     if (tween) {
       const t = Math.min((now - tween.start) / 700, 1);
       const eased = 1 - Math.pow(1 - t, 4);
-      camera.position.lerpVectors(tween.from, tween.to, eased);
+      // Travel around the PCB even when flipping directly from top to bottom.
+      const from = new THREE.Spherical().setFromVector3(tween.from.clone().sub(center));
+      const to = new THREE.Spherical().setFromVector3(tween.to.clone().sub(center));
+      camera.position.setFromSphericalCoords(
+        THREE.MathUtils.lerp(from.radius, to.radius, eased),
+        THREE.MathUtils.lerp(from.phi, to.phi, eased),
+        THREE.MathUtils.lerp(from.theta, to.theta, eased),
+      ).add(center);
       if (t === 1) tween = null;
     }
     const changed = controls.update();
@@ -118,6 +141,10 @@ function mount(root: HTMLElement) {
   const wake = () => {
     if (loaded && visible && !document.hidden && !raf) raf = requestAnimationFrame(frame);
   };
+  controls.addEventListener("start", () => {
+    tween = null;
+    preset = null;
+  });
   controls.addEventListener("change", wake);
   document.addEventListener("visibilitychange", wake);
 
@@ -134,12 +161,15 @@ function mount(root: HTMLElement) {
   });
 
   const masks = new Set<THREE.MeshStandardMaterial>();
+  const coveredCopper = 0x46aa83;
+  const copper = new Set<THREE.MeshStandardMaterial>();
   const maskButton = root.querySelector<HTMLButtonElement>("[data-mask]");
   maskButton?.addEventListener("click", () => {
     const show = maskButton.getAttribute("aria-pressed") !== "true";
     masks.forEach((material) => {
       material.visible = show;
     });
+    copper.forEach((material) => material.color.setHex(show ? coveredCopper : 0xe4b55c));
     maskButton.setAttribute("aria-pressed", String(show));
     wake();
   });
@@ -148,45 +178,91 @@ function mount(root: HTMLElement) {
     say("Loading the 3D model…");
     try {
       const gltf = await new GLTFLoader().loadAsync(url);
-      // KiCad exports both mask and white silkscreen as transparent materials.
+      // Match the Blender finishes by KiCad base color. Several meshes share each material.
+      const finished = new Set<THREE.MeshStandardMaterial>();
       gltf.scene.traverse((mesh) => {
         if (!(mesh instanceof THREE.Mesh)) return;
+        mesh.receiveShadow = true;
+        mesh.castShadow = true;
         for (const material of [mesh.material].flat()) {
-          if (!(material instanceof THREE.MeshStandardMaterial) || !material.transparent) continue;
+          if (!(material instanceof THREE.MeshStandardMaterial)) continue;
+          if (finished.has(material)) continue;
+          finished.add(material);
           const { r, g, b } = material.color;
-          if (g > r && g > b) {
-            // Let the exported copper show through without tinting the silkscreen.
-            material.opacity = Math.min(material.opacity, 0.62);
+          const matches = (x: number, y: number, z: number) =>
+            Math.abs(r - x) < 0.001 && Math.abs(g - y) < 0.001 && Math.abs(b - z) < 0.001;
+          const finish = (color: number, metalness: number, roughness: number) => {
+            material.color.setHex(color);
+            material.metalness = metalness;
+            material.roughness = roughness;
+          };
+          if (material.transparent && matches(0.08, 0.2, 0.14)) {
+            finish(0x003a20, 0, 0.45);
+            material.envMapIntensity = 0.18;
+            material.opacity = 0.69;
+            material.depthWrite = false;
             masks.add(material);
+          } else if (material.transparent && matches(1, 1, 1)) {
+            finish(0xfffef2, 0, 0.65);
+            material.transparent = false;
+            material.depthWrite = true;
+            material.opacity = 1;
+          } else if (matches(0.42, 0.45, 0.29)) {
+            finish(0x142418, 0, 0.55);
+          } else if (matches(0.7, 0.61, 0)) {
+            // Rebuilt GLBs separate the traces and pads. USB-UART has a single copper finish.
+            if (material.name === "mat_0" || material.name === "mat_12") {
+              copper.add(material);
+              finish(coveredCopper, 0.3, 0.53);
+            } else {
+              finish(0xd0d5da, 0.88, 0.3);
+            }
+          } else if (matches(0.709, 0.504, 0.21) || matches(0.93, 0.745, 0.319) || matches(0.93, 0.855, 0.591)) {
+            finish(0xffcc79, 0.96, 0.22);
+          } else if (Math.min(r, g, b) > 0.18 && Math.max(r, g, b) - Math.min(r, g, b) < 0.18) {
+            finish(0xd0d5da, 0.91, 0.28);
+          } else {
+            material.roughness = 0.49;
+            material.metalness = 0;
           }
         }
+        // Thin transparent layers should not cast a solid shadow over the copper.
+        if ([mesh.material].flat().some((m) => masks.has(m))) mesh.castShadow = false;
       });
       if (maskButton) maskButton.hidden = masks.size === 0;
       scene.add(gltf.scene);
       const box = new THREE.Box3().setFromObject(gltf.scene);
       center = box.getCenter(new THREE.Vector3());
-      radius = box.getSize(new THREE.Vector3()).length() / 2;
+      box.getSize(extent).multiplyScalar(0.5);
+      const radius = extent.length();
+      sun.target.position.copy(center);
+      sun.position.copy(center).addScaledVector(new THREE.Vector3(-1.5, 2.4, 1.4), radius);
+      Object.assign(sun.shadow.camera, {
+        left: -radius, right: radius, top: radius, bottom: -radius,
+        near: radius, far: radius * 5,
+      });
+      sun.shadow.camera.updateProjectionMatrix();
+      sun.shadow.normalBias = radius * 0.002;
+      sun.shadow.bias = -0.00015;
+      renderer.shadowMap.needsUpdate = true;
       controls.target.copy(center);
       controls.minDistance = radius * 0.8;
       controls.maxDistance = radius * 8;
       camera.near = radius * 0.02;
       camera.far = radius * 40;
-      camera.position.copy(viewPosition("top"));
-      camera.updateProjectionMatrix();
-      loaded = true;
       resize();
+      camera.position.copy(viewPosition("top"));
+      controls.update();
+      renderer.render(scene, camera);
+      loaded = true;
       canvas.hidden = false;
       if (controlsBar) controlsBar.hidden = false;
       if (fallback) fallback.hidden = true;
-      // Open on the top view, which shows every part; the angled view is one click away.
-      controls.autoRotate = false;
-      spin?.setAttribute("aria-pressed", "false");
-      goTo("top");
       root.dataset.ready = "true";
       say("Drag to rotate, scroll to zoom, arrow keys to move.");
       wake();
     } catch {
-      root.dispatchEvent(new Event("viewer-error"));
+      say("3D unavailable. Select the render to zoom.");
     }
   };
 

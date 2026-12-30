@@ -25,19 +25,13 @@ The site is configured for root serving (`base: "/"`), including local developme
 
 ## Design and content
 
-The hero uses angled KiCad renders. The gallery and board pages use the
-top views from Synth's qualification projects, with a transparent KiCad
-render for the CM4 carrier. Board pages open in 3D with the exported copper geometry. The top view
-remains available as Board photo and as the fallback without WebGL. The viewer keeps KiCad's
-material colors and limits solder mask opacity to 62% for visibility.
-The Solder mask control hides the mask without hiding the silkscreen.
-
-The angled PNGs in `public/images/boards/` use KiCad 10 with its STEP
-library and the matching project under `public/showcase/<slug>/kicad/`.
-Use `kicad-cli pcb render --quality high --background transparent --width
-1500 --height 1125 --rotate -50,0,45 --zoom .91` with the PCB input and
-`-o` output path. Use zoom .81 for the taller compute node headers.
-The CM4 top view uses 1600 × 1400, zoom .97 and no rotation.
+The hero and About page use angled Blender Cycles renders. Board cards use
+orthographic top views from the same scene. Detail pages use a single
+Three.js viewer with studio lighting, shadows and material finishes based on
+the Blender scene. The solder mask can be hidden to inspect the copper.
+The 1600 × 1280 Blender render doubles as the link preview and zoomable
+fallback while the model loads or when WebGL is unavailable. The default
+social card uses the angled compute node on the homepage background.
 
 - `/#agent` illustrates the Studio placement repair loop. The header example is illustrative.
 - `/#features` links to Studio capabilities, including manufacturing and JLCPCB ordering.
@@ -106,9 +100,33 @@ To add a board:
 2. Add an entry to `src/data/showcase.ts`. Every number on the page must come
    from a file or a measured run, `limits` must state what is not verified, and
    `keyParts` lists the parts the page's prompt must name.
-3. Run `pnpm build && pnpm check:showcase`. The check fails if a listed file is
+3. Render the board card and detail view as described below. Run `pnpm build && pnpm check:showcase`. The check fails if a listed file is
    missing, a required field is empty, a page section is missing, or the
    showcase card does not link to the board.
+
+### Rendering the board cards, detail pages and hero
+
+After syncing a board, run the following from the repository root with
+Python 3.11 and uv. The script loads the same KiCad GLB as the interactive
+viewer. Check the WebPs into `public/images/renders/` so site builds need
+no Blender installation. Run one board at a time to limit peak memory.
+
+```sh
+uv run --python 3.11 --with bpy==4.5.3 --with 'numpy<2' python scripts/render-board.py multirail-compute-node
+uv run --python 3.11 --with bpy==4.5.3 --with 'numpy<2' python scripts/render-board.py multirail-compute-node --detail
+uv run --python 3.11 --with bpy==4.5.3 --with 'numpy<2' python scripts/render-board.py multirail-compute-node --angled
+```
+
+Generate both top views for each board. The angled views are for
+`multirail-compute-node`, `irrigation-controller` and `ice40-hdmi-node`.
+Use `--output` to preview a new finish outside the public directory.
+The renderer defaults to CPU. Use `--gpu ONEAPI` on a configured Intel
+Cycles installation. The GPU backend and runtime must both be available.
+
+The material mapping targets the current KiCad export colors. Review
+component finishes, trace visibility and framing after updating a GLB.
+The surface finish and lighting are illustrative. No copper is drawn
+over the render, and the script leaves the GLB and download bundle intact.
 
 ### Rebuilding an assembly that lacks copper
 

@@ -40,24 +40,6 @@
 }
 
 
-.sc-modes {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.sc-modes .sc-btn {
-  font-size: 16px;
-  padding-inline: clamp(8px, 2vw, 18px);
-}
-.sc-still {
-  display: block;
-  cursor: zoom-in;
-}
-.sc-still .sc-btn {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-}
 .sc-stage {
   position: relative;
   height: clamp(380px, 64vh, 660px);
@@ -74,7 +56,7 @@
   height: 100%;
   display: block;
   opacity: 0;
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 14px 12px #0f35232b);
   cursor: grab;
 }
 .sc-stage canvas:active {
@@ -90,13 +72,15 @@
 [data-ready="true"] .sc-stage canvas {
   opacity: 1;
 }
-.sc-stage > img {
+[data-viewer-fallback] img {
+  cursor: zoom-in;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   padding: 18px;
+  filter: drop-shadow(0 12px 12px #0f35232b);
 }
 .sc-controls {
   margin-top: 12px;
@@ -502,7 +486,8 @@
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  padding: 14px;
+  padding: 7%;
+  filter: drop-shadow(0 10px 9px #0f35232b);
   object-fit: contain;
 }
 .sc-card-copy {

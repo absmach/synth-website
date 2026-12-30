@@ -1,4 +1,5 @@
 ---
+import ImageViewer from "../components/ImageViewer.astro";
 import FeatureIcon from "../components/FeatureIcon.astro";
 import Page from "../components/Page.astro";
 import StudioTour from "../components/StudioTour.astro";
@@ -46,8 +47,7 @@ const modes = [
       <h2>From a brief to a routed PCB</h2>
       <p class="lead">
         Describe your device and attach a spec, hand-drawn schematic or enclosure drawing.
-        The agent can use text from your datasheets to draft the circuit. Explore the resulting design views
-        with this RP2350 data logger.
+        The agent can use text from your datasheets to draft the circuit. Explore eight views of an RP2350 data logger below. Select any screenshot to zoom in.
       </p>
       <StudioTour />
       <div class="columns features">
@@ -194,6 +194,7 @@ const modes = [
       performance on physical hardware.
     </p>
   </section>
+  <ImageViewer />
 </Page>
 <script>
   const lid = document.querySelector<HTMLButtonElement>("#lid")!;

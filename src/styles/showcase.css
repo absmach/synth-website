@@ -461,65 +461,6 @@
   gap: 18px;
   margin: 0 0 12px;
 }
-.sc-lightbox {
-  overscroll-behavior: contain;
-  width: min(96vw, 1600px);
-  height: 92vh;
-  max-width: none;
-  padding: 0;
-  border: 0;
-  border-radius: 11px;
-  background: #fff;
-  overflow: hidden;
-}
-.sc-lightbox[open] {
-  display: flex;
-  flex-direction: column;
-}
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-.sc-lightbox::backdrop {
-  background: #131a14b8;
-}
-.sc-lb-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--line);
-}
-.sc-lb-bar a.sc-btn {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-.sc-lb-stage {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  touch-action: none;
-  cursor: grab;
-  background: #fbfbfa;
-}
-.sc-lb-stage:active {
-  cursor: grabbing;
-}
-.sc-lb-stage:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: -4px;
-}
-.sc-lb-stage img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  user-select: none;
-  transform-origin: center;
-}
-
 /* Homepage showcase section */
 .showcase-section {
   padding-block: 20px 90px;

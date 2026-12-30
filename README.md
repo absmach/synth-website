@@ -50,8 +50,11 @@ The CM4 top view uses 1600 × 1400, zoom .97 and no rotation.
 
 The case views use the I²C sensor node PCB and STEP model with the
 `synth-case` CLI, default nylon, `--label SYNTH --vents`. The open view
-separates the board and lid for inspection. The RP2350 tour uses the
-existing application screenshots. The Firmware and Lab captures use the
+separates the board and lid for inspection. The eight RP2350 views in `public/images/studio/` are 2× captures
+of the local Studio board workspace with `visual/fixtures/showcase-job.json`
+and its KiCad assets from Synth EE. The sourcing view uses the project's
+components and example search results from the previous RP2350 capture.
+Stock figures are historical. The Firmware and Lab captures use the
 local Studio UI with demo project metadata and recorded results from
 the Synth firmware service. They use the I²C sensor node PCB and the
 matching Zephyr program in `synth-ee/firmware/tests/programs/i2c_sensor_node`.

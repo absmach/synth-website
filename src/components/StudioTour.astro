@@ -7,31 +7,52 @@ const { mode = "Board" } = Astro.props;
 const tours = {
   Board: [
     {
-      id: "review",
-      label: "PCB review",
-      image: "synth-live-rp2350-board.png",
-      alt: "Synth Studio showing the populated RP2350 Edge Logger PCB, design chat, completed build state, and 65 components",
-      title: "Review a real board in context.",
-      description:
-        "Inspect the RP2350 Edge Logger layout alongside the conversation that shaped it. Select the screenshot to see it at full size.",
+      id: "review", label: "PCB layout", image: "studio/flash.png",
+      alt: "RP2350 edge logger PCB with U3 selected and its eight pins listed in the inspector",
+      title: "Inspect the flash chip",
+      description: "Select U3 on the six-layer board to see its footprint, position and eight pin connections. Switch to Schematic to find the same chip in the circuit.",
     },
     {
-      id: "schematic",
-      label: "Schematic",
-      image: "synth-live-rp2350-schematic.png",
-      alt: "Synth Studio showing the RP2350 Edge Logger native KiCad schematic beside design chat",
-      title: "Trace the circuit.",
-      description:
-        "Switch to the native KiCad schematic, inspect symbols and nets, and keep the same board context in view.",
+      id: "schematic", label: "Schematic", image: "studio/diagram.png",
+      alt: "KiCad schematic with flash memory U3 highlighted beside the pin inspector",
+      title: "Follow U3 into the schematic",
+      description: "Check how the flash connects to the RP2350. The inspector keeps the chip’s pin numbers and nets in view while you read the schematic.",
     },
     {
-      id: "sourcing",
-      label: "JLCPCB lookup",
-      image: "synth-live-rp2350-sourcing.png",
-      alt: "Synth Studio showing RP2350A searched in the JLCPCB catalog with LCSC part numbers and stock",
-      title: "Check component availability.",
-      description:
-        "Search the JLCPCB catalog by MPN, compare LCSC matches and stock, and keep sourcing decisions attached to the board.",
+      id: "copper", label: "Copper", image: "studio/detail.png",
+      alt: "Enlarged routing around the RP2350 with copper traces, vias and two rows of header pins",
+      title: "Follow a trace through the layout",
+      description: "Zoom in around the processor to see where traces change layers through vias. Use the Front and Back controls in Studio to isolate one side at a time.",
+    },
+    {
+      id: "assembly", label: "3D view", image: "studio/three.png",
+      alt: "Angled view of the KiCad assembly on the Studio measurement grid",
+      title: "Review the assembled board",
+      description: "Orbit the KiCad model to inspect the two rows of headers and the USB connector. Switch to a side view to compare component heights.",
+    },
+    {
+      id: "source", label: "SynthSpec", image: "studio/code.png",
+      alt: "SynthSpec editor with the six-layer board declaration and component definitions",
+      title: "Edit the design source",
+      description: "The logger’s source sets the layer count and manufacturer. Edit a component value, check the source and build a new revision.",
+    },
+    {
+      id: "routing", label: "Routing", image: "studio/route.png",
+      alt: "Board dimensions, routing engine, pass count and thread controls in Studio",
+      title: "Try a different routing strategy",
+      description: "Adjust the board outline, choose a routing engine and set the number of passes. Run the router and design rule checks together.",
+    },
+    {
+      id: "bom", label: "Parts & BOM", image: "studio/bom.png",
+      alt: "Bill of materials with reference designators, values, footprints and quantities",
+      title: "Review 65 components in 29 line items",
+      description: "Studio groups matching parts so you can check quantities and footprints. Find U1 in the list, look up a replacement or download the BOM as a CSV.",
+    },
+    {
+      id: "sourcing", label: "Sourcing", image: "studio/lookup.png",
+      alt: "Studio sourcing panel with U1 selected and example RP2350A catalog matches",
+      title: "Match U1 to a supplier part",
+      description: "Search the JLCPCB catalog for RP2350A and compare LCSC numbers and packages before confirming a match. Stock figures shown here are from a recorded example.",
     },
   ],
   Firmware: [
@@ -101,10 +122,13 @@ const tours = {
   ],
 };
 const views = tours[mode];
+const compactLabels: Record<string, string> = {
+  review: "PCB", schematic: "Diagram", assembly: "3D", source: "Source", bom: "BOM", sourcing: "Supply",
+};
 ---
 
 <div class="workspace-showcase">
-  <div class="view-tabs" role="tablist" aria-label={mode + " screenshots"}>
+  <div class:list={["view-tabs", { "board-tabs": mode === "Board" }]} role="tablist" aria-label={mode + " screenshots"}>
     {views.map((view) => (
       <button
         id={`tab-${view.id}`}
@@ -113,7 +137,9 @@ const views = tours[mode];
         aria-controls={`panel-${view.id}`}
         tabindex={view === views[0] ? 0 : -1}
       >
-        {view.label}
+        {compactLabels[view.id] ? (
+          <><span class="full">{view.label}</span><span class="compact">{compactLabels[view.id]}</span></>
+        ) : view.label}
       </button>
     ))}
   </div>
@@ -128,6 +154,8 @@ const views = tours[mode];
     >
       <a
         href={`${base}images/${view.image}`}
+        data-zoom={`${base}images/${view.image}`}
+        data-alt={view.alt}
         target="_blank"
         rel="noopener"
         title="Open full-size screenshot"
@@ -135,19 +163,48 @@ const views = tours[mode];
         <img
           src={`${base}images/${view.image}`}
           alt={view.alt}
-          width={mode === "Board" ? 1926 : 1470}
-          height={mode === "Board" ? 1286 : 940}
+          width={mode === "Board" ? 2080 : 1470}
+          height={mode === "Board" ? 1352 : 940}
           loading="lazy"
         />
       </a>
       <div class="view-caption">
+        <button type="button" class="expand" aria-label={`Enlarge ${view.label} screenshot`}>Zoom</button>
         <h3>{view.title}</h3>
         <p>{view.description}</p>
       </div>
     </div>
   ))}
 </div>
+<style>
+  .board-tabs { display: grid; grid-template-columns: repeat(8, auto); }
+  .board-tabs button { padding-inline: 8px; }
+  .expand {
+    float: right;
+    color: var(--primary);
+    font-weight: 550;
+    background: transparent;
+    padding: 2px 0 8px 18px;
+  }
+  .expand:hover { text-decoration: underline; }
+  .view-caption p { margin-bottom: 0; max-width: 84ch; }
+  @media (max-width: 960px) { .board-tabs { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 600px) {
+    .view-tabs.board-tabs { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .board-tabs button { padding-inline: 0; }
+    .view-caption { padding: 16px; }
+    .view-caption h3 { font-size: 20px; }
+  }
+  .compact { display: none; }
+  @media (max-width: 460px) {
+    .compact { display: inline; }
+    .full { display: none; }
+  }
+</style>
 <script>
+  document.querySelectorAll<HTMLButtonElement>(".view-panel .expand").forEach(button => {
+    button.addEventListener("click", () => button.closest(".view-panel")?.querySelector("a")?.click());
+  });
   document.querySelectorAll(".view-tabs").forEach((group) => {
     const tabs = [...group.querySelectorAll<HTMLButtonElement>("[role='tab']")];
     function activateTab(tab: HTMLButtonElement) {

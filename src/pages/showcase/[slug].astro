@@ -1,4 +1,5 @@
 ---
+import ImageViewer from "../../components/ImageViewer.astro";
 import { groupParts, groupFiles } from "../../lib/part-groups";
 import { extras as allExtras } from "../../data/showcase-extras";
 import { reviewers } from "../../data/showcase-review";
@@ -346,16 +347,7 @@ const written = storyText ? renderStory(storyText, base) : null;
 
     <Footer />
 
-    <dialog class="sc-lightbox" data-lightbox aria-label="Zoomed image">
-      <div class="sc-lb-bar">
-        <button type="button" class="sc-btn" data-lb="in" aria-label="Zoom in">+</button>
-        <button type="button" class="sc-btn" data-lb="out" aria-label="Zoom out">−</button>
-        <button type="button" class="sc-btn" data-lb="reset">Reset</button>
-        <a class="sc-btn" data-lb="download" href="#" download>Download</a>
-        <button type="button" class="sc-btn" data-lb="close">Close</button>
-      </div>
-      <div class="sc-lb-stage" data-lb-stage tabindex="0"></div>
-    </dialog>
+    <ImageViewer />
     <p class="sr-only" role="status" data-copy-status></p>
 
     <script>
@@ -383,7 +375,6 @@ const written = storyText ? renderStory(storyText, base) : null;
         modes.hidden = false;
         import("../../scripts/board-viewer").catch(usePhoto);
       }
-      import "../../scripts/figure-tools";
       import "../../scripts/layer-tabs";
       import "../../scripts/variation-chips";
       import "../../scripts/section-nav";

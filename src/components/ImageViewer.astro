@@ -1,0 +1,72 @@
+<dialog class="sc-lightbox" data-lightbox aria-label="Zoomed image">
+  <div class="sc-lb-bar">
+    <button type="button" class="button button-outline" data-lb="in" aria-label="Zoom in">+</button>
+    <button type="button" class="button button-outline" data-lb="out" aria-label="Zoom out">−</button>
+    <button type="button" class="button button-outline" data-lb="reset">Reset</button>
+    <a class="button button-outline" data-lb="download" href="#" download>Download</a>
+    <button type="button" class="button button-outline" data-lb="close">Close</button>
+  </div>
+  <div class="sc-lb-stage" data-lb-stage tabindex="0"></div>
+</dialog>
+<style>
+.sc-lightbox {
+  overscroll-behavior: contain;
+  width: min(96vw, 1600px);
+  height: 92vh;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: #fff;
+  overflow: hidden;
+}
+.sc-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+:global(html:has(dialog[open])) {
+  overflow: hidden;
+}
+.sc-lightbox::backdrop {
+  background: #131a14b8;
+}
+.sc-lb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.sc-lb-bar .button {
+  min-height: 40px; padding: 7px 12px; font-size: 15px;
+}
+.sc-lb-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: #fbfbfa;
+}
+.sc-lb-stage:active {
+  cursor: grabbing;
+}
+.sc-lb-stage:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -4px;
+}
+.sc-lb-stage :global(img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  transform-origin: center;
+}
+
+</style>
+<script>
+  import "../scripts/figure-tools";
+</script>

@@ -1,0 +1,20 @@
+---
+import { boardPhoto, topView, type Board } from "../data/showcase";
+
+interface Props {
+  board: Board;
+}
+
+const { board } = Astro.props;
+const thumbnail = topView(board);
+---
+<img
+  src={thumbnail}
+  srcset={`${thumbnail} 960w, ${boardPhoto(board)} 1600w`}
+  sizes="auto, (max-width: 890px) 90vw, 400px"
+  width="960"
+  height="768"
+  alt={board.renderAlt}
+  loading="lazy"
+  decoding="async"
+/>

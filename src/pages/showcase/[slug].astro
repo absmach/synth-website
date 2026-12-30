@@ -1,4 +1,5 @@
 ---
+import BoardThumbnail from "../../components/BoardThumbnail.astro";
 import ImageViewer from "../../components/ImageViewer.astro";
 import { groupParts, groupFiles } from "../../lib/part-groups";
 import { extras as allExtras } from "../../data/showcase-extras";
@@ -7,7 +8,7 @@ import { statuses } from "../../data/showcase-status";
 import { classes } from "../../data/showcase-classes";
 import "../../../styles.css";
 import "../../styles/showcase.css";
-import { boards, boardPhoto, topView } from "../../data/showcase";
+import { boards, boardPhoto } from "../../data/showcase";
 import type { Board } from "../../data/showcase";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { stories } from "../../data/showcase-stories";
@@ -123,7 +124,7 @@ const written = storyText ? renderStory(storyText, base) : null;
       </section>
 
       <section class="sc-viewer wrap" aria-label="Interactive board">
-        <div id="board-model" data-board-viewer data-glb={asset(board.assets.glb)} data-label={`3D view of ${board.title}. ${board.renderAlt}`}>
+        <div id="board-model" data-board-viewer data-finishes={`/images/renders/${board.slug}-finish.json`} data-glb={asset(board.assets.glb)} data-label={`3D view of ${board.title}. ${board.renderAlt}`}>
           <div class="sc-stage" data-viewer-stage>
             <a href={preview} data-zoom={preview} data-alt={previewAlt} data-viewer-fallback>
               <img src={preview} alt={previewAlt} fetchpriority="high" />
@@ -333,7 +334,7 @@ const written = storyText ? renderStory(storyText, base) : null;
           <h2 id="more-title">More boards made with Synth</h2>
           <div class="sc-cards">
             {others.map((o) => <a class="sc-card" href={`${base}showcase/${o.slug}/`}>
-              <div class="sc-card-image"><img src={topView(o)} width="960" height="768" alt={o.title} loading="lazy" /></div>
+              <div class="sc-card-image"><BoardThumbnail board={o} /></div>
               <div class="sc-card-copy">{allExtras[o.slug] && <span class="sc-cat">{allExtras[o.slug].category}</span>}<h3>{o.title}</h3><p>{o.tagline}</p><span class="sc-card-go">Open the board page <span aria-hidden="true">→</span></span></div>
             </a>)}
           </div>

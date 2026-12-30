@@ -1,4 +1,5 @@
 ---
+import { renderUrl } from "../data/render-version.mjs";
 import ImageViewer from "../components/ImageViewer.astro";
 import FeatureIcon from "../components/FeatureIcon.astro";
 import Page from "../components/Page.astro";
@@ -96,10 +97,11 @@ const modes = [
       <img
         id="enclosure"
         loading="lazy"
-        src="/images/boards/case-open.webp"
+        src={renderUrl("boards/case-open.webp")}
+        data-closed={renderUrl("boards/case-closed.webp")}
         alt="Exploded view of the sensor board between the vented nylon lid and base"
-        width="1100"
-        height="900"
+        width="1540"
+        height="1260"
       />
       <figcaption>
         <button id="lid" class="button button-outline" aria-controls="enclosure" aria-expanded="true">
@@ -200,11 +202,12 @@ const modes = [
   const lid = document.querySelector<HTMLButtonElement>("#lid")!;
   const enclosure = document.querySelector<HTMLImageElement>("#enclosure")!;
   const openAlt = enclosure.alt;
+  const openSrc = enclosure.src;
   lid.addEventListener("click", () => {
     const open = lid.getAttribute("aria-expanded") !== "true";
     lid.setAttribute("aria-expanded", String(open));
     lid.textContent = open ? "Close case" : "Open case";
-    enclosure.src = open ? "/images/boards/case-open.webp" : "/images/boards/case-closed.webp";
+    enclosure.src = open ? openSrc : enclosure.dataset.closed!;
     enclosure.alt = open ? openAlt : "Closed sensor enclosure with engraved Synth lid";
   });
 </script>

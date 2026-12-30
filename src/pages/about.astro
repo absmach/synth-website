@@ -1,4 +1,5 @@
 ---
+import { renderUrl } from "../data/render-version.mjs";
 import Page from "../components/Page.astro";
 const projects = [
   ["Magistrala", "Connect devices and manage IoT data."],
@@ -33,7 +34,7 @@ const projects = [
     </div>
     <a class="about-board" href="/showcase/irrigation-controller/">
       <img
-        src="/images/renders/irrigation-controller-angled.webp"
+        src={renderUrl("renders/irrigation-controller-angled.webp")}
         width="1440"
         height="1080"
         alt="Angled view of the two-zone irrigation controller PCB"

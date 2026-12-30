@@ -1,11 +1,20 @@
+import palette from "../data/kicad-finishes.json";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { assemblyDetails, brushedFinish, finishFuse, studioEnvironment } from "./board-finishes";
 
 type ViewName = "top" | "angled" | "bottom";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// KiCad also uses the HDMI shield grey for switches. GLTFLoader splits
+// the connector into separate primitives for the shield, insert and pins.
+function isHdmiShield(mesh: THREE.Mesh) {
+  const size = new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).multiplyScalar(1000);
+  const expected = [...palette.hdmi.sizeMm].sort((a, b) => a - b);
+  return size.toArray().sort((a, b) => a - b).every((v, i) => Math.abs(v - expected[i]) < 0.02);
+}
 
 function mount(root: HTMLElement) {
   const url = root.dataset.glb;
@@ -40,21 +49,18 @@ function mount(root: HTMLElement) {
   stage.append(canvas);
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const studio = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(studio, 0.04).texture;
-  studio.dispose();
-  pmrem.dispose();
-  scene.environmentIntensity = 0.68;
+  scene.environment = studioEnvironment(renderer);
+  scene.environmentIntensity = 1.15;
   const sun = new THREE.DirectionalLight(0xfff1de, 2.45);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.radius = 3;
   scene.add(sun, sun.target);
-  const rim = new THREE.DirectionalLight(0xcbe4ff, 1.5);
+  const rim = new THREE.DirectionalLight(0xdcecff, 2.45);
   rim.position.set(2, -3, -2);
   scene.add(rim);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.09));
+  // Bounce light onto the underside so the mask stays legible between reflections.
+  scene.add(new THREE.HemisphereLight(0x595959, 0xf6faff, 1.15));
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 2000);
   const controls = new OrbitControls(camera, canvas);
@@ -177,8 +183,14 @@ function mount(root: HTMLElement) {
   const load = async () => {
     say("Loading the 3D model…");
     try {
-      const gltf = await new GLTFLoader().loadAsync(url);
+      const [gltf, finishes] = await Promise.all([
+        new GLTFLoader().loadAsync(url),
+        fetch(root.dataset.finishes!).then((r) => r.ok ? r.json() : null).catch(() => null),
+      ]);
       // Match the Blender finishes by KiCad base color. Several meshes share each material.
+      gltf.scene.updateMatrixWorld(true);
+      const brush = brushedFinish();
+      const metals = new Set<THREE.MeshStandardMaterial>();
       const finished = new Set<THREE.MeshStandardMaterial>();
       gltf.scene.traverse((mesh) => {
         if (!(mesh instanceof THREE.Mesh)) return;
@@ -186,11 +198,13 @@ function mount(root: HTMLElement) {
         mesh.castShadow = true;
         for (const material of [mesh.material].flat()) {
           if (!(material instanceof THREE.MeshStandardMaterial)) continue;
+          if (metals.has(material)) brush(mesh, material);
           if (finished.has(material)) continue;
           finished.add(material);
           const { r, g, b } = material.color;
           const matches = (x: number, y: number, z: number) =>
             Math.abs(r - x) < 0.001 && Math.abs(g - y) < 0.001 && Math.abs(b - z) < 0.001;
+          const inGroup = (group: number[][]) => group.some(([x, y, z]) => matches(x, y, z));
           const finish = (color: number, metalness: number, roughness: number) => {
             material.color.setHex(color);
             material.metalness = metalness;
@@ -217,20 +231,28 @@ function mount(root: HTMLElement) {
             } else {
               finish(0xd0d5da, 0.88, 0.3);
             }
-          } else if (matches(0.709, 0.504, 0.21) || matches(0.93, 0.745, 0.319) || matches(0.93, 0.855, 0.591)) {
+          } else if (inGroup(palette.housings)) {
+            finish(0xefeee8, 0, 0.56);
+          } else if (inGroup(palette.contacts)) {
+            finish(0xd7dad6, 0.87, 0.28);
+          } else if (inGroup(palette.gold)) {
             finish(0xffcc79, 0.96, 0.22);
-          } else if (Math.min(r, g, b) > 0.18 && Math.max(r, g, b) - Math.min(r, g, b) < 0.18) {
-            finish(0xd0d5da, 0.91, 0.28);
+          } else if (inGroup(palette.shells) || (inGroup([palette.hdmi.color]) && isHdmiShield(mesh))) {
+            finish(0xcbd1d9, 0.97, 0.29);
+            metals.add(material);
+            brush(mesh, material);
           } else {
             material.roughness = 0.49;
             material.metalness = 0;
           }
         }
+        finishFuse(mesh);
         // Thin transparent layers should not cast a solid shadow over the copper.
         if ([mesh.material].flat().some((m) => masks.has(m))) mesh.castShadow = false;
       });
       if (maskButton) maskButton.hidden = masks.size === 0;
       scene.add(gltf.scene);
+      if (finishes) scene.add(assemblyDetails(finishes));
       const box = new THREE.Box3().setFromObject(gltf.scene);
       center = box.getCenter(new THREE.Vector3());
       box.getSize(extent).multiplyScalar(0.5);

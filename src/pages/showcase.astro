@@ -1,7 +1,8 @@
 ---
+import BoardThumbnail from "../components/BoardThumbnail.astro";
 import Page from "../components/Page.astro";
 import "../styles/showcase.css";
-import { boards, topView } from "../data/showcase";
+import { boards } from "../data/showcase";
 import { extras, categories } from "../data/showcase-extras";
 import { statuses } from "../data/showcase-status";
 import { classes } from "../data/showcase-classes";
@@ -38,12 +39,7 @@ const base = import.meta.env.BASE_URL;
           href={`${base}showcase/${board.slug}/`}
         >
           <div class="sc-card-image">
-            <img
-              src={topView(board)}
-              width="960" height="768"
-              alt={board.renderAlt}
-              loading="lazy"
-            />
+            <BoardThumbnail board={board} />
           </div>
           <div class="sc-card-copy">
             {extras[board.slug] && <span class="sc-cat">{extras[board.slug].category}</span>}

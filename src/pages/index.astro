@@ -1,9 +1,11 @@
 ---
+import { renderUrl } from "../data/render-version.mjs";
+import BoardThumbnail from "../components/BoardThumbnail.astro";
 import FeatureIcon from "../components/FeatureIcon.astro";
 import DesignLoop from "../components/DesignLoop.astro";
 import FAQ from "../components/FAQ.astro";
 import Page from "../components/Page.astro";
-import { boards, topView } from "../data/showcase";
+import { boards } from "../data/showcase";
 
 const features = [
   ["specs", "Specs and datasheets", "Synth can look up parts and datasheet links in supplier catalogs. The agent can also read specs from PDFs you attach.", "board"],
@@ -66,7 +68,7 @@ const featured = [
           {featured.map(([slug, name], i) => (
             <a class="example" hidden={i !== 0} href={`/showcase/${slug}/`}>
               <img
-                src={`/images/renders/${slug}-angled.webp`}
+                src={renderUrl(`renders/${slug}-angled.webp`)}
                 width="1440"
                 height="1080"
                 fetchpriority={i === 0 ? "high" : "low"}
@@ -95,7 +97,7 @@ const featured = [
       {showcase.map((board) => (
         <a class="preview" href={`/showcase/${board.slug}/`}>
           <div>
-            <img loading="lazy" src={topView(board)} width="960" height="768" alt={board.title} />
+            <BoardThumbnail board={board} />
           </div>
           <p>{board.layersCount} copper layers</p>
           <h3>{board.title}</h3>
@@ -117,7 +119,7 @@ const featured = [
       </div>
       <a href="/studio/" class="tour-preview">
         <img
-          src="/images/studio/flash.png"
+          src="/images/studio/flash.webp"
           alt="Explore the RP2350 layout and flash chip pinout in Synth Studio"
           width="2080"
           height="1352"

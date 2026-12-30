@@ -1,3 +1,5 @@
+import { renderUrl } from "./render-version.mjs";
+
 export interface Board {
   slug: string;
   title: string;
@@ -1367,13 +1369,10 @@ export const boards: Board[] = [
   },
 ];
 
-// Render the same view at higher resolution for the social previews and the zoomable fallback.
 export function boardPhoto(board: Board) {
-  const base = import.meta.env?.BASE_URL ?? "/";
-  return `${base}images/renders/${board.slug}-detail.webp`;
+  return renderUrl(`renders/${board.slug}-detail.webp`);
 }
 
 export function topView(board: Board) {
-  const base = import.meta.env?.BASE_URL ?? "/";
-  return `${base}images/renders/${board.slug}-top.webp`;
+  return renderUrl(`renders/${board.slug}-top.webp`);
 }

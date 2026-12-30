@@ -7,16 +7,16 @@ const { mode = "Board" } = Astro.props;
 const tours = {
   Board: [
     {
-      id: "review", label: "PCB layout", image: "studio/flash.png",
+      id: "review", label: "PCB layout", image: "studio/flash.webp",
       alt: "RP2350 edge logger PCB with U3 selected and its eight pins listed in the inspector",
       title: "Inspect the flash chip",
-      description: "Select U3 on the six-layer board to see its footprint, position and eight pin connections. Switch to Schematic to find the same chip in the circuit.",
+      description: "Select U3 on this six-layer demo board to see its package, position and eight pin connections. Switch to Schematic to find the same chip in the circuit.",
     },
     {
-      id: "schematic", label: "Schematic", image: "studio/diagram.png",
-      alt: "KiCad schematic with flash memory U3 highlighted beside the pin inspector",
+      id: "schematic", label: "Schematic", image: "studio/diagram.webp",
+      alt: "KiCad detail showing the six QSPI connections from the RP2350 to flash memory U3",
       title: "Follow U3 into the schematic",
-      description: "Check how the flash connects to the RP2350. The inspector keeps the chip’s pin numbers and nets in view while you read the schematic.",
+      description: "Follow the clock, chip select and four data lines from the RP2350A to U3. This reference circuit shows the flash interface only. R5 holds chip select high while the bus is idle.",
     },
     {
       id: "copper", label: "Copper", image: "studio/detail.png",
@@ -49,10 +49,10 @@ const tours = {
       description: "Studio groups matching parts so you can check quantities and footprints. Find U1 in the list, look up a replacement or download the BOM as a CSV.",
     },
     {
-      id: "sourcing", label: "Sourcing", image: "studio/lookup.png",
-      alt: "Studio sourcing panel with U1 selected and example RP2350A catalog matches",
-      title: "Match U1 to a supplier part",
-      description: "Search the JLCPCB catalog for RP2350A and compare LCSC numbers and packages before confirming a match. Stock figures shown here are from a recorded example.",
+      id: "sourcing", label: "Sourcing", image: "studio/lookup.webp",
+      alt: "Studio sourcing demo with supplier part numbers, stock and unit prices for a batch of 100 boards",
+      title: "Check availability for 100 boards",
+      description: "Compare the RP2350A package and LCSC number with the JLCPCB catalog, then review unit prices and availability. The matches, prices and stock levels in this demo are illustrative.",
     },
   ],
   Firmware: [

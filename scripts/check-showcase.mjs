@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import { renderVersion } from "../src/data/render-version.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const failures = [];
@@ -22,11 +23,18 @@ const text = (v) => typeof v === "string" && v.trim().length > 0;
 const list = (v) => Array.isArray(v) && v.length > 0;
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 
+function currentRender(url) {
+  const { pathname, searchParams } = new URL(url, "https://synth.absmach.eu");
+  const file = join(root, "dist", pathname);
+  if (!existsSync(file)) return false;
+  return searchParams.get("v") === renderVersion(file);
+}
+
 const gallery = read(join(root, "dist/showcase/index.html"));
 if (!gallery) fail("Missing board showcase");
 const home = read(join(root, "dist/index.html"));
 for (const path of home?.matchAll(/src="(\/images\/renders\/[^"]+)"/g) ?? []) {
-  if (!existsSync(join(root, "dist", path[1]))) fail(`Missing homepage render: ${path[1]}`);
+  if (!currentRender(path[1])) fail(`Missing homepage render: ${path[1]}`);
 }
 if (home && !home.includes('href="/showcase/"')) fail("Homepage must link to the showcase");
 if (home === null) fail("dist/index.html missing: run `pnpm build` first");
@@ -161,11 +169,19 @@ for (const b of boards) {
     }
     const preview = boardPhoto(b);
     const fallback = page.match(/<a [^>]*data-viewer-fallback[^>]*>\s*<img[^>]*>/)?.[0];
-    if (!existsSync(join(root, "dist", preview)) || !fallback?.includes(`src="${preview}"`)) {
+    if (!currentRender(preview) || !fallback?.includes(`src="${preview}"`)) {
       fail(`${where}: missing Blender fallback`);
     }
+    const finishFile = `/images/renders/${b.slug}-finish.json`;
+    const finishes = JSON.parse(read(join(root, "dist", finishFile)) ?? "null");
+    if (!page.includes(`data-finishes="${finishFile}"`) ||
+        !Number.isFinite(finishes?.surface) ||
+        !Array.isArray(finishes?.joints) ||
+        !Array.isArray(finishes?.labels)) {
+      fail(`${where}: missing interactive board finishes`);
+    }
     const thumbnail = topView(b);
-    if (!existsSync(join(root, "dist", thumbnail)) || !gallery?.includes(thumbnail)) {
+    if (!currentRender(thumbnail) || !gallery?.includes(`srcset="${thumbnail} 960w, ${preview} 1600w"`)) {
       fail(`${where}: missing Blender thumbnail`);
     }
     if (page.includes('id="board-render"')) fail(`${where}: obsolete photo tab`);

@@ -375,7 +375,7 @@ h3 {
   border-radius: 14px;
   overflow: hidden;
   padding: 3%;
-  aspect-ratio: 1.47;
+  aspect-ratio: 4 / 3;
 }
 .preview img {
   width: 100%;
@@ -598,6 +598,14 @@ h3 {
     font-size: 3rem;
   }
 }
+@media (min-width: 1101px) and (max-width: 1190px) {
+  .header-inner {
+    gap: 16px;
+  }
+  .site-nav {
+    gap: 15px;
+  }
+}
 @media (max-width: 1100px) {
   .header-inner {
     gap: 12px;
@@ -674,7 +682,7 @@ h3 {
     --header-height: 66px;
   }
   .header-inner img {
-    width: 90px;
+    width: clamp(74px, 50vw - 86px, 116px);
     height: auto;
   }
   .nav-cta {
@@ -802,7 +810,7 @@ h3 {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 660px) {
   .header-github span {
     display: none;
   }
@@ -813,15 +821,14 @@ h3 {
   .nav-cta span {
     display: none;
   }
+}
+@media (max-width: 600px) {
   .studio-links {
     gap: 18px;
     font-size: 16px;
   }
 }
 @media (max-width: 380px) {
-  .header-inner img {
-    width: 74px;
-  }
   .header-inner {
     gap: 2px;
     width: 97%;
